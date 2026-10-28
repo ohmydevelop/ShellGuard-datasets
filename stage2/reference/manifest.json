@@ -1,0 +1,35 @@
+{
+  "schema": "shellguard-general-reference-v1",
+  "model_independent": true,
+  "training_ready": false,
+  "rows": 3760,
+  "source": {
+    "dataset": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "source_url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+    "license": [
+      "cc-by-sa-3.0",
+      "gfdl"
+    ],
+    "split": "validation",
+    "source_file": {
+      "bytes": 657209,
+      "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+    }
+  },
+  "source_path": "/home/a/Works/ShellGuard-modern-encoders/.runtime/ettin-dapt-v1/general/validation.parquet",
+  "views": {
+    "data": {
+      "rows": 3760,
+      "files": [
+        {
+          "path": "data/part-00000.jsonl.gz",
+          "bytes": 562019,
+          "sha256": "c1ed2a98805a45463cb34a63aa2f5a7248a0795544d0afd9759e94f05522c4ed",
+          "uncompressed_sha256": "5c6c42b7bf795de25b4ea87b2b301728204187136c148c33c9f9619d68049091",
+          "rows": 3760
+        }
+      ]
+    }
+  }
+}

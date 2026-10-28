@@ -1,0 +1,90 @@
+{
+  "data": {
+    "id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "text": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "context_json": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "source_groups": {
+      "_type": "List",
+      "feature": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    "source_splits": {
+      "_type": "List",
+      "feature": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    "primary_ids": {
+      "_type": "List",
+      "feature": {
+        "dtype": "string",
+        "_type": "Value"
+      }
+    },
+    "usage": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "annotations": {
+    "id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "annotations_json": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "provenance": {
+    "id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "source_json": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "reservations": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "text_sha256": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_sample_id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_split": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "usage": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "linked_ids": {
+      "_type": "List",
+      "feature": {
+        "_type": "Value",
+        "dtype": "string"
+      }
+    }
+  }
+}

@@ -21,6 +21,21 @@ configs:
 - config_name: stage3_provenance
   data_files:
   - {split: unsplit, path: stage3/provenance/*.jsonl.gz}
+- config_name: stage2_reference
+  data_files:
+  - {split: validation, path: stage2/reference/data/*.jsonl.gz}
+- config_name: stage3_reference
+  data_files:
+  - {split: unsplit, path: stage3/reference/data/*.jsonl.gz}
+- config_name: stage3_reference_annotations
+  data_files:
+  - {split: unsplit, path: stage3/reference/annotations/*.jsonl.gz}
+- config_name: stage3_reference_provenance
+  data_files:
+  - {split: unsplit, path: stage3/reference/provenance/*.jsonl.gz}
+- config_name: stage3_reference_reservations
+  data_files:
+  - {split: unsplit, path: stage3/reference/reservations/*.jsonl.gz}
 dataset_info:
 - config_name: stage2
   features:
@@ -69,10 +84,42 @@ dataset_info:
   features:
   - {name: id, dtype: string}
   - {name: source_json, dtype: string}
+- config_name: stage2_reference
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "text", "dtype": "string"}
+  - {"name": "group_id", "dtype": "string"}
+  - {"name": "source_split", "dtype": "string"}
+  - {"name": "usage", "dtype": "string"}
+- config_name: stage3_reference
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "text", "dtype": "string"}
+  - {"name": "context_json", "dtype": "string"}
+  - {"name": "source_groups", "list": "string"}
+  - {"name": "source_splits", "list": "string"}
+  - {"name": "primary_ids", "list": "string"}
+  - {"name": "usage", "dtype": "string"}
+- config_name: stage3_reference_annotations
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "annotations_json", "dtype": "string"}
+- config_name: stage3_reference_provenance
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "source_json", "dtype": "string"}
+- config_name: stage3_reference_reservations
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "text_sha256", "dtype": "string"}
+  - {"name": "source_sample_id", "dtype": "string"}
+  - {"name": "source_split", "dtype": "string"}
+  - {"name": "linked_ids", "list": "string"}
+  - {"name": "usage", "dtype": "string"}
 ---
 # ShellGuard 数据集
 
-本私有仓库仅保留最终的Stage2语料和Stage3完整原始标注数据。数据不绑定模型或Tokenizer；目录不带发布版本号。原始教师模型快照、协议标识和历史来源路径作为证据保留，不是文件依赖。
+本私有仓库维护最终Stage2语料、Stage3完整原始标注、人工金标，以及从实验工作树归集的独立参考样本。数据不绑定模型或Tokenizer；目录不带发布版本号。原始教师模型快照、协议标识和历史来源路径作为证据保留，不是文件依赖。
 
 ```text
 ShellGuard-datasets/
@@ -80,6 +127,7 @@ ShellGuard-datasets/
 │   ├── data/                 # train / validation / test原文
 │   ├── annotations/          # 可选CST语法事实
 │   ├── provenance/           # 样本来源及来源目录
+│   ├── reference/            # 通用保持评测原文，独立配置
 │   ├── features.json
 │   ├── manifest.json
 │   ├── NOTICE.json
@@ -90,12 +138,15 @@ ShellGuard-datasets/
 │   ├── provenance/           # 来源、关系和解析事实
 │   ├── policies/             # 原始标注协议
 │   ├── source-cases/         # 专家规则原正反用例
+│   ├── reference/            # 外部/工程/评测参考及冻结关系
 │   ├── coverage.json
 │   ├── taxonomy.json
 │   ├── features.json
 │   ├── manifest.json
 │   ├── NOTICE.json
 │   └── README.md
+├── gold/                     # 人工标注事实与独立HF导出
+├── workbench/                # 可视化与人工标注工作台
 ├── scripts/                  # 完整性与HF加载检查
 ├── acceptance.json           # 当前数据的保真回执
 ├── requirements-loader.txt
@@ -110,6 +161,10 @@ ShellGuard-datasets/
 | `stage3`（默认） | 44,761 | `id/text/context/group_id`，全部不同输入 |
 | `stage3_annotations` | 44,761 | Jev风险和16行为概率覆盖100%，缺口0 |
 | `stage3_provenance` | 44,761 | 来源和质量事实 |
+| `stage2_reference` | 3,760 | 通用保持评测，原validation人口 |
+| `stage3_reference` | 21,989 | 分类参考输入，非默认训练主池 |
+| `stage3_reference_annotations` / `stage3_reference_provenance` | 各21,989 | 同批参考输入的标签与来源 |
+| `stage3_reference_reservations` | 55,522 | 原隔离关系，不是额外原文样本 |
 
 Stage3三个配置是同一批输入的关联视图，不能相加计数；保留的744条规则原用例是来源证据，不是额外微调样本。
 
@@ -164,3 +219,12 @@ python3 -m workbench.server
 `manifest.json`记录分片、内容和元数据身份；`acceptance.json`记录当前实际校验结果。检查只依赖当前数据，加载不依赖旧目录、历史Git、网关或本机工作区。
 
 来源与原始许可见各stage的NOTICE.json及provenance。仓库保持私有，HF格式不扩大再分发范围。机器标注不宣称人工gold或模型安全性能。禁止执行任何样本Shell。
+
+## 工作树样本归集
+
+正式Stage2仍为209,133条，正式Stage3仍为44,761条、完整Jev概率覆盖100%。旧36,409条Stage3、26,639条冻结视图和检查到的Stage2原文副本均已覆盖；模型相关编码/窗口缓存不作为新样本。
+
+- [stage3/reference](stage3/reference/README.md)：38,555条源记录按完整输入归集为21,989条参考输入，其中918条与主数据重合、21,071条尚未在主数据中。包含公开弱标签补充、原test、上游模型回归和工程fixture；不具备全量Jev概率，不进入默认stage3配置，也不计作人工gold。所有来源标签与原split、分组保留，评测边界不因归集而失效。
+- [stage2/reference](stage2/reference/README.md)：原Wikitext validation的3,760行通用保持评测文本，不混入Shell训练语料。
+
+参考数据分别通过根目录stage2_reference、stage3_reference、stage3_reference_annotations、stage3_reference_provenance配置加载；stage3_reference_reservations单独加载55,522行原隔离关系，或直接加载各reference目录。可独立运行 `python3 scripts/verify_reference.py`。工作台当前统计正式主数据，参考配置未混入其默认查询索引。活动工作树保留运行副本，所有归集文件是独立普通文件，不是指向工作树的软链接。

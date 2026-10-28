@@ -81,7 +81,9 @@ def verify_stage2(root,deep):
 
 def verify(root,deep_stage2=False):
     root=Path(root).resolve()
-    return {'stage2':verify_stage2(root/'stage2',deep_stage2),'stage3':verify_stage3.verify(root/'stage3')}
+    result={'stage2':verify_stage2(root/'stage2',deep_stage2),'stage3':verify_stage3.verify(root/'stage3')}
+    spec=importlib.util.spec_from_file_location('shellguard_reference',Path(__file__).with_name('verify_reference.py'));module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);result['reference']=module.verify(root)
+    return result
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])

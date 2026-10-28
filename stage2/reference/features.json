@@ -1,0 +1,24 @@
+{
+  "data": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "text": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "group_id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_split": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "usage": {
+      "_type": "Value",
+      "dtype": "string"
+    }
+  }
+}
