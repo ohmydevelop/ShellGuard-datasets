@@ -1,0 +1,3 @@
+# 可选HF加载依赖；独立校验脚本仅需Python标准库。
+datasets==5.1.0
+pyarrow==26.0.0

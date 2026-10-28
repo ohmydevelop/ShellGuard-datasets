@@ -1,0 +1,77 @@
+{
+  "data": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "text": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "group_id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "context": {
+      "authorization": {
+        "operations": {
+          "feature": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "resource_scope": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "state": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "process": {
+        "executable": {
+          "_type": "Value",
+          "dtype": "string"
+        },
+        "parent_executable": {
+          "_type": "Value",
+          "dtype": "string"
+        },
+        "parent_cmdline": {
+          "_type": "Value",
+          "dtype": "string"
+        },
+        "network_application_ancestor": {
+          "_type": "Value",
+          "dtype": "bool"
+        }
+      }
+    }
+  },
+  "annotations": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "input_sha256": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "annotations_json": {
+      "_type": "Value",
+      "dtype": "string"
+    }
+  },
+  "provenance": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_json": {
+      "_type": "Value",
+      "dtype": "string"
+    }
+  }
+}

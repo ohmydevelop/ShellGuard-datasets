@@ -1,0 +1,86 @@
+{
+  "data": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "text": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "group_id": {
+      "_type": "Value",
+      "dtype": "string"
+    }
+  },
+  "provenance": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_json": {
+      "_type": "Value",
+      "dtype": "string"
+    }
+  },
+  "annotations": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "dialect": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "parse_status": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "eligible": {
+      "_type": "Value",
+      "dtype": "bool"
+    },
+    "text_eligible": {
+      "_type": "Value",
+      "dtype": "bool"
+    },
+    "ignore_reasons": {
+      "_type": "List",
+      "feature": {
+        "_type": "Value",
+        "dtype": "string"
+      }
+    },
+    "nodes": {
+      "_type": "List",
+      "feature": {
+        "type": {
+          "_type": "Value",
+          "dtype": "string"
+        },
+        "span": {
+          "_type": "List",
+          "feature": {
+            "_type": "Value",
+            "dtype": "int64"
+          }
+        },
+        "parent": {
+          "_type": "Value",
+          "dtype": "int64"
+        },
+        "field": {
+          "_type": "Value",
+          "dtype": "string"
+        },
+        "flags": {
+          "_type": "List",
+          "feature": {
+            "_type": "Value",
+            "dtype": "string"
+          }
+        }
+      }
+    }
+  }
+}

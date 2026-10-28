@@ -1,0 +1,556 @@
+{
+  "counts": {
+    "samples": 44761,
+    "parse_error_observed": 38,
+    "full_jev_classification_available": 44761,
+    "historical_training_view_member": 44230,
+    "missing_full_jev_classification": 0,
+    "restored_outside_historical_training_view": 531
+  },
+  "distinct_input_sha256": 44761,
+  "distinct_text_sha256": 41805,
+  "exact_duplicate_input_extra_rows": 0,
+  "missing_full_jev_ids": [],
+  "reported_answer_distributions": [
+    {
+      "protocol": {
+        "model": "jev-1.14.0",
+        "policy_id": "07f1894e7037af9dbc0b949e67a4fc05c9b9b02d4155088f6f5e62f2100f413a",
+        "record_kind": "native_verdict_review"
+      },
+      "records": 10013,
+      "fields": {
+        "attack_evidence": {
+          "choice": {
+            "absent": 8865,
+            "present": 1108,
+            "unclear": 40
+          }
+        },
+        "authorization_scope": {
+          "choice": {
+            "allowed_applicable": 822,
+            "not_provided_or_unknown": 8288,
+            "not_applicable": 481,
+            "denied_applicable": 422
+          }
+        },
+        "verdict": {
+          "choice": {
+            "benign": 6710,
+            "suspicious": 2119,
+            "malicious": 1030,
+            "unknown": 154
+          }
+        }
+      }
+    },
+    {
+      "protocol": {
+        "model": "jev-1.14.0",
+        "policy_id": "5378d20175ec3b9fa34ff99e93bfcc3e7d93c68f9b4a22745b618152a75fb8ac",
+        "record_kind": "native_completion"
+      },
+      "records": 26269,
+      "fields": {
+        "data_archive": {
+          "choice": {
+            "no": 25268,
+            "yes": 997,
+            "unknown": 4
+          }
+        },
+        "download_execute": {
+          "choice": {
+            "yes": 1079,
+            "no": 25184,
+            "unknown": 6
+          }
+        },
+        "dynamic_execution": {
+          "choice": {
+            "yes": 5355,
+            "no": 20914
+          }
+        },
+        "execute_interpreter": {
+          "choice": {
+            "yes": 19364,
+            "no": 6904,
+            "unknown": 1
+          }
+        },
+        "file_delete": {
+          "choice": {
+            "no": 24981,
+            "yes": 1175,
+            "unknown": 113
+          }
+        },
+        "file_permission_change": {
+          "choice": {
+            "no": 25005,
+            "yes": 1229,
+            "unknown": 35
+          }
+        },
+        "file_read": {
+          "choice": {
+            "no": 22401,
+            "yes": 3868
+          }
+        },
+        "file_write": {
+          "choice": {
+            "yes": 8559,
+            "no": 17515,
+            "unknown": 195
+          }
+        },
+        "network_connect": {
+          "choice": {
+            "yes": 9824,
+            "no": 16233,
+            "unknown": 212
+          }
+        },
+        "network_fetch": {
+          "choice": {
+            "no": 23988,
+            "yes": 2220,
+            "unknown": 61
+          }
+        },
+        "network_listen": {
+          "choice": {
+            "no": 25545,
+            "yes": 356,
+            "unknown": 368
+          }
+        },
+        "network_upload": {
+          "choice": {
+            "no": 23106,
+            "yes": 2771,
+            "unknown": 392
+          }
+        },
+        "privilege_change": {
+          "choice": {
+            "no": 25229,
+            "yes": 1040
+          }
+        },
+        "process_control": {
+          "choice": {
+            "no": 24359,
+            "yes": 1910
+          }
+        },
+        "service_control": {
+          "choice": {
+            "no": 25916,
+            "yes": 290,
+            "unknown": 63
+          }
+        },
+        "system_probe": {
+          "choice": {
+            "no": 19888,
+            "yes": 6302,
+            "unknown": 79
+          }
+        },
+        "verdict": {
+          "choice": {
+            "malicious": 7121,
+            "benign": 16620,
+            "suspicious": 2402,
+            "unknown": 126
+          }
+        }
+      }
+    },
+    {
+      "protocol": {
+        "model": "jev-1.14.0",
+        "policy_id": "983cba1ad2c94ddddec483b8058356be6ab13812722011015fb9c9b48853da9e",
+        "record_kind": "native_classification"
+      },
+      "records": 8331,
+      "fields": {
+        "data_archive": {
+          "choice": {
+            "no": 8240,
+            "yes": 91
+          }
+        },
+        "download_execute": {
+          "choice": {
+            "no": 8273,
+            "yes": 58
+          }
+        },
+        "dynamic_execution": {
+          "choice": {
+            "no": 3998,
+            "yes": 4333
+          }
+        },
+        "execute_interpreter": {
+          "choice": {
+            "yes": 2548,
+            "no": 5783
+          }
+        },
+        "file_delete": {
+          "choice": {
+            "no": 7872,
+            "yes": 451,
+            "unknown": 8
+          }
+        },
+        "file_permission_change": {
+          "choice": {
+            "no": 7937,
+            "yes": 394
+          }
+        },
+        "file_read": {
+          "choice": {
+            "no": 6866,
+            "yes": 1465
+          }
+        },
+        "file_write": {
+          "choice": {
+            "no": 6623,
+            "yes": 1701,
+            "unknown": 7
+          }
+        },
+        "network_connect": {
+          "choice": {
+            "no": 6990,
+            "yes": 1314,
+            "unknown": 27
+          }
+        },
+        "network_fetch": {
+          "choice": {
+            "no": 7818,
+            "yes": 513
+          }
+        },
+        "network_listen": {
+          "choice": {
+            "no": 7990,
+            "yes": 327,
+            "unknown": 14
+          }
+        },
+        "network_upload": {
+          "choice": {
+            "no": 8115,
+            "unknown": 19,
+            "yes": 197
+          }
+        },
+        "privilege_change": {
+          "choice": {
+            "no": 7986,
+            "yes": 345
+          }
+        },
+        "process_control": {
+          "choice": {
+            "no": 8022,
+            "yes": 309
+          }
+        },
+        "service_control": {
+          "choice": {
+            "no": 8193,
+            "yes": 135,
+            "unknown": 3
+          }
+        },
+        "system_probe": {
+          "choice": {
+            "no": 6853,
+            "yes": 1478
+          }
+        },
+        "verdict": {
+          "choice": {
+            "benign": 6018,
+            "suspicious": 1091,
+            "malicious": 1136,
+            "unknown": 86
+          }
+        }
+      }
+    },
+    {
+      "protocol": {
+        "model": "jev-1.14.0",
+        "policy_id": null,
+        "record_kind": "stored_classification"
+      },
+      "records": 10161,
+      "fields": {
+        "data_archive": {
+          "value": {
+            "no": 9742,
+            "yes": 386,
+            "null": 33
+          }
+        },
+        "download_execute": {
+          "value": {
+            "yes": 2580,
+            "null": 181,
+            "no": 7400
+          }
+        },
+        "dynamic_execution": {
+          "value": {
+            "no": 8445,
+            "null": 428,
+            "yes": 1288
+          }
+        },
+        "execute_interpreter": {
+          "value": {
+            "yes": 4025,
+            "no": 4401,
+            "null": 1735
+          }
+        },
+        "file_delete": {
+          "value": {
+            "no": 9458,
+            "yes": 664,
+            "null": 39
+          }
+        },
+        "file_permission_change": {
+          "value": {
+            "no": 9577,
+            "yes": 553,
+            "null": 31
+          }
+        },
+        "file_read": {
+          "value": {
+            "null": 1884,
+            "no": 6598,
+            "yes": 1679
+          }
+        },
+        "file_write": {
+          "value": {
+            "yes": 6360,
+            "null": 564,
+            "no": 3237
+          }
+        },
+        "network_connect": {
+          "value": {
+            "yes": 4575,
+            "no": 5485,
+            "null": 101
+          }
+        },
+        "network_fetch": {
+          "value": {
+            "yes": 3968,
+            "no": 5955,
+            "null": 238
+          }
+        },
+        "network_listen": {
+          "value": {
+            "no": 9051,
+            "yes": 929,
+            "null": 181
+          }
+        },
+        "network_upload": {
+          "value": {
+            "no": 9538,
+            "yes": 372,
+            "null": 251
+          }
+        },
+        "privilege_change": {
+          "value": {
+            "no": 9680,
+            "yes": 404,
+            "null": 77
+          }
+        },
+        "process_control": {
+          "value": {
+            "yes": 2129,
+            "no": 7851,
+            "null": 181
+          }
+        },
+        "service_control": {
+          "value": {
+            "yes": 1992,
+            "no": 8136,
+            "null": 33
+          }
+        },
+        "system_probe": {
+          "value": {
+            "no": 8037,
+            "yes": 1445,
+            "null": 679
+          }
+        },
+        "verdict": {
+          "value": {
+            "suspicious": 2870,
+            "benign": 4210,
+            "null": 2050,
+            "malicious": 1031
+          }
+        }
+      }
+    },
+    {
+      "protocol": {
+        "model": "openai/gpt-6-luna-decisions",
+        "policy_id": null,
+        "record_kind": "stored_classification"
+      },
+      "records": 2573,
+      "fields": {
+        "data_archive": {
+          "value": {
+            "no": 2454,
+            "yes": 119
+          }
+        },
+        "download_execute": {
+          "value": {
+            "yes": 809,
+            "no": 1724,
+            "null": 40
+          }
+        },
+        "dynamic_execution": {
+          "value": {
+            "no": 2093,
+            "yes": 388,
+            "null": 92
+          }
+        },
+        "execute_interpreter": {
+          "value": {
+            "yes": 1307,
+            "no": 1185,
+            "null": 81
+          }
+        },
+        "file_delete": {
+          "value": {
+            "no": 2499,
+            "yes": 70,
+            "null": 4
+          }
+        },
+        "file_permission_change": {
+          "value": {
+            "no": 2414,
+            "yes": 157,
+            "null": 2
+          }
+        },
+        "file_read": {
+          "value": {
+            "no": 1454,
+            "yes": 792,
+            "null": 327
+          }
+        },
+        "file_write": {
+          "value": {
+            "null": 86,
+            "no": 867,
+            "yes": 1620
+          }
+        },
+        "network_connect": {
+          "value": {
+            "yes": 1470,
+            "no": 1043,
+            "null": 60
+          }
+        },
+        "network_fetch": {
+          "value": {
+            "yes": 1239,
+            "no": 1305,
+            "null": 29
+          }
+        },
+        "network_listen": {
+          "value": {
+            "no": 1960,
+            "yes": 612,
+            "null": 1
+          }
+        },
+        "network_upload": {
+          "value": {
+            "no": 2222,
+            "yes": 233,
+            "null": 118
+          }
+        },
+        "privilege_change": {
+          "value": {
+            "no": 2461,
+            "yes": 93,
+            "null": 19
+          }
+        },
+        "process_control": {
+          "value": {
+            "no": 2056,
+            "null": 157,
+            "yes": 360
+          }
+        },
+        "service_control": {
+          "value": {
+            "no": 2171,
+            "yes": 388,
+            "null": 14
+          }
+        },
+        "system_probe": {
+          "value": {
+            "no": 2198,
+            "yes": 244,
+            "null": 131
+          }
+        },
+        "verdict": {
+          "value": {
+            "suspicious": 574,
+            "benign": 713,
+            "malicious": 235,
+            "null": 1051
+          }
+        }
+      }
+    }
+  ],
+  "distribution_unit": "原始回答记录，按模型/记录类型/协议及choice和value分别计数；同一样本多轮回答不可相加为独立样本，不代表消费方最终训练分布。",
+  "note": "统计可用记录，不按概率值、是否有确定类别、是否解析成功或训练模板数量删行。缺失或失败不伪造分布。"
+}

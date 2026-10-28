@@ -1,0 +1,145 @@
+{
+  "parser": {
+    "name": "tree-sitter-bash",
+    "binding_version": "0.26.0",
+    "language_version": "0.25.1",
+    "facts_are_not_training_labels": true
+  },
+  "schema": "shellguard-stage3-observations-v1",
+  "model_independent": true,
+  "partitioning": "unsplit",
+  "producer_applies_confidence_threshold": false,
+  "producer_assigns_final_training_labels": false,
+  "producer_drops_samples_for_training_policy": false,
+  "data": {
+    "rows": 44761,
+    "files": [
+      {
+        "path": "data/part-00000.jsonl.gz",
+        "rows": 44761,
+        "bytes": 4422225,
+        "sha256": "aa8fb1d26a3778e3ac285cd2e57f0d3ec85bb707941904fc35092a4140a34e05",
+        "uncompressed_sha256": "8ee9557e12b2ea3ff1980676aee7db95cb70dc9bf08bc3c253ecb417081a41e9"
+      }
+    ],
+    "content_sha256": "8ee9557e12b2ea3ff1980676aee7db95cb70dc9bf08bc3c253ecb417081a41e9"
+  },
+  "annotations": {
+    "rows": 44761,
+    "files": [
+      {
+        "path": "annotations/part-00000.jsonl.gz",
+        "rows": 44761,
+        "bytes": 29892230,
+        "sha256": "05ef5c46db29faaf31eed6aeb25e52b375150c0df05ba10889a7763556610466",
+        "uncompressed_sha256": "25c5c92e480f20ad5a07ef6ed9d73dad1a46079ca4ede33cb6240ec437559a3f"
+      }
+    ],
+    "content_sha256": "25c5c92e480f20ad5a07ef6ed9d73dad1a46079ca4ede33cb6240ec437559a3f"
+  },
+  "provenance": {
+    "rows": 44761,
+    "files": [
+      {
+        "path": "provenance/part-00000.jsonl.gz",
+        "rows": 44761,
+        "bytes": 55324108,
+        "sha256": "1dcf03a37fea7194d6af7e5b676e8509bb621dfb36988051098366e3b999007c",
+        "uncompressed_sha256": "2d8dcfab905cb787b1b0489bd9b7e40a1b87f5d5836e9e571b20da3e07ec8d96"
+      }
+    ],
+    "content_sha256": "2d8dcfab905cb787b1b0489bd9b7e40a1b87f5d5836e9e571b20da3e07ec8d96"
+  },
+  "counts": {
+    "samples": 44761,
+    "parse_error_observed": 38,
+    "full_jev_classification_available": 44761,
+    "historical_training_view_member": 44230,
+    "missing_full_jev_classification": 0,
+    "restored_outside_historical_training_view": 531
+  },
+  "annotation_record_kinds": {
+    "historical_label_metadata": 1806,
+    "native_completion": 26306,
+    "model_reference": 24382,
+    "native_classification": 8352,
+    "native_verdict_review": 10026,
+    "stored_classification": 12734,
+    "evidence_and_ground": 12147,
+    "stored_hard_annotation": 180
+  },
+  "annotation_models": {
+    "not_recorded": 1877,
+    "jev-1.14.0": 88773,
+    "openai/gpt-6-luna-decisions": 5103,
+    "deepseek-v4-flash": 60,
+    "gpt-5.6-sol": 60,
+    "jev-1.13.0": 60
+  },
+  "source_cases": {
+    "rows": 744,
+    "files": [
+      {
+        "path": "source-cases/part-00000.jsonl.gz",
+        "rows": 744,
+        "bytes": 61181,
+        "sha256": "6eefbcaaad1877ed605ec129fe55a1c05c4fe640818e947f08262c8287a6e7a8",
+        "uncompressed_sha256": "87d73df56d3a51973894ae6615f3341188e0409ef0e8dd275e1ad91b116cfd8d"
+      }
+    ],
+    "content_sha256": "87d73df56d3a51973894ae6615f3341188e0409ef0e8dd275e1ad91b116cfd8d"
+  },
+  "metadata_files": [
+    {
+      "path": "NOTICE.json",
+      "bytes": 39479,
+      "sha256": "8f5e9ba6683c8b907990d7d9a36f0f250f1b33d0f45fd2db3c80e6d786429410"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3482,
+      "sha256": "c94bf5035f7337d054441d63f04b9fdb6acaeeb20b5ec694007631136bb2a2a1"
+    },
+    {
+      "path": "coverage.json",
+      "bytes": 12242,
+      "sha256": "f603ff141b74e976825d6d05c580679bb4505cd11a8d301b6cbd197c91736055"
+    },
+    {
+      "path": "features.json",
+      "bytes": 1453,
+      "sha256": "c1e60978fa36c2ed72a69df5af7cfa62657ba50e9bef5baa29b94700465a845e"
+    },
+    {
+      "path": "policies/07f1894e7037af9dbc0b949e67a4fc05c9b9b02d4155088f6f5e62f2100f413a.json",
+      "bytes": 14044,
+      "sha256": "1e262a2b3f9a604e06405d0144e019d5a1ea94aad7b9bdf5509a5d822096fa49"
+    },
+    {
+      "path": "policies/5378d20175ec3b9fa34ff99e93bfcc3e7d93c68f9b4a22745b618152a75fb8ac.json",
+      "bytes": 18423,
+      "sha256": "80cd4644a7ffcf4b9ccbd6c0df82e5f29eff18b3b1aef26f0d379ef76a056cc3"
+    },
+    {
+      "path": "policies/983cba1ad2c94ddddec483b8058356be6ab13812722011015fb9c9b48853da9e.json",
+      "bytes": 4348,
+      "sha256": "251f7f611cf91bda2b5406227e9e736be7d2ccf57605f0c227dbf6a0ec15643e"
+    },
+    {
+      "path": "policies/ab69a5a22a9d8995b2dd6bc4b153c91f43acf1aff0ffd6c999994e8665a25f6c.json",
+      "bytes": 3175,
+      "sha256": "94cb3b908a8aced5c6dc0f8032a9ad079b1e417218b2136a20e86374a6e3bb28"
+    },
+    {
+      "path": "taxonomy.json",
+      "bytes": 1075,
+      "sha256": "97ac50d1ec68728d98c3e65a83a09844caf42f68cc75b4ba31cbaacf75e67e3f"
+    }
+  ],
+  "source_snapshots": {
+    "stage3": "fc9a40d46d398e6618aeef5d5e1e991ab533db223ba1f6166843a5f4bd38719e",
+    "stage3/experimental/expert-rules-v1": "8c98394a74990babde327a268506a35d5d8dd2d915cb23a57b931888126addbf",
+    "stage3/experimental/expert-rules-v2": "bdd3ff27f866ac9770b38c2055a659ae1798ab7acf71d43541a27944ff714cb1"
+  },
+  "source_snapshots_note": "历史来源身份，仅作行内证据回放；不要求存在同名文件或旧数据目录。"
+}

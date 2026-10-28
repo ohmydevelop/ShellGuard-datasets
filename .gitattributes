@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.gz -text
+stage2/data/*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+stage2/annotations/*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+stage2/provenance/*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+stage3/annotations/*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+stage3/provenance/*.jsonl.gz filter=lfs diff=lfs merge=lfs -text

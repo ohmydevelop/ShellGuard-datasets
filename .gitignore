@@ -1,0 +1,6 @@
+.cache/
+.venv/
+.cleanup/
+__pycache__/
+*.pyc
+PLAN.md

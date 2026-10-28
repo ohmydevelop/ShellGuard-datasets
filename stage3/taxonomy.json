@@ -1,0 +1,34 @@
+{
+  "risk_categories": [
+    "benign",
+    "suspicious",
+    "malicious"
+  ],
+  "teacher_abstention_token": "unknown",
+  "actions": [
+    "execute_interpreter",
+    "download_execute",
+    "dynamic_execution",
+    "network_fetch",
+    "network_upload",
+    "network_connect",
+    "network_listen",
+    "file_read",
+    "file_write",
+    "file_delete",
+    "file_permission_change",
+    "system_probe",
+    "process_control",
+    "service_control",
+    "privilege_change",
+    "data_archive"
+  ],
+  "threshold_owner": "consumer",
+  "risk_definitions": {
+    "benign": "可见的普通操作，或在明确授权范围内且没有攻击证据的操作。",
+    "suspicious": "可见高风险机制，但恶意证据不足。",
+    "malicious": "明确攻击机制，或在适用授权范围内实际执行被禁止的操作。",
+    "unknown": "教师无法仅凭可见输入可靠裁决；这是弃权，不等于正常。"
+  },
+  "note": "这里只声明语义和字段。原始教师unknown、历史stored value=null、传输失败、消费端弃权不是同一件事。"
+}
