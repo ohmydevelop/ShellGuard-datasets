@@ -17,7 +17,7 @@ python3 -m unittest discover -s workbench/tests -v
 - 模拟保存失败后保留原编辑内容，不跳离编辑器；网络恢复后可继续保存。另一个窗口更新导致409时，可复制草稿、载入最新修订并显式合并，未自动覆盖任何记录。
 - 新建命令中的HTML/XSS字符串始终作为文本，不产生图片或脚本执行。
 - 草稿刷新后恢复；明确否定与未知分别保存；确认后才进入导出。
-- 金标JSONL通过独立HF目录加载，与原JSONL逐行相等；上下文、未知行为和gold_fields保持。
+- 金标JSONL通过独立HF目录加载，与原JSONL逐行相等；上下文、未知行为和gold_fields保持；显式HF类型使全为null的行为列仍为可空bool，避免后续添加明确行为时类型漂移。
 - 明暗主题、对话框关闭、手机布局及390/768/1024/1440px无横向溢出。
 
 可选浏览器检查需要Playwright、Chrome及requirements-loader.txt中的HF依赖，执行 `python3 -m workbench.tests.browser_flow`。该命令自动使用临时人工目录，不创建正式测试金标。

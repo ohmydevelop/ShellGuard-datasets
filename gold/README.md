@@ -12,6 +12,182 @@
         }
       ]
     }
+  ],
+  "dataset_info": [
+    {
+      "config_name": "gold",
+      "features": [
+        {
+          "name": "id",
+          "dtype": "string"
+        },
+        {
+          "name": "stage",
+          "dtype": "string"
+        },
+        {
+          "name": "source_split",
+          "dtype": "string"
+        },
+        {
+          "name": "text",
+          "dtype": "string"
+        },
+        {
+          "name": "group_id",
+          "dtype": "string"
+        },
+        {
+          "name": "input_sha256",
+          "dtype": "string"
+        },
+        {
+          "name": "reviewer",
+          "dtype": "string"
+        },
+        {
+          "name": "rationale",
+          "dtype": "string"
+        },
+        {
+          "name": "reviewed_at",
+          "dtype": "string"
+        },
+        {
+          "name": "context",
+          "struct": [
+            {
+              "name": "authorization",
+              "struct": [
+                {
+                  "name": "operations",
+                  "list": "string"
+                },
+                {
+                  "name": "resource_scope",
+                  "dtype": "string"
+                },
+                {
+                  "name": "state",
+                  "dtype": "string"
+                }
+              ]
+            },
+            {
+              "name": "process",
+              "struct": [
+                {
+                  "name": "executable",
+                  "dtype": "string"
+                },
+                {
+                  "name": "parent_executable",
+                  "dtype": "string"
+                },
+                {
+                  "name": "parent_cmdline",
+                  "dtype": "string"
+                },
+                {
+                  "name": "network_application_ancestor",
+                  "dtype": "bool"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "labels",
+          "struct": [
+            {
+              "name": "verdict",
+              "dtype": "string"
+            },
+            {
+              "name": "actions",
+              "struct": [
+                {
+                  "name": "execute_interpreter",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "download_execute",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "dynamic_execution",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "network_fetch",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "network_upload",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "network_connect",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "network_listen",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "file_read",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "file_write",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "file_delete",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "file_permission_change",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "system_probe",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "process_control",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "service_control",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "privilege_change",
+                  "dtype": "bool"
+                },
+                {
+                  "name": "data_archive",
+                  "dtype": "bool"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "gold_fields",
+          "list": "string"
+        },
+        {
+          "name": "revision",
+          "dtype": "int64"
+        },
+        {
+          "name": "model_reference_viewed",
+          "dtype": "bool"
+        }
+      ]
+    }
   ]
 }
 ---

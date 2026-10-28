@@ -3,6 +3,7 @@ import json,re,sqlite3
 from pathlib import Path
 from .index import Connection,canonical,connect,unpack
 from .store import ValidationError
+from .gold_schema import card,features
 
 SOURCE_NAMES={'stage3':'原始主池','stage3/experimental/expert-rules-v1':'专家试验','stage3/experimental/expert-rules-v2':'专家扩样','stage2':'Shell语料','人工构建':'人工构建'}
 
@@ -76,8 +77,9 @@ class Service:
             os.replace(temp,directory/'annotations.jsonl')
         finally:
             if os.path.exists(temp):os.unlink(temp)
-        card={'license':'other','configs':[{'config_name':'gold','default':True,'data_files':[{'split':'unsplit','path':'data/annotations.jsonl'}]}]}
-        readme=self.gold.directory/'README.md';body=readme.read_text() if readme.exists() else '# 人工金标\n\n本数据仅包含用户明确确认的人工判断。\n'
+        metadata=card(self.root,self.gold.actions);readme=self.gold.directory/'README.md';body=readme.read_text() if readme.exists() else '# 人工金标\n\n本数据仅包含用户明确确认的人工判断。\n'
         if body.startswith('---\n'):body=body.split('---',2)[2].lstrip()
-        if not readme.exists() or not readme.read_text().startswith('---\n'):readme.write_text('---\n'+json.dumps(card,ensure_ascii=False,indent=2)+'\n---\n'+body)
+        text='---\n'+json.dumps(metadata,ensure_ascii=False,indent=2)+'\n---\n'+body
+        if not readme.exists() or readme.read_text()!=text:readme.write_text(text)
+        (self.gold.directory/'features.json').write_text(json.dumps({'data':features(self.root,self.gold.actions)},ensure_ascii=False,indent=2)+'\n')
         return raw

@@ -1,0 +1,164 @@
+{
+  "data": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "stage": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_split": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "text": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "group_id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "input_sha256": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "reviewer": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "rationale": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "reviewed_at": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "context": {
+      "authorization": {
+        "operations": {
+          "feature": {
+            "dtype": "string",
+            "_type": "Value"
+          },
+          "_type": "List"
+        },
+        "resource_scope": {
+          "dtype": "string",
+          "_type": "Value"
+        },
+        "state": {
+          "dtype": "string",
+          "_type": "Value"
+        }
+      },
+      "process": {
+        "executable": {
+          "_type": "Value",
+          "dtype": "string"
+        },
+        "parent_executable": {
+          "_type": "Value",
+          "dtype": "string"
+        },
+        "parent_cmdline": {
+          "_type": "Value",
+          "dtype": "string"
+        },
+        "network_application_ancestor": {
+          "_type": "Value",
+          "dtype": "bool"
+        }
+      }
+    },
+    "labels": {
+      "verdict": {
+        "_type": "Value",
+        "dtype": "string"
+      },
+      "actions": {
+        "execute_interpreter": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "download_execute": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "dynamic_execution": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "network_fetch": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "network_upload": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "network_connect": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "network_listen": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "file_read": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "file_write": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "file_delete": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "file_permission_change": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "system_probe": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "process_control": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "service_control": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "privilege_change": {
+          "_type": "Value",
+          "dtype": "bool"
+        },
+        "data_archive": {
+          "_type": "Value",
+          "dtype": "bool"
+        }
+      }
+    },
+    "gold_fields": {
+      "_type": "List",
+      "feature": {
+        "_type": "Value",
+        "dtype": "string"
+      }
+    },
+    "revision": {
+      "_type": "Value",
+      "dtype": "int64"
+    },
+    "model_reference_viewed": {
+      "_type": "Value",
+      "dtype": "bool"
+    }
+  }
+}

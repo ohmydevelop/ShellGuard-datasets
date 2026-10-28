@@ -59,7 +59,7 @@ function filter(key,value){state.filters[key]=value;state.filters.page=1;if(key=
 function updateSaveStatus(text,type=''){const el=$('#save-status');if(el){el.textContent=text;el.className='save-status '+type;}}
 function draftSnapshot(){return {input_sha256:state.sample.input_sha,expected_revision:state.revision,form:state.form};}
 function markDirty(){if(!state.sample)return;state.dirty=true;localStorage.setItem(outboxKey(state.sample),JSON.stringify(draftSnapshot()));updateSaveStatus('有未保存修改','pending');clearTimeout(draftTimer);draftTimer=setTimeout(()=>persist('draft').catch(showSaveError),1000);}
-function showSaveError(error){updateSaveStatus('保存失败 · 浏览器草稿已保留','error');toast(error.message,'error');if(error.status===409&&state.sample&&state.form){state.savedConflict=draftSnapshot();modal('修订冲突，当前修改已保留','<p class=field-help>另一窗口已经更新此样本。你的草稿仍在本页，可以先复制，再载入最新修订；载入后也可显式合并本地草稿。</p>',button('复制我的草稿','copy-local','secondary')+button('载入最新修订','load-latest','primary'));}}
+function showSaveError(error){if(error.handled)return;error.handled=true;updateSaveStatus('保存失败 · 浏览器草稿已保留','error');toast(error.message,'error');if(error.status===409&&state.sample&&state.form){state.savedConflict=draftSnapshot();modal('修订冲突，当前修改已保留','<p class=field-help>另一窗口已经更新此样本。你的草稿仍在本页，可以先复制，再载入最新修订；载入后也可显式合并本地草稿。</p>',button('复制我的草稿','copy-local','secondary')+button('载入最新修订','load-latest','primary'));}}
 async function persist(status='draft'){
  clearTimeout(draftTimer);if(state.saving)await state.saving;if(!state.sample || !state.form || status==='draft'&&!state.dirty)return;
  const sample=state.sample;const form=structuredClone(state.form);const signature=JSON.stringify(form);const payload={...form,stage:sample.stage,id:sample.id,input_sha256:sample.input_sha,expected_revision:state.revision,status};
@@ -67,6 +67,7 @@ async function persist(status='draft'){
  updateSaveStatus('正在保存…');document.querySelectorAll('.commit-buttons button').forEach(b=>b.disabled=true);
  const promise=post('/reviews',payload);state.saving=promise;
  try{const saved=await promise;if(state.sample?.id===sample.id&&state.sample?.stage===sample.stage){state.revision=saved.revision;state.sample.review=saved;state.dirty=JSON.stringify(state.form)!==signature;if(!state.dirty)localStorage.removeItem(outboxKey(sample));else localStorage.setItem(outboxKey(sample),JSON.stringify(draftSnapshot()));updateSaveStatus(date(saved.updated_at)+' 已保存','saved');$('#review-status-tag').innerHTML=statusTag(saved.status);if(saved.reviewer)localStorage.setItem(reviewerKey,saved.reviewer);}return saved;}
+ catch(error){showSaveError(error);throw error;}
  finally{state.saving=null;document.querySelectorAll('.commit-buttons button').forEach(b=>b.disabled=false);}
 }
 async function flushDraft(){clearTimeout(draftTimer);if(state.saving)await state.saving;while(state.sample&&state.dirty)await persist('draft');}
@@ -125,7 +126,7 @@ const actions={
  'create-submit':async()=>{let context=null;const raw=$('#new-context').value.trim();if(raw){try{context=JSON.parse(raw);}catch{throw new Error('可信上下文请输入有效JSON对象或null。');}}const result=await post('/manual',{text:$('#new-code').value,context,group_id:$('#new-group').value,reviewer:localStorage.getItem(reviewerKey)||''});closeModal();state.queue=null;state.queueFilters={...defaults,stage:result.stage,status:'pending'};toast(result.existing?'已打开现有的相同输入，避免重复创建。':'人工样本已保存，现在可以标注。');await navigate(`#/review?stage=${result.stage}&id=${encodeURIComponent(result.id)}`);}
 };
 
-document.addEventListener('click',async event=>{const target=event.target.closest('[data-action]');if(!target||target.disabled)return;const action=actions[target.dataset.action];if(!action)return;event.preventDefault();try{await action(target);}catch(error){showSaveError(error);}});
+document.addEventListener('click',async event=>{const target=event.target.closest('[data-action]');if(!target||target.disabled)return;const action=actions[target.dataset.action];if(!action)return;event.preventDefault();try{await action(target);}catch(error){if(!error.handled)toast(error.message,'error');}});
 document.addEventListener('input',event=>{if(event.target.id==='search-input'){state.filters.q=event.target.value;state.filters.page=1;clearTimeout(searchTimer);searchTimer=setTimeout(fetchRows,220);}else if(state.form&&['rationale','reviewer'].includes(event.target.id)){state.form[event.target.id]=event.target.value;markDirty();}});
 document.addEventListener('change',event=>{const fields={'status-filter':'status','sort-filter':'sort','choice-filter':'choice','priority-filter':'priority','split-filter':'split'};if(fields[event.target.id])filter(fields[event.target.id],event.target.value);});
 document.addEventListener('keydown',async event=>{
@@ -137,7 +138,7 @@ document.addEventListener('keydown',async event=>{
  else if(!editing&&state.form&&['j','k'].includes(event.key)){event.preventDefault();await nextSample(event.key==='j'?-1:1);}
  else if(!editing&&event.key==='/') {event.preventDefault();$('#search-input')?.focus();}
  else if(event.key==='Enter'&&event.target.matches('tr[data-action]')){event.preventDefault();await actions['open-sample'](event.target);}
- }catch(error){showSaveError(error);}
+ }catch(error){if(!error.handled)toast(error.message,'error');}
 });
 window.addEventListener('beforeunload',event=>{if(state.dirty||state.saving){event.preventDefault();event.returnValue='';}});
 document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();$('#main').focus();});
