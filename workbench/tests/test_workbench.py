@@ -71,6 +71,16 @@ class WorkbenchCase(unittest.TestCase):
     def test_pagination_retains_explicit_sort_order(self):
         manual=[self.gold.create({'text':text,'context':None}) for text in ['echo x','echo a little longer','echo medium']]
         result=self.service.list({'stage':'manual','sort':'longest','limit':2});self.assertEqual([r['id'] for r in result['rows']],[manual[1]['id'],manual[2]['id']]);self.assertEqual(self.service.list({'stage':'manual','sort':'longest','limit':2,'page':2})['rows'][0]['id'],manual[0]['id'])
+    def test_wildcard_binding_accepts_destination_ip_and_same_origin_write(self):
+        server=AppServer(('0.0.0.0',0),self.service);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start();base=f'http://127.0.0.2:{server.server_port}';client=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        try:
+            with client.open(base+'/api/meta') as response:token=json.load(response)['token']
+            raw=json.dumps(self.payload(stage='stage3',id='fixture')).encode()
+            with client.open(urllib.request.Request(base+'/api/reviews',data=raw,headers={'Content-Type':'application/json','X-Workspace-Token':token,'Origin':base})) as response:self.assertEqual(json.load(response)['status'],'gold')
+            for headers in [{'Host':f'192.0.2.1:{server.server_port}'},{'Host':f'evil.example:{server.server_port}'}]:
+                with self.assertRaises(urllib.error.HTTPError) as error:client.open(urllib.request.Request(base+'/api/meta',headers=headers))
+                self.assertEqual(error.exception.code,403)
+        finally:server.shutdown();server.server_close();thread.join()
     def test_http_requires_token_and_blocks_host_rebinding(self):
         server=AppServer(('127.0.0.1',0),self.service);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start();base=f'http://127.0.0.1:{server.server_port}'
         try:

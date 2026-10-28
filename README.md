@@ -146,7 +146,7 @@ for sample, annotation in zip(samples, annotations):
 python3 -m workbench.server
 ```
 
-打开 <http://127.0.0.1:8787>。首次会构建可重建查询索引，后续直接复用。原始stage2/stage3保持只读；人工事实写入[gold](gold/README.md)，未人工确认前不会生成假金标。gold/events.jsonl是持久化人工作业，不应作为缓存删除。
+默认监听 `0.0.0.0:8787`，通过 `http://<主机IP>:8787` 访问（当前 <http://192.168.8.206:8787>）。首次会构建可重建查询索引，后续直接复用。原始stage2/stage3保持只读；人工事实写入[gold](gold/README.md)，未人工确认前不会生成假金标。gold/events.jsonl是持久化人工作业，不应作为缓存删除。
 
 ## 数据约定
 

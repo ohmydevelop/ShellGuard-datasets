@@ -33,10 +33,11 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError,ConnectionResetError):pass
     def valid_host(self):
         host=self.headers.get('Host','');port=self.server.server_port
-        return host in {f'127.0.0.1:{port}',f'localhost:{port}',f'[::1]:{port}'}
+        local_ip=self.connection.getsockname()[0]
+        return len(self.headers.get_all('Host',[]))==1 and host in {f'{local_ip}:{port}',f'127.0.0.1:{port}',f'localhost:{port}',f'[::1]:{port}'}
     def do_GET(self):
         try:
-            if not self.valid_host():return self.send(403,{'error':'只允许本地工作台地址'})
+            if not self.valid_host():return self.send(403,{'error':'请使用工作台所在主机的IP地址访问'})
             url=urlsplit(self.path);path=unquote(url.path);service=self.server.service;parts=path.strip('/').split('/')
             if path=='/api/meta':
                 return self.send(200,{'token':self.server.token,'actions':ACTION_NAMES,'risk_names':{'benign':'正常','suspicious':'可疑','malicious':'恶意'},'dataset_fingerprint':self._fingerprint(),'gold_directory':str(service.gold.directory)})
@@ -88,14 +89,14 @@ class Handler(BaseHTTPRequestHandler):
             print('保存失败：'+repr(e),file=sys.stderr,flush=True);self.send(500,{'error':'保存失败，请保留当前内容并检查服务日志，不要删除人工事件账本。'})
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',nargs='?',choices=['serve','index'],default='serve');p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--port',type=int,default=8787);p.add_argument('--gold-dir',type=Path);p.add_argument('--rebuild',action='store_true');a=p.parse_args();root=a.root.resolve();index=root/'workbench/.local/index.sqlite'
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('command',nargs='?',choices=['serve','index'],default='serve');p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--host',default='0.0.0.0',help='监听地址，默认0.0.0.0，可用主机IP访问');p.add_argument('--port',type=int,default=8787);p.add_argument('--gold-dir',type=Path);p.add_argument('--rebuild',action='store_true');a=p.parse_args();root=a.root.resolve();index=root/'workbench/.local/index.sqlite'
     if a.rebuild:
         if a.command!='index':p.error('--rebuild只用于停止服务后的index命令')
         for suffix in ['', '-wal','-shm']:Path(str(index)+suffix).unlink(missing_ok=True)
     build(root,index)
     if a.command=='index':return
-    actions=json.loads((root/'stage3/taxonomy.json').read_text())['actions'];gold=GoldStore(a.gold_dir or root/'gold',actions);service=Service(root,index,gold);server=AppServer(('127.0.0.1',a.port),service)
-    print(f'ShellGuard工作台：http://127.0.0.1:{server.server_port}（仅本地访问）',flush=True)
+    actions=json.loads((root/'stage3/taxonomy.json').read_text())['actions'];gold=GoldStore(a.gold_dir or root/'gold',actions);service=Service(root,index,gold);server=AppServer((a.host,a.port),service)
+    print(f'ShellGuard工作台监听：http://{a.host}:{server.server_port}（通过主机IP访问）',flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass
     finally:server.server_close()
