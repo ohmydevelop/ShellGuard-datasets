@@ -153,8 +153,8 @@
     "workbench/static/favicon.svg": "1cab0fe58f68ba89f63baf5148ecdb91416097a9fe265ca25718cf9007fc8740",
     "workbench/static/index.html": "36988ddaf8cfca1bee00e53f13211bb883ebd8a09464ebe991ae0804d0b90729",
     "workbench/static/style.css": "76b7e01f2b0a31a81a6a3899b8c34faa0afb41845e39df58286b1f7d286209da",
-    "workbench/static/ui.js": "249b7ef8317da2201a6bbc8383c8053d0608a0e4b661c2864782946553a614ef",
-    "workbench/static/views.js": "2baa292850fa29f0b1cc80828ddf0aada694c19faabfe86764a269af6bdcd02f",
+    "workbench/static/ui.js": "63af483d89979e0cf8c3b2fd4c91994a3060283b071f506304cd965278d67772",
+    "workbench/static/views.js": "ebe9e492d6b7ff634205b6723dec36db0708c8c6b1eea68c6b96ac99603056f0",
     "workbench/store.py": "9256f38526fc04887d23282edaa3bf0208da163d945c35b419a3be5268ea9981",
     "workbench/tests/browser_flow.py": "a3a4701489d9dede988f1a31d073728afd578f184bbfa5263b090921e5ee2819",
     "workbench/tests/test_workbench.py": "7a61ef573124cba3918c522e9fdd5989fafb997338946136e37b2be6dbec25ff"
