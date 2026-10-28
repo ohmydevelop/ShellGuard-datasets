@@ -21,3 +21,18 @@ export function codeBox(text,characters) {
 }
 export function toast(message,type='success') {const div=document.createElement('div');div.className='toast '+type;div.innerHTML=icon(type==='error'?'info':'check')+`<span>${e(message)}</span>`;document.querySelector('#toast-region').append(div);setTimeout(()=>div.remove(),4500);}
 export function jsonBlock(value) {return `<pre class="json-view">${e(JSON.stringify(value,null,2))}</pre>`;}
+
+// getRandomValues可在普通局域网HTTP使用，标签页身份不承担认证职责。
+export function newTabId() {
+  if (typeof globalThis.crypto.randomUUID==='function') return globalThis.crypto.randomUUID();
+  return Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+}
+export async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try { await navigator.clipboard.writeText(text); return; } catch { /* 权限拒绝时使用浏览器复制命令。 */ }
+  }
+  const previous=document.activeElement,field=document.createElement('textarea');
+  field.value=text;field.setAttribute('aria-label','待复制内容');field.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.append(field);
+  try {field.focus();field.select();field.setSelectionRange(0,field.value.length);if(!document.execCommand('copy'))throw new Error('浏览器未允许复制，请选中文本后手动复制。');}
+  finally {field.remove();if(previous?.isConnected)previous.focus();}
+}

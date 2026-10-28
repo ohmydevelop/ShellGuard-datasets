@@ -143,23 +143,25 @@
     "stage3/source-cases/part-00000.jsonl.gz": "6eefbcaaad1877ed605ec129fe55a1c05c4fe640818e947f08262c8287a6e7a8",
     "stage3/taxonomy.json": "97ac50d1ec68728d98c3e65a83a09844caf42f68cc75b4ba31cbaacf75e67e3f",
     "workbench/DESIGN.md": "8849ca89f60a6ca2195cfa711563849591a988f131a044a66aaf1bc36d2144b8",
-    "workbench/README.md": "9812f4bff1d0fdcd2261f32df8ce9113a8d9d536bec0b0278884f9250a411460",
-    "workbench/VALIDATION.md": "0f6b7067cfe760bedae756c5e04b25c32bcd1994d8cafe213949749a7280a921",
+    "workbench/README.md": "366e66b225fad3073e9d2936424ad44489fb1ecc899ff2f5ad554cdfe73308bd",
+    "workbench/VALIDATION.md": "b10e712140dd41c4c1e6614a23bc18c443f231909beb7108bc2d4430408ce2b1",
     "workbench/__init__.py": "fc7c0fbb52328266fb7f4939f1a0740bff3b6c957138393c0570b58579c9ed4c",
     "workbench/gold_schema.py": "3f195af4c7501c19e7a0c4eb3d32f3b6c95fa1f8c4467d254f798e973c785040",
     "workbench/index.py": "18315dc62e7b3c10b75f0a14eee601ceadc2c431e9c6c391c1dd872f1fced16d",
     "workbench/preview.png": "20dbd1231ec7f9c8efc0998a62f5428d9e6d9b331a6bfc08320dec40ca8b98fe",
     "workbench/server.py": "866a4c2ab84d22c5c9ccedc862466b5ea5012d50b25de56d109ee40cada342ba",
     "workbench/service.py": "0c6df0719e92b0a041d6be371ab82eff260e6612481f1f9b619aed88ff26a968",
-    "workbench/static/app.js": "03d9fcb6eac790f8eff5e82098a6df8b48c70805a3e0eadcc7b90a9dee0aaeab",
+    "workbench/static/app.js": "9e12716f0724158181f2561a48463702670ccd2b7e359e124888147a56ab3a12",
     "workbench/static/favicon.svg": "1cab0fe58f68ba89f63baf5148ecdb91416097a9fe265ca25718cf9007fc8740",
-    "workbench/static/index.html": "36988ddaf8cfca1bee00e53f13211bb883ebd8a09464ebe991ae0804d0b90729",
+    "workbench/static/index.html": "e99a69dddacdee9869b860570652dd77901b1ab09fc24c0a2cb558f73fe37cee",
     "workbench/static/style.css": "76b7e01f2b0a31a81a6a3899b8c34faa0afb41845e39df58286b1f7d286209da",
-    "workbench/static/ui.js": "63af483d89979e0cf8c3b2fd4c91994a3060283b071f506304cd965278d67772",
+    "workbench/static/ui.js": "c4a63b758062512b3751828c685af4bcf55d1c787cc18838e0a4e8bbc3fbe248",
     "workbench/static/views.js": "ebe9e492d6b7ff634205b6723dec36db0708c8c6b1eea68c6b96ac99603056f0",
     "workbench/store.py": "9256f38526fc04887d23282edaa3bf0208da163d945c35b419a3be5268ea9981",
     "workbench/tests/browser_flow.py": "2d1d889b4ff192ed79b4e6a4561990540ebf256cd65eca86e252b4a3c3cd8ddd",
-    "workbench/tests/test_workbench.py": "9033d274149c3f31acb714f4f1c9791fca1e5ef48e25cd9623458302763fb405"
+    "workbench/tests/test_workbench.py": "9033d274149c3f31acb714f4f1c9791fca1e5ef48e25cd9623458302763fb405",
+    "workbench/static/bootstrap.js": "67f011885932a8ccc33eeb474c8bab8b4e25242ca633f22af6b49cbd8eeca550",
+    "workbench/tests/browser_http.py": "b38be443f3cf6fea2376da73b926826e3227438a5f441d9fec7b2afdf97d3d80"
   },
   "note": "原始模型/协议身份和来源路径保留为证据；只使用当前文件验证，不需要旧数据、历史Git或运行缓存。",
   "workbench": {
@@ -223,6 +225,16 @@
       "port": 8787,
       "lan_http_verified": true,
       "same_origin_write_test_passed": true
+    },
+    "plain_http_browser_verified": {
+      "secure_context": false,
+      "initial_ready_ms": 391.1,
+      "uuid_and_clipboard_fallback": true,
+      "search_and_draft_recovery": true,
+      "tab_identity_isolated": true,
+      "startup_failure_visible": true,
+      "js_errors": [],
+      "all_test_writes_temporary": true
     }
   }
 }

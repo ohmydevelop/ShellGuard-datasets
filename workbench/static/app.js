@@ -1,4 +1,4 @@
-import {e,n,icon,riskNames,statusTag,date,button,empty,jsonBlock,toast} from './ui.js';
+import {e,n,icon,riskNames,statusTag,date,button,empty,jsonBlock,toast,newTabId,copyText} from './ui.js';
 import {overview,actionChart,browsePage,table,reviewPage} from './views.js';
 
 const $=s=>document.querySelector(s);
@@ -6,7 +6,7 @@ const defaults={stage:'stage3',status:'all',q:'',sort:'default',choice:'all',pri
 const referenceExposures=new Set();
 const state={meta:null,stats:null,filters:{...defaults},rows:null,route:'overview',sample:null,form:null,revision:0,dirty:false,saving:null,queue:null,queueFilters:null,savedConflict:null,returnTo:'#/browse',epoch:0};
 let draftTimer,searchTimer,listController,modalReturnFocus;
-const tabId=sessionStorage.getItem('shellguard.tab')||crypto.randomUUID();sessionStorage.setItem('shellguard.tab',tabId);
+const tabId=sessionStorage.getItem('shellguard.tab')||newTabId();sessionStorage.setItem('shellguard.tab',tabId);
 const reviewerKey='shellguard.reviewer';
 const outboxKey=s=>`shellguard.draft.${tabId}.${s.stage}.${s.id}`;
 let theme=localStorage.getItem('shellguard.theme') || 'light';document.documentElement.dataset.theme=theme;
@@ -112,11 +112,11 @@ const actions={
  'save-draft':async()=>{await persist('draft');toast('草稿已保存。');},'save-review':async()=>{await persist('review');toast('已保存为待复核，尚未进入金标。');},'confirm-gold':async()=>{await persist('gold');toast('人工确认已保存。');await refreshStats();await nextSample(1,true);},
  'next-sample':()=>nextSample(1),'previous-sample':()=>nextSample(-1),
  'toggle-teachers':el=>reference('teachers',el),'toggle-source':el=>reference('source',el),'toggle-syntax':el=>reference('syntax',el),'toggle-history':el=>reference('history',el),
- 'copy-local':async()=>{await navigator.clipboard.writeText(JSON.stringify(state.savedConflict||draftSnapshot(),null,2));toast('完整本地草稿已复制。');},
+ 'copy-local':async()=>{await copyText(JSON.stringify(state.savedConflict||draftSnapshot(),null,2));toast('完整本地草稿已复制。');},
  'load-latest':async()=>{closeModal();clearTimeout(draftTimer);state.dirty=false;state.sample=null;await route();},
  'inspect-local':()=>modal('未合并的本地草稿',jsonBlock(state.savedConflict.form),button('复制草稿','copy-local','secondary')+button('以本地草稿继续编辑','restore-local','primary')),
  'restore-local':()=>{const saved=state.savedConflict;if(!saved||saved.input_sha256!==state.sample.input_sha)throw new Error('本地草稿输入身份不匹配，不能直接合并。');state.form={...saved.form,reference_seen:state.form.reference_seen||saved.form.reference_seen};state.savedConflict=null;closeModal();$('#main').innerHTML=reviewPage(state.sample,state.form,state.meta.actions,state.queue);markDirty();toast('已将本地草稿放入最新修订上继续编辑；确认前不会进入金标。');},
- 'copy-code':async()=>{await navigator.clipboard.writeText(state.sample.text);toast('命令原文已复制。');},'copy-id':async()=>{await navigator.clipboard.writeText(state.sample.id);toast('样本ID已复制。');},
+ 'copy-code':async()=>{await copyText(state.sample.text);toast('命令原文已复制。');},'copy-id':async()=>{await copyText(state.sample.id);toast('样本ID已复制。');},
  'theme':()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localStorage.setItem('shellguard.theme',theme);},
  'retry':async()=>{if(!state.meta)state.meta=await api('/meta');await route();},'retry-list':fetchRows,'close-modal':closeModal,'export':exportGold,
  'identity':()=>modal('审阅署名',`<p class="field-help">记录在你的人工修订中，可随时修改。这是本地署名，不涉及账户登录。</p><label for="identity-name">你的姓名或署名</label><input id="identity-name" maxlength="100" value="${e(localStorage.getItem(reviewerKey)||'')}" placeholder="输入署名">`,button('保存署名','save-identity','primary')),

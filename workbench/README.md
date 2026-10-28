@@ -73,3 +73,5 @@ python3 -m workbench.server
 本机演示服务为 `shellguard-datasets-ui.service`，可用 `systemctl --user status shellguard-datasets-ui.service` 查看。源码更新后可重启这个工作台服务；与HyperHub和其他训练工作树无关。
 
 数据校验仍使用 `python3 scripts/verify.py`。应用测试：`python3 -m unittest discover -s workbench/tests -v`。设计来源和取舍见[DESIGN.md](DESIGN.md)，实际验证范围及性能见[VALIDATION.md](VALIDATION.md)。
+
+普通局域网HTTP浏览器回归使用 `python3 -m workbench.tests.browser_http --host <本机局域网IP>`（可选Playwright/Chrome）。该测试必须使用非回环IP，以覆盖普通HTTP下的启动、复制与草稿恢复；所有标注写入临时gold。
