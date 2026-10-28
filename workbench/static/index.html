@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f8fa">
+  <title>ShellGuard · 数据工作台</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-review" viewBox="0 0 24 24"><path d="M14 4H6a2 2 0 0 0-2 2v14h14v-8M14 4v6h6M14 4l6 6m-12 5 2 2 4-4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-command" viewBox="0 0 24 24"><path d="m5 7 5 5-5 5m8 0h6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-6 5h2"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v15M3 4c4-1 7-1 9 1 2-2 5-2 9-1v15c-4-1-7-1-9 1-2-2-5-2-9-1V4Z"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">跳转到内容</a>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="#/overview" class="brand"><span class="brand-mark">›_</span><span>ShellGuard<small>DATA WORKSPACE</small></span></a>
+    <div class="sidebar-section">工作空间</div>
+    <nav aria-label="主导航">
+      <a href="#/overview" data-nav="overview"><svg class="icon"><use href="#i-grid"/></svg>数据概览</a>
+      <a href="#/browse" data-nav="browse"><svg class="icon"><use href="#i-layers"/></svg>样本浏览</a>
+      <a href="#/gold" data-nav="gold"><svg class="icon"><use href="#i-review"/></svg>金标工作台<span id="gold-nav-count" class="nav-count">0</span></a>
+    </nav>
+    <div class="sidebar-section dataset-label">数据集</div>
+    <button class="dataset-link" data-action="browse-stage" data-stage="stage3"><span class="dataset-dot purple"></span><span>Stage3<small>风险与行为标注</small></span><span class="dataset-count">44.7k</span></button>
+    <button class="dataset-link" data-action="browse-stage" data-stage="stage2"><span class="dataset-dot blue"></span><span>Stage2<small>Shell 语料与语法</small></span><span class="dataset-count">209k</span></button>
+    <div class="sidebar-bottom"><div class="local-status"><span></span>本地私有工作空间</div><div class="sidebar-tools"><button data-action="guidelines" title="标注说明" aria-label="标注说明"><svg class="icon"><use href="#i-book"/></svg></button><button data-action="theme" title="切换明暗主题" aria-label="切换明暗主题"><svg class="icon"><use href="#i-sun"/></svg></button><span>数据保持原样，判断属于你。</span></div></div>
+  </aside>
+  <div class="workspace"><header class="topbar"><div id="breadcrumbs">工作空间 <span>/</span> 数据概览</div><div class="topbar-right"><div class="mobile-tools"><button class="icon-button" data-action="guidelines" aria-label="标注说明"><svg class="icon"><use href="#i-book"/></svg></button><button class="icon-button" data-action="theme" aria-label="切换明暗主题"><svg class="icon"><use href="#i-sun"/></svg></button></div><span class="top-local">LOCAL</span><button class="avatar" data-action="identity" title="设置审阅署名" aria-label="设置审阅署名">你</button></div></header>
+  <main id="main" tabindex="-1"><div class="initial-loading"><span class="spinner"></span>正在连接本地数据…</div></main></div>
+</div>
+<div id="toast-region" aria-live="polite"></div><div id="modal-root"></div>
+</body></html>

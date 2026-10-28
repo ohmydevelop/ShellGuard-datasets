@@ -138,6 +138,16 @@ for sample, annotation in zip(samples, annotations):
 
 也可独立加载stage2的 `corpus/syntax` 配置、stage3的 `samples/annotations/provenance` 配置，或直接读取JSONL.GZ。严格连接应核对 `id` 和规范JSON形式的 `text/context` 输入SHA。
 
+## 可视化与人工金标
+
+仓库配套本地[数据工作台](workbench/README.md)：数据概览、原文检索、原始教师参考、Stage2语法事实，以及独立人工草稿/复核/确认和HF金标导出。界面支持明暗主题和键盘操作，无需Node或在线模型服务。
+
+```bash
+python3 -m workbench.server
+```
+
+打开 <http://127.0.0.1:8787>。首次会构建可重建查询索引，后续直接复用。原始stage2/stage3保持只读；人工事实写入[gold](gold/README.md)，未人工确认前不会生成假金标。gold/events.jsonl是持久化人工作业，不应作为缓存删除。
+
 ## 数据约定
 
 - 主表保留未改写原文、稳定ID和分组；可信上下文缺失时为null，不能凭来源或生成角色补造。

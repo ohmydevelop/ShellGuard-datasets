@@ -1,6 +1,6 @@
 # ShellGuard数据集仓库
 
-- 本仓库仅维护最终Stage2和完整Stage3；目录为stage2/stage3，不新建版本目录、归档、退役任务、旧训练视图或生成缓存。
+- 本仓库维护最终Stage2、完整Stage3及用户人工构建的gold；目录为stage2/stage3，不新建版本目录、归档、退役任务、旧训练视图或生成缓存。
 - 所有维护说明使用中文；字段标识符、原始模型/协议标识、法律及来源证据原文保留。禁止执行任何语料Shell。
 - Stage2主表id/text/group_id，原split不变；可选CST语法和来源按ID连接。Stage3主表id/text/context/group_id；原始教师回答、概率、confidence、实际模型、协议、失败及来源分别保存在配套视图。
 - 保持全部44761条Stage3输入、分组及完整17任务Jev概率；原生unknown、历史客户端null、失败不能变负例。confidence不替换为最大概率，二元协议不补unknown=0，不伪造概率。
@@ -9,3 +9,5 @@
 - 原始来源路径/快照和历史评估身份只作证据，不恢复旧目录或历史Git来运行验证；如沿用原评估，应维护其冻结边界。模型及其他工作树不属于本仓库。
 - 保持私有；不扩大原始许可或再分发范围。完整概率不代表人工正确率100%，机器标注不宣称人工gold或安全性能。
 - 大文件用Git LFS。修改后运行python3 scripts/verify.py；Stage2内容或布局变更追加--deep-stage2；HF加载契约变更运行scripts/check_loading.py。回执acceptance.json记录当前文件SHA与实际验证，不引用已删除旧文件。
+
+- workbench为本地只读数据浏览和人工标注平台；运行查询索引workbench/.local可重建。gold/events.jsonl是不可随意删除的人工事实，原始stage2/stage3不回写。人工金标必须显式确认；未审阅行为保持null，不预填机器答案。

@@ -1,0 +1,27 @@
+---
+{
+  "license": "other",
+  "configs": [
+    {
+      "config_name": "gold",
+      "default": true,
+      "data_files": [
+        {
+          "split": "unsplit",
+          "path": "data/annotations.jsonl"
+        }
+      ]
+    }
+  ]
+}
+---
+# 人工金标
+
+人工工作台的数据独立于原始stage2/stage3保存。
+
+- events.jsonl：追加式人工事件账本，包含新建命令、草稿、复核与确认修订；是人工作业事实，不是可重建缓存。请备份或提交保存，不要当运行索引删除。
+- data/annotations.jsonl：用户点击导出时生成的当前已确认金标HF快照；未确认记录不导出，未判定行为为null，gold_fields明确人工确认范围。
+
+尚无人工标注时不会生成假金标或示例记录。审阅者为本地署名，不是企业身份认证。来源split和group_id保留，使用者自行维护训练/评估边界。
+
+首次人工确认并导出后才会生成data/annotations.jsonl；此前目录没有金标行，不应作为已发布金标加载。导出后可用load_dataset("gold", streaming=True)["unsplit"]读取。
