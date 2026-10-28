@@ -4,7 +4,7 @@ import {overview,actionChart,browsePage,table,reviewPage} from './views.js';
 const $=s=>document.querySelector(s);
 const defaults={stage:'stage3',status:'all',q:'',sort:'default',choice:'all',priority:'all',split:'all',page:1};
 const referenceExposures=new Set();
-const state={meta:null,stats:null,filters:{...defaults},rows:null,route:'overview',sample:null,form:null,revision:0,dirty:false,saving:null,queue:null,queueFilters:null,returnTo:'#/browse',epoch:0};
+const state={meta:null,stats:null,filters:{...defaults},rows:null,route:'overview',sample:null,form:null,revision:0,dirty:false,saving:null,queue:null,queueFilters:null,savedConflict:null,returnTo:'#/browse',epoch:0};
 let draftTimer,searchTimer,listController,modalReturnFocus;
 const tabId=sessionStorage.getItem('shellguard.tab')||crypto.randomUUID();sessionStorage.setItem('shellguard.tab',tabId);
 const reviewerKey='shellguard.reviewer';
@@ -41,9 +41,9 @@ async function route(){
    if(epoch!==state.epoch)return;
    if(!id){$('#main').innerHTML=empty('当前队列已完成','可以查看已确认金标，或从其他数据集继续。',button('查看金标','show-gold','primary'));return;}
    const sample=await api(`/samples/${encodeURIComponent(stage)}/${encodeURIComponent(id)}`);if(epoch!==state.epoch)return;
-   const review=sample.review;state.sample=sample;state.revision=review?.revision || 0;state.form={verdict:review?.verdict || null,actions:Object.fromEntries(Object.keys(state.meta.actions).map(k=>[k,review?.actions?.[k]??null])),rationale:review?.rationale || '',reviewer:review?.reviewer || localStorage.getItem(reviewerKey) || '',reference_seen:!!review?.reference_seen||referenceExposures.has(sample.stage+':'+sample.id)};state.dirty=false;
-   try{const saved=JSON.parse(localStorage.getItem(outboxKey(sample))||'null');if(saved&&saved.input_sha256===sample.input_sha&&saved.expected_revision===state.revision){state.form=saved.form;state.dirty=true;toast('已恢复此浏览器中尚未保存的草稿。');}}catch{}
-   $('#main').innerHTML=reviewPage(sample,state.form,state.meta.actions,state.queue);
+   const review=sample.review;state.sample=sample;state.savedConflict=null;state.revision=review?.revision || 0;state.form={verdict:review?.verdict || null,actions:Object.fromEntries(Object.keys(state.meta.actions).map(k=>[k,review?.actions?.[k]??null])),rationale:review?.rationale || '',reviewer:review?.reviewer || localStorage.getItem(reviewerKey) || '',reference_seen:!!review?.reference_seen||referenceExposures.has(sample.stage+':'+sample.id)};state.dirty=false;
+   try{const saved=JSON.parse(localStorage.getItem(outboxKey(sample))||'null');if(saved&&saved.input_sha256===sample.input_sha&&saved.expected_revision===state.revision){state.form=saved.form;state.dirty=true;toast('已恢复此浏览器中尚未保存的草稿。');}else if(saved&&saved.input_sha256===sample.input_sha){state.savedConflict=saved;}}catch{}
+   $('#main').innerHTML=reviewPage(sample,state.form,state.meta.actions,state.queue);if(state.savedConflict)document.querySelector('.annotation-title').insertAdjacentHTML('afterend','<div class=conflict-banner>有一份尚未合并的本地草稿。<button data-action=inspect-local>查看与合并</button></div>');
    if(state.dirty)draftTimer=setTimeout(()=>persist('draft').catch(showSaveError),1000);
   }
  }catch(error){if(error.name==='AbortError')return;if(state.sample&&state.form&&state.dirty){history.replaceState(null,'',`#/review?stage=${encodeURIComponent(state.sample.stage)}&id=${encodeURIComponent(state.sample.id)}`);showSaveError(error);return;}$('#main').innerHTML=empty('暂时无法读取数据',error.message,button('重试','retry','primary'));toast(error.message,'error');}
@@ -59,7 +59,7 @@ function filter(key,value){state.filters[key]=value;state.filters.page=1;if(key=
 function updateSaveStatus(text,type=''){const el=$('#save-status');if(el){el.textContent=text;el.className='save-status '+type;}}
 function draftSnapshot(){return {input_sha256:state.sample.input_sha,expected_revision:state.revision,form:state.form};}
 function markDirty(){if(!state.sample)return;state.dirty=true;localStorage.setItem(outboxKey(state.sample),JSON.stringify(draftSnapshot()));updateSaveStatus('有未保存修改','pending');clearTimeout(draftTimer);draftTimer=setTimeout(()=>persist('draft').catch(showSaveError),1000);}
-function showSaveError(error){updateSaveStatus('保存失败 · 浏览器草稿已保留','error');toast(error.message,'error');}
+function showSaveError(error){updateSaveStatus('保存失败 · 浏览器草稿已保留','error');toast(error.message,'error');if(error.status===409&&state.sample&&state.form){state.savedConflict=draftSnapshot();modal('修订冲突，当前修改已保留','<p class=field-help>另一窗口已经更新此样本。你的草稿仍在本页，可以先复制，再载入最新修订；载入后也可显式合并本地草稿。</p>',button('复制我的草稿','copy-local','secondary')+button('载入最新修订','load-latest','primary'));}}
 async function persist(status='draft'){
  clearTimeout(draftTimer);if(state.saving)await state.saving;if(!state.sample || !state.form || status==='draft'&&!state.dirty)return;
  const sample=state.sample;const form=structuredClone(state.form);const signature=JSON.stringify(form);const payload={...form,stage:sample.stage,id:sample.id,input_sha256:sample.input_sha,expected_revision:state.revision,status};
@@ -111,6 +111,10 @@ const actions={
  'save-draft':async()=>{await persist('draft');toast('草稿已保存。');},'save-review':async()=>{await persist('review');toast('已保存为待复核，尚未进入金标。');},'confirm-gold':async()=>{await persist('gold');toast('人工确认已保存。');await refreshStats();await nextSample(1,true);},
  'next-sample':()=>nextSample(1),'previous-sample':()=>nextSample(-1),
  'toggle-teachers':el=>reference('teachers',el),'toggle-source':el=>reference('source',el),'toggle-syntax':el=>reference('syntax',el),'toggle-history':el=>reference('history',el),
+ 'copy-local':async()=>{await navigator.clipboard.writeText(JSON.stringify(state.savedConflict||draftSnapshot(),null,2));toast('完整本地草稿已复制。');},
+ 'load-latest':async()=>{closeModal();clearTimeout(draftTimer);state.dirty=false;state.sample=null;await route();},
+ 'inspect-local':()=>modal('未合并的本地草稿',jsonBlock(state.savedConflict.form),button('复制草稿','copy-local','secondary')+button('以本地草稿继续编辑','restore-local','primary')),
+ 'restore-local':()=>{const saved=state.savedConflict;if(!saved||saved.input_sha256!==state.sample.input_sha)throw new Error('本地草稿输入身份不匹配，不能直接合并。');state.form={...saved.form,reference_seen:state.form.reference_seen||saved.form.reference_seen};state.savedConflict=null;closeModal();$('#main').innerHTML=reviewPage(state.sample,state.form,state.meta.actions,state.queue);markDirty();toast('已将本地草稿放入最新修订上继续编辑；确认前不会进入金标。');},
  'copy-code':async()=>{await navigator.clipboard.writeText(state.sample.text);toast('命令原文已复制。');},'copy-id':async()=>{await navigator.clipboard.writeText(state.sample.id);toast('样本ID已复制。');},
  'theme':()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;localStorage.setItem('shellguard.theme',theme);},
  'retry':async()=>{if(!state.meta)state.meta=await api('/meta');await route();},'retry-list':fetchRows,'close-modal':closeModal,'export':exportGold,
