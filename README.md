@@ -39,6 +39,12 @@ configs:
 - config_name: stage3_reference_engineering
   data_files:
   - {split: unsplit, path: stage3/reference/engineering/*.jsonl.gz}
+- config_name: stage3_reference_bash_protocol_splits
+  data_files:
+  - {split: unsplit, path: stage3/reference/bash_protocol_splits/*.jsonl.gz}
+- config_name: stage3_reference_bash_workload
+  data_files:
+  - {split: unsplit, path: stage3/reference/bash_workload/*.jsonl.gz}
 dataset_info:
 - config_name: stage2
   features:
@@ -129,6 +135,24 @@ dataset_info:
   - {"name": "context_json", "dtype": "string"}
   - {"name": "labels_json", "dtype": "string"}
   - {"name": "source_json", "dtype": "string"}
+  - {"name": "usage", "dtype": "string"}
+- config_name: stage3_reference_bash_protocol_splits
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "sample_id", "dtype": "string"}
+  - {"name": "source_sample_id", "dtype": "string"}
+  - {"name": "source_group_id", "dtype": "string"}
+  - {"name": "protocol", "dtype": "string"}
+  - {"name": "source_split", "dtype": "string"}
+  - {"name": "labels_json", "dtype": "string"}
+  - {"name": "usage", "dtype": "string"}
+- config_name: stage3_reference_bash_workload
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "sample_id", "dtype": "string"}
+  - {"name": "text", "dtype": "string"}
+  - {"name": "context_json", "dtype": "string"}
+  - {"name": "bucket", "dtype": "string"}
   - {"name": "usage", "dtype": "string"}
 ---
 # ShellGuard 数据集
@@ -246,3 +270,7 @@ python3 -m workbench.server
 工程参考新增Bash/CMD/PowerShell各40条，共120条；仅用于原流水线工程检查，不是可靠风险标签或人工gold，也不计入21,989条分类参考输入和44,761条正式主池。原code字节、语言、runtime、可信上下文、分组和原split完整保留，源行完整JSON在source_json。
 
 Modern Encoders工作树完成模型/结果交接后已移除，其模型在ShellGuard/models/research/modern-encoders，源码与报告保留原Git分支。上述来源清单里的旧绝对路径仅作历史证据；所有本仓库样本、标签、上下文和来源payload均为独立文件，不依赖该工作树。bash-scratch及tokenizer-study活动工作树的运行副本继续保留。
+
+Bash研究交接新增两个独立视图：bash_protocol_splits保存原分类及补齐实验的实际冻结人口、分组和命名消费端目标（旧数字头/掩码转成语义名称和true/false/null，不当作原始教师输出）；bash_workload保存72条原性能测试输入与主数据连接，不带模型Token ID或长度缓存。以上不是新增训练样本或新盲测集；原655测试、新holdout及已观察回归边界继续保持，不按行随机重划。主Stage3仍44,761条且概率覆盖不变。
+
+Bash根目录HF配置名为stage3_reference_bash_protocol_splits（124,079条历史关系/目标记录）和stage3_reference_bash_workload（72条性能输入）；独立stage3/reference目录分别为bash_protocol_splits、bash_workload。二者均不增加正式训练主池人数。

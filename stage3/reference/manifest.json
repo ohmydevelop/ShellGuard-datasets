@@ -300,6 +300,30 @@
           "rows": 120
         }
       ]
+    },
+    "bash_protocol_splits": {
+      "rows": 124079,
+      "files": [
+        {
+          "path": "bash_protocol_splits/part-00000.jsonl.gz",
+          "bytes": 8312601,
+          "sha256": "b5c004fdf90bd9ff9c66f9c2e2e2b89db0575b7b1094d2bcb1d798683eafbb75",
+          "uncompressed_sha256": "f3983a571f1fb9ba0020b0f13e5ee9a357228441f787d5b211c7feafbc506420",
+          "rows": 124079
+        }
+      ]
+    },
+    "bash_workload": {
+      "rows": 72,
+      "files": [
+        {
+          "path": "bash_workload/part-00000.jsonl.gz",
+          "bytes": 73791,
+          "sha256": "b6210ece1ab499e58827f5ef0b35ae2aa8a16584e3276416cbc2f345930f1b48",
+          "uncompressed_sha256": "75d91728bb9c0e4b18804c194509ae8433fcaaaf048c8eee84b682a7d716a8a1",
+          "rows": 72
+        }
+      ]
     }
   },
   "reservation_source": {
@@ -332,5 +356,87 @@
       "sha256": "ad91bc56dd145e5683af4f38dacb3826b1aea5225bea406d4898701a6acd97ca",
       "rows": 40
     }
-  ]
+  ],
+  "bash_protocol_sources": [
+    {
+      "protocol": "original-classification",
+      "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/train-2048.jsonl.gz",
+      "sha256": "bf4bcea41d3fb80154ed7d126e9a22d93f4df4ab08ad4836d5b26a085b291606",
+      "rows": 35063,
+      "splits": {
+        "train": 35063
+      },
+      "note": "只导出命名目标及分组/split；模型窗口/Token ID不迁入通用数据"
+    },
+    {
+      "protocol": "original-classification",
+      "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/development-2048.jsonl.gz",
+      "sha256": "e171fa5ea03d51a00da7cef689f517f0916435a18f37fee341d0fbc8b147a16e",
+      "rows": 629,
+      "splits": {
+        "development": 629
+      },
+      "note": "只导出命名目标及分组/split；模型窗口/Token ID不迁入通用数据"
+    },
+    {
+      "protocol": "original-classification",
+      "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/test-2048.jsonl.gz",
+      "sha256": "8f24850d5d7c5b53e5d31e0aa59e3a2002e146b8410b6840159a16c3f27798db",
+      "rows": 655,
+      "splits": {
+        "test": 655
+      },
+      "note": "只导出命名目标及分组/split；模型窗口/Token ID不迁入通用数据"
+    },
+    {
+      "protocol": "risk-refill-control-train",
+      "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/control-train-2048.jsonl.gz",
+      "sha256": "310d1db3902491736df9995e3f9cd5dbf02b624a4626bbab22c84e28ab966920",
+      "rows": 34869,
+      "splits": {
+        "train": 34869
+      },
+      "note": "只导出命名目标及分组/split；模型窗口/Token ID不迁入通用数据",
+      "implicit_split_source": "对原未给row.split的记录按已冻结输入文件及源split恢复；不从文本推断"
+    },
+    {
+      "protocol": "risk-refill-refill-train",
+      "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/refill-train-2048.jsonl.gz",
+      "sha256": "7f97d834d4d8410ae4c721507dd2ce912a7c9078939b562af4210119491fd25e",
+      "rows": 49284,
+      "splits": {
+        "train": 49284
+      },
+      "note": "只导出命名目标及分组/split；模型窗口/Token ID不迁入通用数据",
+      "implicit_split_source": "对原未给row.split的记录按已冻结输入文件及源split恢复；不从文本推断"
+    },
+    {
+      "protocol": "risk-refill-development",
+      "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/development-2048.jsonl.gz",
+      "sha256": "2413ee81c8ef92d0cd4b0fc048de09e0ca3761f70f3653603448199602f99198",
+      "rows": 2150,
+      "splits": {
+        "development": 2150
+      },
+      "note": "只导出命名目标及分组/split；模型窗口/Token ID不迁入通用数据",
+      "implicit_split_source": "对原未给row.split的记录按已冻结输入文件及源split恢复；不从文本推断"
+    },
+    {
+      "protocol": "risk-refill-holdout",
+      "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/holdout-2048.jsonl.gz",
+      "sha256": "33035b9546142fdaddc4155fae79fb3b46c02a005370c062506d0b32883ce878",
+      "rows": 1429,
+      "splits": {
+        "holdout": 1429
+      },
+      "note": "只导出命名目标及分组/split；模型窗口/Token ID不迁入通用数据",
+      "implicit_split_source": "对原未给row.split的记录按已冻结输入文件及源split恢复；不从文本推断"
+    }
+  ],
+  "bash_workload_source": {
+    "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-final-v2/workload/inputs.jsonl",
+    "sha256": "8e992d5f8f4a80ed1baffc8a80cde9a01ec3cda7142a8f68ac7cba966efeb5a8",
+    "rows": 72,
+    "note": "原模型相关token长度不作为通用样本字段；按id连接原实验测量记录"
+  }
 }

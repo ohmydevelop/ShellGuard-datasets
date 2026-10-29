@@ -17,6 +17,12 @@ configs:
 - config_name: engineering
   data_files:
   - {split: unsplit, path: engineering/*.jsonl.gz}
+- config_name: bash_protocol_splits
+  data_files:
+  - {split: unsplit, path: bash_protocol_splits/*.jsonl.gz}
+- config_name: bash_workload
+  data_files:
+  - {split: unsplit, path: bash_workload/*.jsonl.gz}
 dataset_info:
 - config_name: samples
   features:
@@ -54,6 +60,24 @@ dataset_info:
   - {"name": "labels_json", "dtype": "string"}
   - {"name": "source_json", "dtype": "string"}
   - {"name": "usage", "dtype": "string"}
+- config_name: bash_protocol_splits
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "sample_id", "dtype": "string"}
+  - {"name": "source_sample_id", "dtype": "string"}
+  - {"name": "source_group_id", "dtype": "string"}
+  - {"name": "protocol", "dtype": "string"}
+  - {"name": "source_split", "dtype": "string"}
+  - {"name": "labels_json", "dtype": "string"}
+  - {"name": "usage", "dtype": "string"}
+- config_name: bash_workload
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "sample_id", "dtype": "string"}
+  - {"name": "text", "dtype": "string"}
+  - {"name": "context_json", "dtype": "string"}
+  - {"name": "bucket", "dtype": "string"}
+  - {"name": "usage", "dtype": "string"}
 ---
 # 分类参考样本
 
@@ -72,3 +96,5 @@ HF独立目录以samples/annotations/provenance加载，按id连接；features.j
 reservations视图完整保留旧隔离列表55,522行的文本SHA、原ID、原split及当前样本连接：Stage2 validation 13,788、test 13,454、Stage3 excluded 28,280。即使原文已在主数据中也保留这份轻量冻结关系，避免清理旧工作树后丢失评测保留边界；不重复复制原文，也不把隔离标记当成风险标签。
 
 工程参考新增Bash/CMD/PowerShell各40条，共120条；仅用于原流水线工程检查，不是可靠风险标签或人工gold，也不计入21,989条分类参考输入和44,761条正式主池。原code字节、语言、runtime、可信上下文、分组和原split完整保留，源行完整JSON在source_json。
+
+Bash研究交接新增两个独立视图：bash_protocol_splits保存原分类及补齐实验的实际冻结人口、分组和命名消费端目标（旧数字头/掩码转成语义名称和true/false/null，不当作原始教师输出）；bash_workload保存72条原性能测试输入与主数据连接，不带模型Token ID或长度缓存。以上不是新增训练样本或新盲测集；原655测试、新holdout及已观察回归边界继续保持，不按行随机重划。主Stage3仍44,761条且概率覆盖不变。

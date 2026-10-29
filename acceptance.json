@@ -70,6 +70,15 @@
           "powershell": 40
         },
         "training_ready": false
+      },
+      "bash_protocol_splits": {
+        "records": 124079,
+        "not_additional_samples": true,
+        "original_test": 655
+      },
+      "bash_workload": {
+        "rows": 72,
+        "training_ready": false
       }
     }
   },
@@ -85,7 +94,9 @@
       "stage3_reference_annotations",
       "stage3_reference_provenance",
       "stage3_reference_reservations",
-      "stage3_reference_engineering"
+      "stage3_reference_engineering",
+      "stage3_reference_bash_protocol_splits",
+      "stage3_reference_bash_workload"
     ],
     "all_rows_equal": {
       "stage2/train": 181891,
@@ -99,7 +110,9 @@
       "stage3_reference_annotations": 21989,
       "stage3_reference_provenance": 21989,
       "stage3_reference_reservations": 55522,
-      "stage3_reference_engineering": 120
+      "stage3_reference_engineering": 120,
+      "stage3_reference_bash_protocol_splits": 124079,
+      "stage3_reference_bash_workload": 72
     },
     "syntax_shards_first_row_equal": 33,
     "default": "stage3",
@@ -108,12 +121,12 @@
   "artifacts_sha256": {
     ".gitattributes": "7760a85c989a0f1a53063d32f81f2383dfec9a181e3ef2a29d6fd7408b532f3e",
     ".gitignore": "8eeb07d7f221e4d6a7f285983a5f2df4516e616b2ad4e49a57884543b01c6664",
-    "AGENTS.md": "e94c18ab0030258db08b272b904bba7a686d0ac836b4e3f48132f0eb1caf602f",
-    "README.md": "9a69cd2220b0f0b0eb686b5a124b282cbd9c111722ac55e668a1be16531907d5",
+    "AGENTS.md": "94eafabee63f4188d9961b0375b43c4c16a2e4b36b99f7dfb36b066224b3a3e1",
+    "README.md": "eeef7bfbec29aa6bd480e314a9ee28e9f7c555642965c5141377eb02dab21de1",
     "gold/README.md": "3b316a7cef83822f8c694326016cddab9436d34ec39b1681638339423226b24a",
     "gold/features.json": "e2f9f60ccba7a84a89c145a8b00249bf5f6c5960c969e865c0066e633123560b",
     "requirements-loader.txt": "aec824409f9ec45c8a246af52712db824003aca24711bf8e3917a023c4753959",
-    "scripts/check_loading.py": "6abfbcf770fc2def98ea9bd3df30453f95b2ec95fba279f53ddbdc0f83e3e8ae",
+    "scripts/check_loading.py": "65bf40c15ab7eca3e992c839d913b6d810ad318d14d576458c92058834ead036",
     "scripts/verify.py": "af44b84a3f6bc82a4468bd9a78cf2769b31e54c23571ad30ec3b2a29d8a5577e",
     "scripts/verify_stage3.py": "22e23801d136438e2dfbbe32f44b160970c376f759cce01dab83518c10e3a930",
     "stage2/NOTICE.json": "990a986c429fb1f3245b69b2262e7f390870be375b4816cc071c5cea32cf7942",
@@ -204,19 +217,21 @@
     "workbench/tests/test_workbench.py": "9033d274149c3f31acb714f4f1c9791fca1e5ef48e25cd9623458302763fb405",
     "workbench/static/bootstrap.js": "67f011885932a8ccc33eeb474c8bab8b4e25242ca633f22af6b49cbd8eeca550",
     "workbench/tests/browser_http.py": "b38be443f3cf6fea2376da73b926826e3227438a5f441d9fec7b2afdf97d3d80",
-    "scripts/verify_reference.py": "60c6c236f5e545f44f57acef845cf31d23987d6df7d26a622b0132bfc4acfc49",
+    "scripts/verify_reference.py": "9a63997173e1a3e9540d4ffe696846d27378a346ef66dd4cc9cdc1e787e62af0",
     "stage2/reference/manifest.json": "335149bee3e6d8befa9f65dd9d2ffb46b0b285f9ce8d21e85b819725f09ae9db",
     "stage2/reference/README.md": "b221c676d990cbd381ee570c3043fba48d3a89d264a5661887f424a1109c6a5b",
     "stage2/reference/features.json": "5a84964ff963f4fff12675a6a53431bd800d5258c29c974564786b58e9362cef",
     "stage2/reference/data/part-00000.jsonl.gz": "c1ed2a98805a45463cb34a63aa2f5a7248a0795544d0afd9759e94f05522c4ed",
-    "stage3/reference/manifest.json": "81779a84c8c23b190279098369cc2c9374ee5dcfd41981d6bb768e7073cfc411",
-    "stage3/reference/README.md": "af38737b84e1ada46287d29dff050d10506d8714ccac6dfbb5a6806754f4d671",
-    "stage3/reference/features.json": "2f8a332380808d33891365632292ee6dbfa6aa7197c2a94e18be694b14b7aca3",
+    "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+    "stage3/reference/README.md": "b67b82f20ae8260bf5b6b93ee7b29357b49c51e2b842f89d668fc5efbb5e7014",
+    "stage3/reference/features.json": "31f99704cf581c1ed20250464f788c191baf1a73a321962522c995a3abcfcb78",
     "stage3/reference/provenance/part-00000.jsonl.gz": "e805ea831942d2bd6d8ea1a468b1bd3c8e9fee3cf0526c8616b206ae83ba6f15",
     "stage3/reference/reservations/part-00000.jsonl.gz": "55d321e43bf033efd17931a9591d75987c3c1d6bf85854988705a6f1f4121753",
     "stage3/reference/data/part-00000.jsonl.gz": "dfa3d558ef7858b20d10be257747fdd54d43818b5230037721cca5a5e3b4b7e3",
     "stage3/reference/annotations/part-00000.jsonl.gz": "280fe65bef2b7c4f89eb14be5bdbfcb50c56392bdbf29cedd0120d0e40523d2f",
-    "stage3/reference/engineering/part-00000.jsonl.gz": "2b43efff42000830c1b5b5a52a66347c973fe6a2f5fb060dbabaa44f2e818586"
+    "stage3/reference/engineering/part-00000.jsonl.gz": "2b43efff42000830c1b5b5a52a66347c973fe6a2f5fb060dbabaa44f2e818586",
+    "stage3/reference/bash_protocol_splits/part-00000.jsonl.gz": "b5c004fdf90bd9ff9c66f9c2e2e2b89db0575b7b1094d2bcb1d798683eafbb75",
+    "stage3/reference/bash_workload/part-00000.jsonl.gz": "b6210ece1ab499e58827f5ef0b35ae2aa8a16584e3276416cbc2f345930f1b48"
   },
   "note": "原始模型/协议身份和来源路径保留为证据；只使用当前文件验证，不需要旧数据、历史Git或运行缓存。",
   "workbench": {
@@ -339,6 +354,14 @@
       "ShellGuard-modern-encoders"
     ],
     "model_handoff_commit": "0ec2e43",
-    "modern_encoder_sample_payloads_independent": true
+    "modern_encoder_sample_payloads_independent": true,
+    "bash_handoff": {
+      "source_worktree_preserved": true,
+      "frozen_consumer_records": 124079,
+      "performance_workload_rows": 72,
+      "additional_training_samples": 0,
+      "original_test_population": 655,
+      "remote_private_raw_copied": false
+    }
   }
 }

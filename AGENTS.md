@@ -15,3 +15,5 @@
 - stage2/reference仅保留通用保持评测原文；stage3/reference保留外部弱标签、原test和工程样本。不能混入默认主池或冒充完整Jev概率/人工gold；原split和分组继续作为冻结边界。归集不删除活动工作树的运行副本。
 
 - stage3/reference/engineering保留三语言各40条原流水线工程fixture；只作工程回归，不作为真实风险监督或人工gold，不计入正式主池。
+
+- Bash交接的bash_protocol_splits是原实际消费端划分/命名目标，不能冒充原始教师或新增样本；bash_workload仅性能输入。原655与新holdout均已观察，保持冻结边界，不重复模型推理或重划后称盲测。

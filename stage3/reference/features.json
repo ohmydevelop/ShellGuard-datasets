@@ -124,5 +124,65 @@
       "_type": "Value",
       "dtype": "string"
     }
+  },
+  "bash_protocol_splits": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "sample_id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_sample_id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_group_id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "protocol": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_split": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "labels_json": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "usage": {
+      "_type": "Value",
+      "dtype": "string"
+    }
+  },
+  "bash_workload": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "sample_id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "text": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "context_json": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "bucket": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "usage": {
+      "_type": "Value",
+      "dtype": "string"
+    }
   }
 }

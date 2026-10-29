@@ -76,6 +76,25 @@ def verify(root):
             require(json.loads(row['context_json'])=={'runtime':original.get('runtime'),'trusted_context':original.get('trusted_context')},'工程上下文丢失')
             counts[row['language']]=counts.get(row['language'],0)+1
         require(counts=={s['language']:s['rows'] for s in m['engineering_sources']},'工程样本人口不完整');summary['engineering_reference']={'rows':len(seen_engineering),'languages':counts,'training_ready':False}
+    if 'bash_protocol_splits' in m['views']:
+        actual={};seen_protocol=set()
+        for row in rows(base,m['views']['bash_protocol_splits']):
+            require(row['id'] not in seen_protocol and row['sample_id'] in known,'Bash冻结人口未连接当前原文');seen_protocol.add(row['id'])
+            require(row['usage']=='historical_frozen_consumer_split' and row['source_split'] in {'train','development','test','holdout'},'Bash冻结用途或split丢失')
+            labels=json.loads(row['labels_json']);reject(labels);require(labels['origin']=='historical_consumer_projection_not_raw_teacher','消费端目标不能冒充原始教师')
+            require(labels['verdict'] in {None,'benign','suspicious','malicious'} and set(labels['actions'])==set(actions) and all(v is None or type(v) is bool for v in labels['actions'].values()),'命名目标或未知行为错误')
+            target=labels.get('risk_target');require(target is None or type(target) in {int,float} and 0<=target<=1,'原风险目标越界')
+            key=(row['protocol'],row['source_split']);actual[key]=actual.get(key,0)+1
+        expected={}
+        for source in m['bash_protocol_sources']:
+            for split,n in source['splits'].items():expected[(source['protocol'],split)]=n
+        require(actual==expected,'Bash原冻结人口改变');summary['bash_protocol_splits']={'records':len(seen_protocol),'not_additional_samples':True,'original_test':actual[('original-classification','test')]}
+    if 'bash_workload' in m['views']:
+        count=0;ids=set()
+        for row in rows(base,m['views']['bash_workload']):
+            require(row['id'] not in ids and row['usage']=='performance_workload_only','Bash性能输入身份错误');ids.add(row['id']);count+=1
+            require(known.get(row['sample_id'])==hashlib.sha256(row['text'].encode()).hexdigest(),'性能输入连接不同文本');reject(json.loads(row['context_json']))
+        require(count==m['bash_workload_source']['rows'],'性能输入丢失');summary['bash_workload']={'rows':count,'training_ready':False}
     return summary
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);a=p.parse_args();print(json.dumps(verify(a.root),ensure_ascii=False,indent=2))
