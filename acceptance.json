@@ -109,7 +109,7 @@
     ".gitattributes": "7760a85c989a0f1a53063d32f81f2383dfec9a181e3ef2a29d6fd7408b532f3e",
     ".gitignore": "8eeb07d7f221e4d6a7f285983a5f2df4516e616b2ad4e49a57884543b01c6664",
     "AGENTS.md": "e94c18ab0030258db08b272b904bba7a686d0ac836b4e3f48132f0eb1caf602f",
-    "README.md": "f620eb2709332245f45604f190818f85ed82ffac8f31d003df149fa73a3b97ba",
+    "README.md": "9a69cd2220b0f0b0eb686b5a124b282cbd9c111722ac55e668a1be16531907d5",
     "gold/README.md": "3b316a7cef83822f8c694326016cddab9436d34ec39b1681638339423226b24a",
     "gold/features.json": "e2f9f60ccba7a84a89c145a8b00249bf5f6c5960c969e865c0066e633123560b",
     "requirements-loader.txt": "aec824409f9ec45c8a246af52712db824003aca24711bf8e3917a023c4753959",
@@ -323,7 +323,6 @@
     },
     "active_worktrees_retained": [
       "ShellGuard-bash-scratch",
-      "ShellGuard-modern-encoders",
       "ShellGuard-tokenizer-study"
     ],
     "active_runtime_copies_retained": true,
@@ -335,6 +334,11 @@
     "note": "参考样本不混入主池，弱标签/工程标签不是人工gold；冻结split/文本隔离关系保持。全部原文归集独立文件，活动工作树运行副本尚未物理删除。",
     "modern_encoder_engineering_fixture_rows": 120,
     "engineering_fixture_labels_not_gold": true,
-    "modern_encoder_reference_sources_now_historical": true
+    "modern_encoder_reference_sources_now_historical": true,
+    "retired_worktrees_after_verified_handoff": [
+      "ShellGuard-modern-encoders"
+    ],
+    "model_handoff_commit": "0ec2e43",
+    "modern_encoder_sample_payloads_independent": true
   }
 }
