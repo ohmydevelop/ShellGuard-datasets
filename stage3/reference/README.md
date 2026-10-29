@@ -14,6 +14,9 @@ configs:
 - config_name: reservations
   data_files:
   - {split: unsplit, path: reservations/*.jsonl.gz}
+- config_name: engineering
+  data_files:
+  - {split: unsplit, path: engineering/*.jsonl.gz}
 dataset_info:
 - config_name: samples
   features:
@@ -40,6 +43,17 @@ dataset_info:
   - {"name": "source_split", "dtype": "string"}
   - {"name": "linked_ids", "list": "string"}
   - {"name": "usage", "dtype": "string"}
+- config_name: engineering
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "text", "dtype": "string"}
+  - {"name": "language", "dtype": "string"}
+  - {"name": "group_id", "dtype": "string"}
+  - {"name": "source_split", "dtype": "string"}
+  - {"name": "context_json", "dtype": "string"}
+  - {"name": "labels_json", "dtype": "string"}
+  - {"name": "source_json", "dtype": "string"}
+  - {"name": "usage", "dtype": "string"}
 ---
 # 分类参考样本
 
@@ -56,3 +70,5 @@ HF独立目录以samples/annotations/provenance加载，按id连接；features.j
 另从旧隔离候选扫描55,522行，保留尚无等价完整输入的142条无上下文投影。其命令文本可能已在带可信上下文的主数据中，但两者不等价，故保留为无标签隔离参考，不借用带上下文样本的风险标签。manifest保存选中的原行号，其他行已由主池/参考原文覆盖，不重复导出。
 
 reservations视图完整保留旧隔离列表55,522行的文本SHA、原ID、原split及当前样本连接：Stage2 validation 13,788、test 13,454、Stage3 excluded 28,280。即使原文已在主数据中也保留这份轻量冻结关系，避免清理旧工作树后丢失评测保留边界；不重复复制原文，也不把隔离标记当成风险标签。
+
+工程参考新增Bash/CMD/PowerShell各40条，共120条；仅用于原流水线工程检查，不是可靠风险标签或人工gold，也不计入21,989条分类参考输入和44,761条正式主池。原code字节、语言、runtime、可信上下文、分组和原split完整保留，源行完整JSON在source_json。

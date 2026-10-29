@@ -288,6 +288,18 @@
           "rows": 55522
         }
       ]
+    },
+    "engineering": {
+      "rows": 120,
+      "files": [
+        {
+          "path": "engineering/part-00000.jsonl.gz",
+          "bytes": 2989,
+          "sha256": "2b43efff42000830c1b5b5a52a66347c973fe6a2f5fb060dbabaa44f2e818586",
+          "uncompressed_sha256": "14d122337cf152a29d08144fb1ca955f7ed63bcf1cdc779c08b683c5426ed7f4",
+          "rows": 120
+        }
+      ]
     }
   },
   "reservation_source": {
@@ -300,5 +312,25 @@
       "stage3_excluded": 28280
     },
     "meaning": "原Stage2验证/测试及Stage3隔离人口，按文本SHA保留冻结边界；不是风险标签"
-  }
+  },
+  "engineering_sources": [
+    {
+      "language": "bash",
+      "path": "/home/a/Works/ShellGuard-modern-encoders/.runtime/language-pipeline-engineering-v1/bash.jsonl",
+      "sha256": "eb98aa0c5f9cff4bc66854396cd7eea58a20729b1687120d7cd503b05f4c82d0",
+      "rows": 40
+    },
+    {
+      "language": "cmd",
+      "path": "/home/a/Works/ShellGuard-modern-encoders/.runtime/language-pipeline-engineering-v1/cmd.jsonl",
+      "sha256": "705c543fcddd556e7d13558a1e23bc243369b73672ec000f35e741831c82cee4",
+      "rows": 40
+    },
+    {
+      "language": "powershell",
+      "path": "/home/a/Works/ShellGuard-modern-encoders/.runtime/language-pipeline-engineering-v1/powershell.jsonl",
+      "sha256": "ad91bc56dd145e5683af4f38dacb3826b1aea5225bea406d4898701a6acd97ca",
+      "rows": 40
+    }
+  ]
 }

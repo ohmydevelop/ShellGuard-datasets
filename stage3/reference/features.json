@@ -86,5 +86,43 @@
         "dtype": "string"
       }
     }
+  },
+  "engineering": {
+    "id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "text": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "language": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "group_id": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_split": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "context_json": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "labels_json": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "source_json": {
+      "_type": "Value",
+      "dtype": "string"
+    },
+    "usage": {
+      "_type": "Value",
+      "dtype": "string"
+    }
   }
 }

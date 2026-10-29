@@ -66,6 +66,16 @@ def verify(root):
             counts[row['source_split']]=counts.get(row['source_split'],0)+1
         require(counts==m['reservation_source']['split_counts'] and len(reserved)==m['reservation_source']['rows'],'原冻结人口未保全')
         summary['frozen_reservations']={'rows':len(reserved),'splits':counts}
+    if 'engineering' in m['views']:
+        seen_engineering=set();counts={}
+        for row in rows(base,m['views']['engineering']):
+            original=json.loads(row['source_json']);labels=json.loads(row['labels_json']);reject(original);reject(labels)
+            require(row['id'] not in seen_engineering and row['id']==row['language']+':'+original['id'],'工程样本身份不符');seen_engineering.add(row['id'])
+            require(row['text']==original['code'] and row['source_split']==original['split'] and row['group_id']==original['group_id'],'工程原文/冻结关系改变')
+            require(row['usage']=='engineering_only' and original['label_origin']=='engineering' and labels=={'risk':original['risk'],'risk_policy_id':original['risk_policy_id'],'label_origin':'engineering'},'工程标签不得晋升')
+            require(json.loads(row['context_json'])=={'runtime':original.get('runtime'),'trusted_context':original.get('trusted_context')},'工程上下文丢失')
+            counts[row['language']]=counts.get(row['language'],0)+1
+        require(counts=={s['language']:s['rows'] for s in m['engineering_sources']},'工程样本人口不完整');summary['engineering_reference']={'rows':len(seen_engineering),'languages':counts,'training_ready':False}
     return summary
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);a=p.parse_args();print(json.dumps(verify(a.root),ensure_ascii=False,indent=2))

@@ -24,7 +24,7 @@ def check_references(root,report,cache):
 def check(root,references_only=False):
     root=Path(root).resolve();cache=str(root/'.cache/hf-check')
     expected={'stage2','stage2_syntax','stage3','stage3_annotations','stage3_provenance'}
-    expected.update({'stage2_reference','stage3_reference','stage3_reference_annotations','stage3_reference_provenance','stage3_reference_reservations'})
+    expected.update({'stage2_reference','stage3_reference','stage3_reference_annotations','stage3_reference_provenance','stage3_reference_reservations','stage3_reference_engineering'})
     names=get_dataset_config_names(str(root));assert set(names)==expected,names
     report={'configs':names,'all_rows_equal':{},'syntax_shards_first_row_equal':0,'default':'stage3'}
     if references_only:

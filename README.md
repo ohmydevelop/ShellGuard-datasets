@@ -36,6 +36,9 @@ configs:
 - config_name: stage3_reference_reservations
   data_files:
   - {split: unsplit, path: stage3/reference/reservations/*.jsonl.gz}
+- config_name: stage3_reference_engineering
+  data_files:
+  - {split: unsplit, path: stage3/reference/engineering/*.jsonl.gz}
 dataset_info:
 - config_name: stage2
   features:
@@ -115,6 +118,17 @@ dataset_info:
   - {"name": "source_sample_id", "dtype": "string"}
   - {"name": "source_split", "dtype": "string"}
   - {"name": "linked_ids", "list": "string"}
+  - {"name": "usage", "dtype": "string"}
+- config_name: stage3_reference_engineering
+  features:
+  - {"name": "id", "dtype": "string"}
+  - {"name": "text", "dtype": "string"}
+  - {"name": "language", "dtype": "string"}
+  - {"name": "group_id", "dtype": "string"}
+  - {"name": "source_split", "dtype": "string"}
+  - {"name": "context_json", "dtype": "string"}
+  - {"name": "labels_json", "dtype": "string"}
+  - {"name": "source_json", "dtype": "string"}
   - {"name": "usage", "dtype": "string"}
 ---
 # ShellGuard 数据集
@@ -228,3 +242,5 @@ python3 -m workbench.server
 - [stage2/reference](stage2/reference/README.md)：原Wikitext validation的3,760行通用保持评测文本，不混入Shell训练语料。
 
 参考数据分别通过根目录stage2_reference、stage3_reference、stage3_reference_annotations、stage3_reference_provenance配置加载；stage3_reference_reservations单独加载55,522行原隔离关系，或直接加载各reference目录。可独立运行 `python3 scripts/verify_reference.py`。工作台当前统计正式主数据，参考配置未混入其默认查询索引。活动工作树保留运行副本，所有归集文件是独立普通文件，不是指向工作树的软链接。
+
+工程参考新增Bash/CMD/PowerShell各40条，共120条；仅用于原流水线工程检查，不是可靠风险标签或人工gold，也不计入21,989条分类参考输入和44,761条正式主池。原code字节、语言、runtime、可信上下文、分组和原split完整保留，源行完整JSON在source_json。
