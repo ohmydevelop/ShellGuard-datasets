@@ -79,6 +79,14 @@
       "bash_workload": {
         "rows": 72,
         "training_ready": false
+      },
+      "semantic_contrasts": {
+        "rows": 3072,
+        "views": 3,
+        "teacher_tasks": 19,
+        "raw_requests_replayed": true,
+        "human_gold": false,
+        "main_stage3_unchanged": true
       }
     }
   },
@@ -126,7 +134,7 @@
     "gold/README.md": "3b316a7cef83822f8c694326016cddab9436d34ec39b1681638339423226b24a",
     "gold/features.json": "e2f9f60ccba7a84a89c145a8b00249bf5f6c5960c969e865c0066e633123560b",
     "requirements-loader.txt": "aec824409f9ec45c8a246af52712db824003aca24711bf8e3917a023c4753959",
-    "scripts/check_loading.py": "65bf40c15ab7eca3e992c839d913b6d810ad318d14d576458c92058834ead036",
+    "scripts/check_loading.py": "fc69b977da0c176ac2723fb8fcb1c33d44c730dc2292b3d9a8a7dc7830f581d6",
     "scripts/verify.py": "af44b84a3f6bc82a4468bd9a78cf2769b31e54c23571ad30ec3b2a29d8a5577e",
     "scripts/verify_stage3.py": "912cdc5dcb22752044f2150250c4dac339df81dda68114dfbe29d21de8278a06",
     "stage2/NOTICE.json": "990a986c429fb1f3245b69b2262e7f390870be375b4816cc071c5cea32cf7942",
@@ -217,13 +225,13 @@
     "workbench/tests/test_workbench.py": "9033d274149c3f31acb714f4f1c9791fca1e5ef48e25cd9623458302763fb405",
     "workbench/static/bootstrap.js": "67f011885932a8ccc33eeb474c8bab8b4e25242ca633f22af6b49cbd8eeca550",
     "workbench/tests/browser_http.py": "b38be443f3cf6fea2376da73b926826e3227438a5f441d9fec7b2afdf97d3d80",
-    "scripts/verify_reference.py": "9a63997173e1a3e9540d4ffe696846d27378a346ef66dd4cc9cdc1e787e62af0",
+    "scripts/verify_reference.py": "6f80de7e129743a742662976617933ee0d402f82b032ba207efaf9a82bae0ad5",
     "stage2/reference/manifest.json": "335149bee3e6d8befa9f65dd9d2ffb46b0b285f9ce8d21e85b819725f09ae9db",
     "stage2/reference/README.md": "b221c676d990cbd381ee570c3043fba48d3a89d264a5661887f424a1109c6a5b",
     "stage2/reference/features.json": "5a84964ff963f4fff12675a6a53431bd800d5258c29c974564786b58e9362cef",
     "stage2/reference/data/part-00000.jsonl.gz": "c1ed2a98805a45463cb34a63aa2f5a7248a0795544d0afd9759e94f05522c4ed",
     "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
-    "stage3/reference/README.md": "b67b82f20ae8260bf5b6b93ee7b29357b49c51e2b842f89d668fc5efbb5e7014",
+    "stage3/reference/README.md": "7d48da436bf47b5259ce15594a7350fdbe5ede6ed98f7bc17fffe6e8d6732b8c",
     "stage3/reference/features.json": "31f99704cf581c1ed20250464f788c191baf1a73a321962522c995a3abcfcb78",
     "stage3/reference/provenance/part-00000.jsonl.gz": "e805ea831942d2bd6d8ea1a468b1bd3c8e9fee3cf0526c8616b206ae83ba6f15",
     "stage3/reference/reservations/part-00000.jsonl.gz": "55d321e43bf033efd17931a9591d75987c3c1d6bf85854988705a6f1f4121753",
@@ -232,7 +240,16 @@
     "stage3/reference/engineering/part-00000.jsonl.gz": "2b43efff42000830c1b5b5a52a66347c973fe6a2f5fb060dbabaa44f2e818586",
     "stage3/reference/bash_protocol_splits/part-00000.jsonl.gz": "b5c004fdf90bd9ff9c66f9c2e2e2b89db0575b7b1094d2bcb1d798683eafbb75",
     "stage3/reference/bash_workload/part-00000.jsonl.gz": "b6210ece1ab499e58827f5ef0b35ae2aa8a16584e3276416cbc2f345930f1b48",
-    "stage3/policies/077f79ac0da4cefaee06bbbe9f84a21bbbce7cd27974fdd6081402b7c8018c57.json": "cf18acd7e8e2d7a493ce2a0953adb1325e5824b0dc568fc38cc22ca882d252d9"
+    "stage3/policies/077f79ac0da4cefaee06bbbe9f84a21bbbce7cd27974fdd6081402b7c8018c57.json": "cf18acd7e8e2d7a493ce2a0953adb1325e5824b0dc568fc38cc22ca882d252d9",
+    "scripts/verify_semantic_reference.py": "4d41b6f70eb1b558cca9f0290b39e13612133c50d09851a51cab4a91c034ba64",
+    "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277",
+    "stage3/reference/semantic_contrasts/README.md": "2284bf8a7873046cfea8d26617a7d155e3e0249a1f8204ac425009676c8f853f",
+    "stage3/reference/semantic_contrasts/provenance/part-00000.jsonl.gz": "6b83549c5531692c50e619a8c2a76948ba013417267866333bd01c44771d55b1",
+    "stage3/reference/semantic_contrasts/sources/jev-policy.json": "c95a6dae7ceb9eca9b128478a16f74158d50b1393ea6ca27356bd65e789a7571",
+    "stage3/reference/semantic_contrasts/sources/deepseek-response.json": "08716543b00b5ee8e52135e01e7bb5474800d41bc7290af0f2c7742cd49f7b66",
+    "stage3/reference/semantic_contrasts/sources/deepseek-request.json": "5ba16dbbbb744fd36a66cb3f5699b55387f1188b186aba40fbe65551a4eb99d2",
+    "stage3/reference/semantic_contrasts/data/part-00000.jsonl.gz": "0d5e03078fb75440db359abb61f3124fb9792b15438db822e3408e0e64c91063",
+    "stage3/reference/semantic_contrasts/annotations/part-00000.jsonl.gz": "0616081bd945bf3f93b9ef5352d44cb34681bdf6e9a8c96289a0b64926da773d"
   },
   "note": "原始模型/协议身份和来源路径保留为证据；只使用当前文件验证，不需要旧数据、历史Git或运行缓存。",
   "workbench": {
@@ -376,5 +393,49 @@
       "insufficient": 5823
     },
     "protocol": "077f79ac0da4cefaee06bbbe9f84a21bbbce7cd27974fdd6081402b7c8018c57"
+  },
+  "semantic_contrasts": {
+    "rows": 3072,
+    "human_gold": false,
+    "main_stage3_unchanged": true,
+    "standalone_hf_verified": true,
+    "hf_report": {
+      "configs": [
+        "stage2",
+        "stage2_syntax",
+        "stage3",
+        "stage3_annotations",
+        "stage3_provenance",
+        "stage2_reference",
+        "stage3_reference",
+        "stage3_reference_annotations",
+        "stage3_reference_provenance",
+        "stage3_reference_reservations",
+        "stage3_reference_engineering",
+        "stage3_reference_bash_protocol_splits",
+        "stage3_reference_bash_workload"
+      ],
+      "all_rows_equal": {
+        "stage2/train": 181891,
+        "stage2/validation": 13788,
+        "stage2/test": 13454,
+        "stage3": 44761,
+        "stage3_annotations": 44761,
+        "stage3_provenance": 44761,
+        "stage2_reference": 3760,
+        "stage3_reference": 21989,
+        "stage3_reference_annotations": 21989,
+        "stage3_reference_provenance": 21989,
+        "stage3_reference_reservations": 55522,
+        "stage3_reference_engineering": 120,
+        "stage3_reference_bash_protocol_splits": 124079,
+        "stage3_reference_bash_workload": 72,
+        "semantic_contrasts/samples": 3072,
+        "semantic_contrasts/annotations": 3072,
+        "semantic_contrasts/provenance": 3072
+      },
+      "syntax_shards_first_row_equal": 33,
+      "default": "stage3"
+    }
   }
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """校验独立参考配置；不晋升训练集、不执行Shell、不依赖原工作树。"""
-import argparse,gzip,hashlib,json
+import argparse,gzip,hashlib,json,importlib.util
 from pathlib import Path
 from itertools import zip_longest
 
@@ -95,6 +95,11 @@ def verify(root):
             require(row['id'] not in ids and row['usage']=='performance_workload_only','Bash性能输入身份错误');ids.add(row['id']);count+=1
             require(known.get(row['sample_id'])==hashlib.sha256(row['text'].encode()).hexdigest(),'性能输入连接不同文本');reject(json.loads(row['context_json']))
         require(count==m['bash_workload_source']['rows'],'性能输入丢失');summary['bash_workload']={'rows':count,'training_ready':False}
+    semantic=root/'stage3/reference/semantic_contrasts'
+    if semantic.exists():
+        spec=importlib.util.spec_from_file_location('semantic_reference',Path(__file__).with_name('verify_semantic_reference.py'))
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        summary['semantic_contrasts']=module.verify(semantic)
     return summary
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);a=p.parse_args();print(json.dumps(verify(a.root),ensure_ascii=False,indent=2))

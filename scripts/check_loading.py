@@ -20,6 +20,18 @@ def check_references(root,report,cache):
                 assert original is not None and original==a==b,(config,n)
                 n+=1
             assert n==info['rows'];report['all_rows_equal'][config]=n;print(f'{config}：{n}条逐行一致',flush=True)
+    semantic=root/'stage3/reference/semantic_contrasts'
+    if semantic.exists():
+        m=json.loads((semantic/'manifest.json').read_text())
+        assert set(get_dataset_config_names(str(semantic)))=={'samples','annotations','provenance'}
+        for view,name in [('data','samples'),('annotations','annotations'),('provenance','provenance')]:
+            info=m['views'][view];loaded=load_dataset(str(semantic),name=name,streaming=True,cache_dir=cache)['unsplit'];n=0
+            with gzip.open(semantic/info['path'],'rt') as f:
+                for line,value in zip_longest(f,loaded):
+                    assert line is not None and value is not None and json.loads(line)==value
+                    n+=1
+            assert n==info['rows'];report['all_rows_equal']['semantic_contrasts/'+name]=n
+            print(f'语义参考 {name}：{n}条逐行一致',flush=True)
 
 def check(root,references_only=False):
     root=Path(root).resolve();cache=str(root/'.cache/hf-check')
