@@ -30,12 +30,12 @@
       {
         "path": "annotations/part-00000.jsonl.gz",
         "rows": 44761,
-        "bytes": 29892230,
-        "sha256": "05ef5c46db29faaf31eed6aeb25e52b375150c0df05ba10889a7763556610466",
-        "uncompressed_sha256": "25c5c92e480f20ad5a07ef6ed9d73dad1a46079ca4ede33cb6240ec437559a3f"
+        "bytes": 35057245,
+        "sha256": "5bfc1a44fe0a2f8c9f23e07a489d2f2059847bf1673e250a32e5aff6005bf975",
+        "uncompressed_sha256": "6ef9e49ec40092465c376e02da368cb74b92df3eae83a00556bb7f97ee0e2e87"
       }
     ],
-    "content_sha256": "25c5c92e480f20ad5a07ef6ed9d73dad1a46079ca4ede33cb6240ec437559a3f"
+    "content_sha256": "6ef9e49ec40092465c376e02da368cb74b92df3eae83a00556bb7f97ee0e2e87"
   },
   "provenance": {
     "rows": 44761,
@@ -61,6 +61,7 @@
   "annotation_record_kinds": {
     "historical_label_metadata": 1806,
     "native_completion": 26306,
+    "native_binary_risk": 42473,
     "model_reference": 24382,
     "native_classification": 8352,
     "native_verdict_review": 10026,
@@ -70,7 +71,7 @@
   },
   "annotation_models": {
     "not_recorded": 1877,
-    "jev-1.14.0": 88773,
+    "jev-1.14.0": 131246,
     "openai/gpt-6-luna-decisions": 5103,
     "deepseek-v4-flash": 60,
     "gpt-5.6-sol": 60,
@@ -97,18 +98,23 @@
     },
     {
       "path": "README.md",
-      "bytes": 3482,
-      "sha256": "c94bf5035f7337d054441d63f04b9fdb6acaeeb20b5ec694007631136bb2a2a1"
+      "bytes": 3921,
+      "sha256": "bf6601fd0b67dfebfcd38e8f2fb48a87cc30e203258ff29dbdf59be718a2df23"
     },
     {
       "path": "coverage.json",
-      "bytes": 12242,
-      "sha256": "f603ff141b74e976825d6d05c580679bb4505cd11a8d301b6cbd197c91736055"
+      "bytes": 12968,
+      "sha256": "dda90b352062535f8463186565e43ed5252b6e661a27a4f6f9f9ce078bb20c42"
     },
     {
       "path": "features.json",
       "bytes": 1453,
       "sha256": "c1e60978fa36c2ed72a69df5af7cfa62657ba50e9bef5baa29b94700465a845e"
+    },
+    {
+      "path": "policies/077f79ac0da4cefaee06bbbe9f84a21bbbce7cd27974fdd6081402b7c8018c57.json",
+      "bytes": 4502,
+      "sha256": "cf18acd7e8e2d7a493ce2a0953adb1325e5824b0dc568fc38cc22ca882d252d9"
     },
     {
       "path": "policies/07f1894e7037af9dbc0b949e67a4fc05c9b9b02d4155088f6f5e62f2100f413a.json",

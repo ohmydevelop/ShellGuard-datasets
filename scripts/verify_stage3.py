@@ -25,6 +25,19 @@ def full_jev(record,actions):
   p=a['probabilities'];allowed=[{'benign','suspicious','malicious','unknown'}] if field=='verdict' else [{'yes','no'},{'yes','no','unknown'}]
   if set(p) not in allowed or any(type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=1 for v in p.values()) or abs(sum(p.values())-1)>.02:return False
  return True
+def verify_binary(record,row,base):
+ require(record['status']=='available' and record['task']=='binary_risk','二分类任务身份错误')
+ require(record['source']=={'id':row['id'],'input_sha256':sha(canonical({'text':row['text'],'context':row['context']}))},'二分类输入错位')
+ protocol=json.loads((base/'policies'/(record['policy']['id']+'.json')).read_text())
+ require(sha(canonical(protocol))==record['policy']['id'] and protocol['task']=='binary_risk','二分类协议身份错误')
+ request=copy.deepcopy(protocol['request_template']);request['state']['input']={'code':row['text'],'trusted_context':row['context']}
+ require(sha(canonical(request))==record['metadata']['request_sha256'],'二分类请求不可回放')
+ response=record['response'];require(str(record['model']).startswith('jev-') and record['model']==response['model'],'二分类实际模型错误')
+ require(set(response['answers'])=={'binary_risk','evidence_sufficient'},'二分类回答任务错误')
+ for name,labels in [('binary_risk',{'non_malicious','malicious'}),('evidence_sufficient',{'yes','no'})]:
+  a=response['answers'][name];p=a['probabilities']
+  require(a['choice'] in labels and set(p)==labels,'二分类选项或原生概率字段错误')
+  require(all(type(v) in (int,float) and math.isfinite(v) and 0<=v<=1 for v in p.values()) and abs(sum(p.values())-1)<=.02,'二分类原生概率无效')
 def verify(base):
  base=Path(base).resolve();m=json.loads((base/'manifest.json').read_text());require(m['schema']=='shellguard-stage3-observations-v1' and m['model_independent'] and m['partitioning']=='unsplit','通用层身份不符')
  require(m['producer_applies_confidence_threshold'] is False and m['producer_assigns_final_training_labels'] is False and m['producer_drops_samples_for_training_policy'] is False,'通用层不得包含训练裁决')
@@ -55,6 +68,7 @@ def verify(base):
       for reported in ['choice','value']:
        if reported in answer:item['fields'][name][reported][answer[reported] if isinstance(answer[reported],str) else canonical(answer[reported])]+=1
    identity=record['annotation_id'];require(identity not in annotation_ids and sha(canonical({k:v for k,v in record.items() if k!='annotation_id'}))==identity,'原始标注被改写或重复');annotation_ids.add(identity);models[record['model'] or 'not_recorded']+=1;kinds[record['record_kind']]+=1
+   if record['record_kind']=='native_binary_risk':verify_binary(record,row,base)
    if record['record_kind']=='native_completion':
     supplemental+=1;require(record['source']['id']==sid and record['source']['input_sha256']==input_sha,'新增原始响应错位')
     protocol=json.loads((base/'policies'/(record['policy']['id']+'.json')).read_text());require(sha(canonical(protocol))==record['policy']['id'],'新增标注协议身份错误');request=copy.deepcopy(protocol['request_template']);request['state']['input']['code']=row['text'];request['state']['input']['trusted_context']=row['context'];request['state']['syntax_observations']=d['parse_facts'];require(sha(canonical(request))==record['metadata']['request_sha256'],'原始请求不可独立回放')

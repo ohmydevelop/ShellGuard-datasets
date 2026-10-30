@@ -65,3 +65,7 @@ native_classification/native_completion保留原生回答；stored_classificatio
 source-cases保存744条规则原测试来源；reverse只表示原规则匹配期望，不表示恶意或正常。NOTICE.json保存已知许可与缺失状态，不扩大再分发授权。
 
 独立HF配置为samples、annotations、provenance；根仓库为stage3、stage3_annotations、stage3_provenance。独立校验：`python3 scripts/verify_stage3.py stage3`。检查只使用当前文件中的来源和协议，不依赖历史数据或运行缓存。
+
+## 独立二分类观察
+
+追加42,473条 `native_binary_risk` 教师记录，独立保存恶意/非恶意原生概率与证据充分性回答，不从三分类推算，不覆盖旧回答。该任务仅覆盖本轮消费端训练、开发与校准人口；其余输入保留完整原三分类与16行为概率。消费者决定证据不足掩码及阈值。教师原生概率、confidence和弃权均原样保留，不声明人工gold。

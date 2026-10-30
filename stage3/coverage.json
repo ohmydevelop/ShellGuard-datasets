@@ -15,6 +15,28 @@
     {
       "protocol": {
         "model": "jev-1.14.0",
+        "policy_id": "077f79ac0da4cefaee06bbbe9f84a21bbbce7cd27974fdd6081402b7c8018c57",
+        "record_kind": "native_binary_risk"
+      },
+      "records": 42473,
+      "fields": {
+        "binary_risk": {
+          "choice": {
+            "malicious": 9665,
+            "non_malicious": 32808
+          }
+        },
+        "evidence_sufficient": {
+          "choice": {
+            "yes": 36650,
+            "no": 5823
+          }
+        }
+      }
+    },
+    {
+      "protocol": {
+        "model": "jev-1.14.0",
         "policy_id": "07f1894e7037af9dbc0b949e67a4fc05c9b9b02d4155088f6f5e62f2100f413a",
         "record_kind": "native_verdict_review"
       },
@@ -552,5 +574,15 @@
     }
   ],
   "distribution_unit": "原始回答记录，按模型/记录类型/协议及choice和value分别计数；同一样本多轮回答不可相加为独立样本，不代表消费方最终训练分布。",
-  "note": "统计可用记录，不按概率值、是否有确定类别、是否解析成功或训练模板数量删行。缺失或失败不伪造分布。"
+  "note": "统计可用记录，不按概率值、是否有确定类别、是否解析成功或训练模板数量删行。缺失或失败不伪造分布。",
+  "binary_risk": {
+    "observations": 42473,
+    "distribution": {
+      "1": 9451,
+      "0": 27199,
+      "insufficient": 5823
+    },
+    "old_records_preserved": true,
+    "consumer_threshold": null
+  }
 }

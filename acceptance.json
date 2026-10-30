@@ -128,7 +128,7 @@
     "requirements-loader.txt": "aec824409f9ec45c8a246af52712db824003aca24711bf8e3917a023c4753959",
     "scripts/check_loading.py": "65bf40c15ab7eca3e992c839d913b6d810ad318d14d576458c92058834ead036",
     "scripts/verify.py": "af44b84a3f6bc82a4468bd9a78cf2769b31e54c23571ad30ec3b2a29d8a5577e",
-    "scripts/verify_stage3.py": "22e23801d136438e2dfbbe32f44b160970c376f759cce01dab83518c10e3a930",
+    "scripts/verify_stage3.py": "912cdc5dcb22752044f2150250c4dac339df81dda68114dfbe29d21de8278a06",
     "stage2/NOTICE.json": "990a986c429fb1f3245b69b2262e7f390870be375b4816cc071c5cea32cf7942",
     "stage2/README.md": "a1e78bc5dd981f8d28e11b423e788221f3c76eb63c5ce42d2258086e6c64ca5f",
     "stage2/annotations/test-00000.jsonl.gz": "6aca96920c3b9c10428d2894576dd35507a893fe756b668d7176892e9ddb713e",
@@ -184,12 +184,12 @@
     "stage2/provenance/train-00003.jsonl.gz": "f89b3590a5e03a08156595a5bb4aa597be961f367a07bb0b7ccbf6863c2a890a",
     "stage2/provenance/validation-00000.jsonl.gz": "66e0f8f0a08489068c4aa514a29a152ecabaca04b0834fe5ada9188235644eab",
     "stage3/NOTICE.json": "8f5e9ba6683c8b907990d7d9a36f0f250f1b33d0f45fd2db3c80e6d786429410",
-    "stage3/README.md": "c94bf5035f7337d054441d63f04b9fdb6acaeeb20b5ec694007631136bb2a2a1",
-    "stage3/annotations/part-00000.jsonl.gz": "05ef5c46db29faaf31eed6aeb25e52b375150c0df05ba10889a7763556610466",
-    "stage3/coverage.json": "f603ff141b74e976825d6d05c580679bb4505cd11a8d301b6cbd197c91736055",
+    "stage3/README.md": "bf6601fd0b67dfebfcd38e8f2fb48a87cc30e203258ff29dbdf59be718a2df23",
+    "stage3/annotations/part-00000.jsonl.gz": "5bfc1a44fe0a2f8c9f23e07a489d2f2059847bf1673e250a32e5aff6005bf975",
+    "stage3/coverage.json": "dda90b352062535f8463186565e43ed5252b6e661a27a4f6f9f9ce078bb20c42",
     "stage3/data/part-00000.jsonl.gz": "aa8fb1d26a3778e3ac285cd2e57f0d3ec85bb707941904fc35092a4140a34e05",
     "stage3/features.json": "c1e60978fa36c2ed72a69df5af7cfa62657ba50e9bef5baa29b94700465a845e",
-    "stage3/manifest.json": "f346ddcec46fc24c016e590f0a6d1d15a6b4d2cc705c01e201baf258543a70a4",
+    "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
     "stage3/policies/07f1894e7037af9dbc0b949e67a4fc05c9b9b02d4155088f6f5e62f2100f413a.json": "1e262a2b3f9a604e06405d0144e019d5a1ea94aad7b9bdf5509a5d822096fa49",
     "stage3/policies/5378d20175ec3b9fa34ff99e93bfcc3e7d93c68f9b4a22745b618152a75fb8ac.json": "80cd4644a7ffcf4b9ccbd6c0df82e5f29eff18b3b1aef26f0d379ef76a056cc3",
     "stage3/policies/983cba1ad2c94ddddec483b8058356be6ab13812722011015fb9c9b48853da9e.json": "251f7f611cf91bda2b5406227e9e736be7d2ccf57605f0c227dbf6a0ec15643e",
@@ -231,7 +231,8 @@
     "stage3/reference/annotations/part-00000.jsonl.gz": "280fe65bef2b7c4f89eb14be5bdbfcb50c56392bdbf29cedd0120d0e40523d2f",
     "stage3/reference/engineering/part-00000.jsonl.gz": "2b43efff42000830c1b5b5a52a66347c973fe6a2f5fb060dbabaa44f2e818586",
     "stage3/reference/bash_protocol_splits/part-00000.jsonl.gz": "b5c004fdf90bd9ff9c66f9c2e2e2b89db0575b7b1094d2bcb1d798683eafbb75",
-    "stage3/reference/bash_workload/part-00000.jsonl.gz": "b6210ece1ab499e58827f5ef0b35ae2aa8a16584e3276416cbc2f345930f1b48"
+    "stage3/reference/bash_workload/part-00000.jsonl.gz": "b6210ece1ab499e58827f5ef0b35ae2aa8a16584e3276416cbc2f345930f1b48",
+    "stage3/policies/077f79ac0da4cefaee06bbbe9f84a21bbbce7cd27974fdd6081402b7c8018c57.json": "cf18acd7e8e2d7a493ce2a0953adb1325e5824b0dc568fc38cc22ca882d252d9"
   },
   "note": "原始模型/协议身份和来源路径保留为证据；只使用当前文件验证，不需要旧数据、历史Git或运行缓存。",
   "workbench": {
@@ -363,5 +364,17 @@
       "original_test_population": 655,
       "remote_private_raw_copied": false
     }
+  },
+  "binary_risk_increment": {
+    "added": 42473,
+    "old_records_preserved": true,
+    "annotation_sha256": "5bfc1a44fe0a2f8c9f23e07a489d2f2059847bf1673e250a32e5aff6005bf975",
+    "original_annotation_sha256": "05ef5c46db29faaf31eed6aeb25e52b375150c0df05ba10889a7763556610466",
+    "distribution": {
+      "1": 9451,
+      "0": 27199,
+      "insufficient": 5823
+    },
+    "protocol": "077f79ac0da4cefaee06bbbe9f84a21bbbce7cd27974fdd6081402b7c8018c57"
   }
 }
