@@ -10,6 +10,20 @@ def rows(base,info):
         with gzip.open(base/part['path'],'rt') as f:
             for line in f:yield json.loads(line)
 
+def check_child(root,collection,report,cache):
+    base=root/'stage3/reference'/collection
+    if not base.exists():raise FileNotFoundError(base)
+    m=json.loads((base/'manifest.json').read_text())
+    assert set(get_dataset_config_names(str(base)))=={'samples','annotations','provenance'}
+    for view,name in [('data','samples'),('annotations','annotations'),('provenance','provenance')]:
+        info=m['views'][view];loaded=load_dataset(str(base),name=name,streaming=True,cache_dir=cache)['unsplit'];n=0
+        with gzip.open(base/info['path'],'rt') as f:
+            for line,value in zip_longest(f,loaded):
+                assert line is not None and value is not None and json.loads(line)==value
+                n+=1
+        assert n==info['rows'];report['all_rows_equal'][collection+'/'+name]=n
+        print(f'{collection}/{name}：{n}条逐行一致',flush=True)
+
 def check_references(root,report,cache):
     for stage in ['stage2','stage3']:
         base=root/stage/'reference';m=json.loads((base/'manifest.json').read_text());split='validation' if stage=='stage2' else 'unsplit'
@@ -20,25 +34,19 @@ def check_references(root,report,cache):
                 assert original is not None and original==a==b,(config,n)
                 n+=1
             assert n==info['rows'];report['all_rows_equal'][config]=n;print(f'{config}：{n}条逐行一致',flush=True)
-    semantic=root/'stage3/reference/semantic_contrasts'
-    if semantic.exists():
-        m=json.loads((semantic/'manifest.json').read_text())
-        assert set(get_dataset_config_names(str(semantic)))=={'samples','annotations','provenance'}
-        for view,name in [('data','samples'),('annotations','annotations'),('provenance','provenance')]:
-            info=m['views'][view];loaded=load_dataset(str(semantic),name=name,streaming=True,cache_dir=cache)['unsplit'];n=0
-            with gzip.open(semantic/info['path'],'rt') as f:
-                for line,value in zip_longest(f,loaded):
-                    assert line is not None and value is not None and json.loads(line)==value
-                    n+=1
-            assert n==info['rows'];report['all_rows_equal']['semantic_contrasts/'+name]=n
-            print(f'语义参考 {name}：{n}条逐行一致',flush=True)
+    for collection in ['semantic_contrasts','coverage_supplement']:
+        if (root/'stage3/reference'/collection).exists():check_child(root,collection,report,cache)
 
-def check(root,references_only=False):
+def check(root,references_only=False,supplement_only=None):
     root=Path(root).resolve();cache=str(root/'.cache/hf-check')
     expected={'stage2','stage2_syntax','stage3','stage3_annotations','stage3_provenance'}
     expected.update({'stage2_reference','stage3_reference','stage3_reference_annotations','stage3_reference_provenance','stage3_reference_reservations','stage3_reference_engineering','stage3_reference_bash_protocol_splits','stage3_reference_bash_workload'})
     names=get_dataset_config_names(str(root));assert set(names)==expected,names
     report={'configs':names,'all_rows_equal':{},'syntax_shards_first_row_equal':0,'default':'stage3'}
+    if supplement_only:
+        check_child(root,supplement_only,report,cache)
+        default=next(iter(load_dataset(str(root),streaming=True,cache_dir=cache)['unsplit']));assert set(default)=={'id','text','context','group_id'}
+        report['scope']='independent_supplement_and_default_boundary';return report
     if references_only:
         check_references(root,report,cache)
         default=next(iter(load_dataset(str(root),streaming=True,cache_dir=cache)['unsplit']));assert set(default)=={'id','text','context','group_id'}
@@ -73,6 +81,6 @@ def check(root,references_only=False):
     check_references(root,report,cache)
     return report
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--report',type=Path);p.add_argument('--references-only',action='store_true',help='只逐行复核参考配置及默认配置边界');a=p.parse_args();r=check(a.root,a.references_only)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--report',type=Path);p.add_argument('--references-only',action='store_true',help='只逐行复核参考配置及默认配置边界');p.add_argument('--supplement-only',choices=['semantic_contrasts','coverage_supplement'],help='仅复核指定独立补充集及默认主池边界');a=p.parse_args();r=check(a.root,a.references_only,a.supplement_only)
     if a.report:a.report.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(r,ensure_ascii=False,indent=2))

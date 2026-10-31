@@ -274,3 +274,5 @@ Modern Encoders工作树完成模型/结果交接后已移除，模型现从Shel
 Bash研究交接新增两个独立视图：bash_protocol_splits保存原分类及补齐实验的实际冻结人口、分组和命名消费端目标（旧数字头/掩码转成语义名称和true/false/null，不当作原始教师输出）；bash_workload保存72条原性能测试输入与主数据连接，不带模型Token ID或长度缓存。以上不是新增训练样本或新盲测集；原655测试、新holdout及已观察回归边界继续保持，不按行随机重划。主Stage3仍44,761条且概率覆盖不变。
 
 Bash根目录HF配置名为stage3_reference_bash_protocol_splits（124,079条历史关系/目标记录）和stage3_reference_bash_workload（72条性能输入）；独立stage3/reference目录分别为bash_protocol_splits、bash_workload。二者均不增加正式训练主池人数。
+
+新增定向覆盖补充集由独立生成队列构建，完整交付后位于 `stage3/reference/coverage_supplement`。它采用独立HF子目录及samples/annotations/provenance三配置，保留完整19任务原生概率和合成家族来源；不改默认Stage3主池、原划分边界或人工金标。监听/客户端、可见载荷下载执行、2–8KiB长脚本是本批覆盖目标，数量以子目录manifest.json为准，候选和处理中数量不视为交付。独立完整性校验：`python3 scripts/verify_coverage_supplement.py stage3/reference/coverage_supplement`；HF逐行核对：`python3 scripts/check_loading.py --supplement-only coverage_supplement`。

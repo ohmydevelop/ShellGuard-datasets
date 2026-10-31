@@ -100,6 +100,11 @@ def verify(root):
         spec=importlib.util.spec_from_file_location('semantic_reference',Path(__file__).with_name('verify_semantic_reference.py'))
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         summary['semantic_contrasts']=module.verify(semantic)
+    coverage=root/'stage3/reference/coverage_supplement'
+    if coverage.exists():
+        spec=importlib.util.spec_from_file_location('coverage_reference',Path(__file__).with_name('verify_coverage_supplement.py'))
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        summary['coverage_supplement']=module.verify(coverage)
     return summary
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);a=p.parse_args();print(json.dumps(verify(a.root),ensure_ascii=False,indent=2))
