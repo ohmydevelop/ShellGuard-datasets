@@ -174,7 +174,7 @@
   },
   "artifacts_sha256": {
     ".gitattributes": "7760a85c989a0f1a53063d32f81f2383dfec9a181e3ef2a29d6fd7408b532f3e",
-    ".gitignore": "8eeb07d7f221e4d6a7f285983a5f2df4516e616b2ad4e49a57884543b01c6664",
+    ".gitignore": "ba3c79c195bff25b7a2eef36f16d80ede9dbfeb77eb80eccde576a61149fe2d7",
     "AGENTS.md": "94eafabee63f4188d9961b0375b43c4c16a2e4b36b99f7dfb36b066224b3a3e1",
     "README.md": "9bcba30fa5924be4f33e8b21c4aac35a1b1b9a8b6b5a9867701a64e21fce708f",
     "gold/README.md": "3b316a7cef83822f8c694326016cddab9436d34ec39b1681638339423226b24a",
@@ -252,20 +252,20 @@
     "stage3/source-cases/part-00000.jsonl.gz": "6eefbcaaad1877ed605ec129fe55a1c05c4fe640818e947f08262c8287a6e7a8",
     "stage3/taxonomy.json": "97ac50d1ec68728d98c3e65a83a09844caf42f68cc75b4ba31cbaacf75e67e3f",
     "workbench/DESIGN.md": "9840b98f511b72c795ad6312b4e7138fa42397498bd46a070a08d656a825a746",
-    "workbench/README.md": "8e328d0cd3f94737d809fa181a4732ddbac48a390666db568424c28c94553a48",
-    "workbench/VALIDATION.md": "c39927bcc963a5f0312ff4d95994182a9f58971279b0e62246c0d701699f02ec",
+    "workbench/README.md": "ab9019fb41b844a8b300aa87061d9b47ec0e1d802cc15651d12364e965afb833",
+    "workbench/VALIDATION.md": "c37e3c17c45ba814b47d355ec491484cde378bb6d296d3c352a882c6d9b3752d",
     "workbench/__init__.py": "fc7c0fbb52328266fb7f4939f1a0740bff3b6c957138393c0570b58579c9ed4c",
     "workbench/gold_schema.py": "58d68f6ccf6667a2cf58f5b6f9efbe3f4514ace2140a41df083a57f0b112b434",
     "workbench/index.py": "18315dc62e7b3c10b75f0a14eee601ceadc2c431e9c6c391c1dd872f1fced16d",
     "workbench/preview.png": "20dbd1231ec7f9c8efc0998a62f5428d9e6d9b331a6bfc08320dec40ca8b98fe",
     "workbench/server.py": "866a4c2ab84d22c5c9ccedc862466b5ea5012d50b25de56d109ee40cada342ba",
-    "workbench/service.py": "848fb2aca4fd030d1e8a8592600cde541b28e18bd7ffe9d71b1116675c3fc4f9",
+    "workbench/service.py": "5bf4d2c118ad7be839a97d99d74b5d0577e02036f6b8db7e7a20d68da06917ca",
     "workbench/static/app.js": "621ccad9910aea4a9cd602117a59995bfdc6dbc0cfe9c6c62568c39f89f1e673",
     "workbench/static/favicon.svg": "1cab0fe58f68ba89f63baf5148ecdb91416097a9fe265ca25718cf9007fc8740",
-    "workbench/static/index.html": "d01554a7cb0898e770cc81c1486118ca3c09b7843019be408ac7078e34083c49",
+    "workbench/static/index.html": "5ccc7839097487bfbadc6222162ed3e354ebfcc58abfbb2b050c91b2c8216ddd",
     "workbench/static/style.css": "4c7352a6d8cd2d84f3dafe1f46875033fdda1feee07a2b06626fffbb463426ab",
     "workbench/static/ui.js": "c4a63b758062512b3751828c685af4bcf55d1c787cc18838e0a4e8bbc3fbe248",
-    "workbench/static/views.js": "3f8d50eae57f7d3edd3ab659c1cfd8fd4204d385a5c8c67b122bb7f3b5cf2231",
+    "workbench/static/views.js": "4ee14ca227736830a851b8b052fd61b33c2288fe184bb66df1b0b1dc7393a7e4",
     "workbench/store.py": "8d0955fb80a41ddd47866a48deb46ee45ec93804ed839cb778e11532f6a9f0d6",
     "workbench/tests/browser_flow.py": "7db423d5918d6409b5961f92d55a4af61c1e3f017e67cc5e57547365f62370b6",
     "workbench/tests/test_workbench.py": "02bab90bf501c181efe882cafa1c9c6ebed17fc347465f4f6084d56891371cc5",
@@ -309,11 +309,14 @@
     "stage3/reference/coverage_supplement/sources/static-quality-policy.json": "946378935f2e23dc94d7bd5768529211378dc736341d627338bf64141d42f773",
     "stage3/reference/coverage_supplement/sources/static-quality/auditor.py": "17fc79c53c08632af84b127d6b21b6d35f2aeb9b535cf63e823bb1d3d0533bfa",
     "workbench/tests/browser_binary.py": "239cf78db76034059ab153a1ba5cdc55d8e662c76e6f66e157a0670e563aacd5",
-    "workbench/binary-review-validation.json": "50cc53896532dc9853cb4079133f068f3f481c9d7339bcd7350996e2d2181c46"
+    "workbench/binary-review-validation.json": "50cc53896532dc9853cb4079133f068f3f481c9d7339bcd7350996e2d2181c46",
+    "workbench/observations.py": "6f023f89cfb8d3e8a8502ae58bd0e91082bfe105b07898e78d2586dd6a61a4e7",
+    "workbench/tests/test_observations.py": "0336e96c6f963a346a02d84617e0f864c2370a8d79247f08e64f30208c675a2a",
+    "workbench/local-observation-validation.json": "4145d6845b4ec50897cd24f23fa6296eea3da26d545cdee7700a92a587f386b4"
   },
   "note": "原始模型/协议身份和来源路径保留为证据；只使用当前文件验证，不需要旧数据、历史Git或运行缓存。",
   "workbench": {
-    "backend_tests_passed": 25,
+    "backend_tests_passed": 29,
     "browser_end_to_end_passed": true,
     "gold_export_hf_rows_equal": true,
     "test_annotations_isolated": true,
@@ -415,6 +418,14 @@
       "production_gold_created": 0,
       "actual_HF_nullable_types_verified": true,
       "old_events_unchanged": true
+    },
+    "local_observations": {
+      "validation_path": "workbench/local-observation-validation.json",
+      "validation_sha256": "4145d6845b4ec50897cd24f23fa6296eea3da26d545cdee7700a92a587f386b4",
+      "private_source_git_ignored": true,
+      "automatic_gold_created": 0,
+      "machine_answers_prefilled": false,
+      "private_HF_model_independent": true
     }
   },
   "consolidation": {

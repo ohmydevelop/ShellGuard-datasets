@@ -1,0 +1,45 @@
+{
+  "schema": "shellguard-private-local-source-validation-v1",
+  "validated_at": "2026-10-31T21:28:52+0800",
+  "backend_tests_passed": 29,
+  "source_HF_views": {
+    "views_equal": {
+      "samples": 390,
+      "events": 1172,
+      "provenance": 390
+    },
+    "unknown_times_nullable_string": true,
+    "root_default_unchanged": true
+  },
+  "real_browser": {
+    "real_browser": "Chrome",
+    "actual_local_queue_visible": 369,
+    "machine_reference_cards_first_input": 2,
+    "binary_reference_visible_on_demand": true,
+    "manual_labels_not_prefilled": true,
+    "HTTP_write_requests": [],
+    "mobile_horizontal_overflow": false,
+    "javascript_errors": [],
+    "production_gold_created": 0
+  },
+  "root_data_verification_passed": true,
+  "private_source_default_git_ignored": true,
+  "source_rows_at_validation": {
+    "events": 1172,
+    "inputs": 390,
+    "review_visible": 369,
+    "sensitive_withheld": 20,
+    "protected_not_inferred": 1
+  },
+  "original_main_stage3_rows": 44761,
+  "original_stage2_rows": 209133,
+  "production_gold_created_by_import": 0,
+  "source_logs_uploaded": false,
+  "sample_shell_execution": false,
+  "limitations": [
+    "时间缺失不补造；历史行/sudo日志不能替代完整exec审计",
+    "本机旧history快照与原扫描相同，不能冒充独立新盲测",
+    "机器模型参考和人工作业分离，原始来源不默认提交Git或上传",
+    "敏感扫描不穷尽；共享入口仅显示消费端允许的来源子集"
+  ]
+}

@@ -77,3 +77,11 @@ python3 -m workbench.server
 数据校验仍使用 `python3 scripts/verify.py`。应用测试：`python3 -m unittest discover -s workbench/tests -v`。设计来源和取舍见[DESIGN.md](DESIGN.md)，实际验证范围及性能见[VALIDATION.md](VALIDATION.md)。
 
 普通局域网HTTP浏览器回归使用 `python3 -m workbench.tests.browser_http --host <本机局域网IP>`（可选Playwright/Chrome）。该测试必须使用非回环IP，以覆盖普通HTTP下的启动、复制与草稿恢复；所有标注写入临时gold。
+
+## 本机观察队列
+
+从“本机观察”进入已授权的本机来源队列。数据来自落盘Bash历史及本人sudo日志，保留原文、事件频率、时间缺失和来源分组；不是自动正常样本，也不是人工金标。历史行可能不是完整Shell命令，sudo COMMAND也不保证原Shell写法。旧history已被模型观察，来源信息会明确标记，不能改名当新盲测。
+
+私有通用HF来源位于stage3/reference/local_workstation，默认Git忽略、目录700、文件600。疑似凭证样本及保护输入只保留私有来源，不进入共享审阅投影；保护输入不送模型。敏感检查是保守筛查，不证明已发现所有秘密。新旧本机模型概率只在手动展开的参考中显示，不伪称JEV教师或证据充分性答案，不预填人工标签。
+
+workbench/.local/observations.sqlite是独立可重建查询投影，不改原语料索引或主池。只有用户在工作台实际保存审阅时才写gold/events.jsonl；导出保留stage=local、原输入SHA、分组和实际确认字段。原始历史、日志及私有来源不默认提交或上传。
