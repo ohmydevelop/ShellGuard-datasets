@@ -206,8 +206,8 @@
     "stage3/source-cases/part-00000.jsonl.gz": "6eefbcaaad1877ed605ec129fe55a1c05c4fe640818e947f08262c8287a6e7a8",
     "stage3/taxonomy.json": "97ac50d1ec68728d98c3e65a83a09844caf42f68cc75b4ba31cbaacf75e67e3f",
     "workbench/DESIGN.md": "8849ca89f60a6ca2195cfa711563849591a988f131a044a66aaf1bc36d2144b8",
-    "workbench/README.md": "09935412acabaf4f152ed65d31f5173c153115f8607c3eb8cef6e6dca0fa7e70",
-    "workbench/VALIDATION.md": "57938247591df43a0a3dd50b6f89b4ab33d7c614d8c9257a41e0fa785c674b73",
+    "workbench/README.md": "bdc6d55449baaf3439726622f1a4dce06180daa56cbdae12b167ce929e69c88a",
+    "workbench/VALIDATION.md": "787287d9cb1ac3e1b591ed7a7df42d147b1dca997414f727c986954dedb4eca4",
     "workbench/__init__.py": "fc7c0fbb52328266fb7f4939f1a0740bff3b6c957138393c0570b58579c9ed4c",
     "workbench/gold_schema.py": "3f195af4c7501c19e7a0c4eb3d32f3b6c95fa1f8c4467d254f798e973c785040",
     "workbench/index.py": "18315dc62e7b3c10b75f0a14eee601ceadc2c431e9c6c391c1dd872f1fced16d",
@@ -332,11 +332,19 @@
       "original_inputs_changed": false,
       "dataset_verify_passed": true,
       "implementation_repository": "ShellGuard-deployment-benchmark",
-      "implementation_commit": "a84d3b24166364c29ecb7821cabaf885b9c41c9e",
+      "implementation_commit": "734f171c5c769c9e2b586d1979ea86857655bd04",
       "source_validation_path": "panel/validation.json",
-      "source_validation_sha256": "1742c7b0eccc6ceaf6245a7cc943b93270019c02d2c9cbffdb28acb5c3b14664",
+      "source_validation_sha256": "d834a38ad3d03622e21f4e890cf29d2d4dbd02d4f8555c3f157722e9960c1e85",
       "new_panel_real_browser_visual_verified": false,
-      "scope": "仅私有LAN静态外链，实验执行与验证位于独立工程，原数据工作台历史浏览器回执不移用"
+      "scope": "仅私有LAN静态外链，面板只读GET；原工作台历史浏览器回执不移用",
+      "read_only": true,
+      "training_controls_exposed": false,
+      "write_methods_rejected": [
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE"
+      ]
     }
   },
   "consolidation": {
