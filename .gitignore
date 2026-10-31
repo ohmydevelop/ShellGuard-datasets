@@ -6,3 +6,6 @@ __pycache__/
 PLAN.md
 workbench/.local/
 gold/.local/
+
+# 本机原始历史/日志与待审来源仅本地保存，不默认提交。
+/stage3/reference/local_workstation/
