@@ -110,7 +110,29 @@
         "teacher_tasks": 19,
         "source_inputs_reconstructed": true,
         "teacher_requests_replayed": true,
-        "human_gold": false
+        "human_gold": false,
+        "static_quality_facts": {
+          "rows": 2028,
+          "syntax_error_rows": 5,
+          "observation_counts": {
+            "python:syntax_valid": 147,
+            "ruby:parser_not_implemented": 31,
+            "javascript:syntax_valid": 133,
+            "python:external_module_not_checked": 45,
+            "python:input_not_statically_resolved": 61,
+            "perl:parser_not_implemented": 35,
+            "python:heredoc_has_unresolved_trailing_arguments": 8,
+            "javascript:dynamic_or_missing_inline_code": 17,
+            "javascript:input_not_statically_resolved": 42,
+            "python:dynamic_or_missing_inline_code": 17,
+            "python:syntax_error": 4,
+            "javascript:heredoc_has_unresolved_trailing_arguments": 4,
+            "javascript:syntax_error": 1
+          },
+          "policy_identity": "5ebd8f9d8264467f991c0da3f4b5f8876304d0a41cf86e2ba8e72cc04ddc6316",
+          "sample_execution": false,
+          "training_masks_assigned": false
+        }
       }
     }
   },
@@ -154,7 +176,7 @@
     ".gitattributes": "7760a85c989a0f1a53063d32f81f2383dfec9a181e3ef2a29d6fd7408b532f3e",
     ".gitignore": "8eeb07d7f221e4d6a7f285983a5f2df4516e616b2ad4e49a57884543b01c6664",
     "AGENTS.md": "94eafabee63f4188d9961b0375b43c4c16a2e4b36b99f7dfb36b066224b3a3e1",
-    "README.md": "ed9a1b5e582f29d73ccf46636449b07d045e57a3dc5b5bda9512d363a1d2392a",
+    "README.md": "9bcba30fa5924be4f33e8b21c4aac35a1b1b9a8b6b5a9867701a64e21fce708f",
     "gold/README.md": "3b316a7cef83822f8c694326016cddab9436d34ec39b1681638339423226b24a",
     "gold/features.json": "e2f9f60ccba7a84a89c145a8b00249bf5f6c5960c969e865c0066e633123560b",
     "requirements-loader.txt": "aec824409f9ec45c8a246af52712db824003aca24711bf8e3917a023c4753959",
@@ -274,16 +296,18 @@
     "stage3/reference/semantic_contrasts/sources/deepseek-request.json": "5ba16dbbbb744fd36a66cb3f5699b55387f1188b186aba40fbe65551a4eb99d2",
     "stage3/reference/semantic_contrasts/data/part-00000.jsonl.gz": "0d5e03078fb75440db359abb61f3124fb9792b15438db822e3408e0e64c91063",
     "stage3/reference/semantic_contrasts/annotations/part-00000.jsonl.gz": "0616081bd945bf3f93b9ef5352d44cb34681bdf6e9a8c96289a0b64926da773d",
-    "scripts/verify_coverage_supplement.py": "21aa0c7c53d8c086ae0b69781aa3874599c41863163a54d526564daa4ff47e91",
-    "stage3/reference/coverage_supplement/manifest.json": "f127420e8e1d3c5d5f9bb477a131a2d182befd2616ddc5a1c174e3a17e2be93e",
-    "stage3/reference/coverage_supplement/README.md": "f7f0da41449c1a52942e5e20ef12918f5bef8a85ba630ca5bffb96c55d9121b4",
-    "stage3/reference/coverage_supplement/provenance/part-00000.jsonl.gz": "d251b93248b8ee54ea7d09ebc6fbbf4159e3813c6e52e430a918cb876a4877ba",
+    "scripts/verify_coverage_supplement.py": "3b4654437a6677cefd9628f65fdda551e85ce13813cff0a6c62bcaa08fa5885e",
+    "stage3/reference/coverage_supplement/manifest.json": "57026560f9b1b6b17f6ec0e0c3d6c88025b052ab8852262654796fdc96dad0d0",
+    "stage3/reference/coverage_supplement/README.md": "464dbaffdf34e6e287db71cc436c13e1e0a7dd47633f0a6a4e7b1979314c43cc",
+    "stage3/reference/coverage_supplement/provenance/part-00000.jsonl.gz": "0c4de6cfbace00ab73b509c7f1de118d09e9a0ad81638b86768e14a368332d88",
     "stage3/reference/coverage_supplement/sources/jev-policy.json": "dd9da1891e6ecc072b64754c0832cb5144006467c6a1520f27b34f33f8ca6f71",
     "stage3/reference/coverage_supplement/sources/generation.jsonl.gz": "99baf43efdba827fcb771d229fd52095490a9f9857f0c30c201299628966ee7c",
     "stage3/reference/coverage_supplement/sources/processing-events.jsonl.gz": "0c1e3f2c0846452b593d9a657e1718d47d17c1a14bf88593e68eaa8cda2622fd",
     "stage3/reference/coverage_supplement/sources/generation-protocol.json": "8078960b384be7462dff56e327b75a4e14bc7e97988f25bffcb4349ff9f1563b",
     "stage3/reference/coverage_supplement/data/part-00000.jsonl.gz": "3453620471972a500619516616e074497f9dba20effdd224277189af8b9a30d1",
-    "stage3/reference/coverage_supplement/annotations/part-00000.jsonl.gz": "1f9ac33e4e7bd7ccaddec37870e6f51948492dd500ef4b831fb2e658f708b2df"
+    "stage3/reference/coverage_supplement/annotations/part-00000.jsonl.gz": "1f9ac33e4e7bd7ccaddec37870e6f51948492dd500ef4b831fb2e658f708b2df",
+    "stage3/reference/coverage_supplement/sources/static-quality-policy.json": "946378935f2e23dc94d7bd5768529211378dc736341d627338bf64141d42f773",
+    "stage3/reference/coverage_supplement/sources/static-quality/auditor.py": "17fc79c53c08632af84b127d6b21b6d35f2aeb9b535cf63e823bb1d3d0533bfa"
   },
   "note": "原始模型/协议身份和来源路径保留为证据；只使用当前文件验证，不需要旧数据、历史Git或运行缓存。",
   "workbench": {
@@ -544,7 +568,34 @@
       "default": "stage3",
       "scope": "independent_supplement_and_default_boundary"
     },
-    "manifest_identity": "ee1f2f0f341ef84664d6b073d65ea6aca09f8dbd11deca0b37623835c2a3e496",
-    "main_stage3_unchanged": true
+    "manifest_identity": "304271bfd8ea590ea7835a6aa137f2e5844ec675c3e831dde145d04532cf4f1c",
+    "main_stage3_unchanged": true,
+    "initial_manifest_identity": "ee1f2f0f341ef84664d6b073d65ea6aca09f8dbd11deca0b37623835c2a3e496",
+    "static_quality_facts": {
+      "rows": 2028,
+      "syntax_error_rows": 5,
+      "observation_counts": {
+        "python:syntax_valid": 147,
+        "ruby:parser_not_implemented": 31,
+        "javascript:syntax_valid": 133,
+        "python:external_module_not_checked": 45,
+        "python:input_not_statically_resolved": 61,
+        "perl:parser_not_implemented": 35,
+        "python:heredoc_has_unresolved_trailing_arguments": 8,
+        "javascript:dynamic_or_missing_inline_code": 17,
+        "javascript:input_not_statically_resolved": 42,
+        "python:dynamic_or_missing_inline_code": 17,
+        "python:syntax_error": 4,
+        "javascript:heredoc_has_unresolved_trailing_arguments": 4,
+        "javascript:syntax_error": 1
+      },
+      "policy_identity": "5ebd8f9d8264467f991c0da3f4b5f8876304d0a41cf86e2ba8e72cc04ddc6316",
+      "sample_execution": false,
+      "training_masks_assigned": false,
+      "packaged_method_replayed": true,
+      "input_and_annotation_bytes_preserved": true,
+      "all_prior_provenance_values_preserved": true,
+      "fixed_training_masks_stored": false
+    }
   }
 }

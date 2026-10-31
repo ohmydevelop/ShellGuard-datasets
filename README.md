@@ -275,4 +275,6 @@ Bash研究交接新增两个独立视图：bash_protocol_splits保存原分类�
 
 Bash根目录HF配置名为stage3_reference_bash_protocol_splits（124,079条历史关系/目标记录）和stage3_reference_bash_workload（72条性能输入）；独立stage3/reference目录分别为bash_protocol_splits、bash_workload。二者均不增加正式训练主池人数。
 
-新增定向覆盖补充集由独立生成队列构建，完整交付后位于 `stage3/reference/coverage_supplement`。它采用独立HF子目录及samples/annotations/provenance三配置，保留完整19任务原生概率和合成家族来源；不改默认Stage3主池、原划分边界或人工金标。监听/客户端、可见载荷下载执行、2–8KiB长脚本是本批覆盖目标，数量以子目录manifest.json为准，候选和处理中数量不视为交付。独立完整性校验：`python3 scripts/verify_coverage_supplement.py stage3/reference/coverage_supplement`；HF逐行核对：`python3 scripts/check_loading.py --supplement-only coverage_supplement`。
+定向覆盖补充集已交付2,028条完整输入，位于 [stage3/reference/coverage_supplement](stage3/reference/coverage_supplement/README.md)，覆盖监听/客户端616条、下载执行804条和2–8KiB长脚本608条。它采用独立HF子目录及samples/annotations/provenance三配置，保留完整19任务原生概率和合成家族来源；不改默认Stage3主池、原划分边界或人工金标。监听/客户端、可见载荷下载执行、2–8KiB长脚本是本批覆盖目标，数量以子目录manifest.json为准，候选和处理中数量不视为交付。独立完整性校验：`python3 scripts/verify_coverage_supplement.py stage3/reference/coverage_supplement`；HF逐行核对：`python3 scripts/check_loading.py --supplement-only coverage_supplement`。
+
+补充集的 `provenance.source_json.static_facts.embedded_audit` 保存Python/JavaScript中可静态确定的内嵌代码编译事实，包含5条语法问题及动态/未实现检查的明确状态。全部输入与原生概率保留；数据集不保存固定训练mask，不把未验证当正常，相关家族如何消费由使用者决定。方法、版本和代码随sources交付，三HF配置保持不变。

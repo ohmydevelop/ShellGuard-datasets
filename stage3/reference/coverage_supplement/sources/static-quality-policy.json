@@ -1,0 +1,60 @@
+{
+  "schema": "shellguard-static-quality-facts-v1",
+  "scope": "仅静态可确定的Python3/JavaScript脚本输入语法；不证明可达性、运行成功、依赖存在或标签正确；其余语言/动态代码保持未验证",
+  "human_gold": false,
+  "sample_execution": false,
+  "producer_assigns_training_masks": false,
+  "python_version": "3.12.15",
+  "node_version": "v24.22.1",
+  "parser_versions": {
+    "tree-sitter": "0.26.0",
+    "tree-sitter-bash": "0.25.1"
+  },
+  "implementation_path": "sources/static-quality/auditor.py",
+  "implementation_sha256": "17fc79c53c08632af84b127d6b21b6d35f2aeb9b535cf63e823bb1d3d0533bfa",
+  "parent_manifest_identity": "ee1f2f0f341ef84664d6b073d65ea6aca09f8dbd11deca0b37623835c2a3e496",
+  "prior_view_sha256": {
+    "data": "3453620471972a500619516616e074497f9dba20effdd224277189af8b9a30d1",
+    "annotations": "1f9ac33e4e7bd7ccaddec37870e6f51948492dd500ef4b831fb2e658f708b2df",
+    "provenance": "d251b93248b8ee54ea7d09ebc6fbbf4159e3813c6e52e430a918cb876a4877ba"
+  },
+  "observation_counts": {
+    "python:syntax_valid": 147,
+    "ruby:parser_not_implemented": 31,
+    "javascript:syntax_valid": 133,
+    "python:external_module_not_checked": 45,
+    "python:input_not_statically_resolved": 61,
+    "perl:parser_not_implemented": 35,
+    "python:heredoc_has_unresolved_trailing_arguments": 8,
+    "javascript:dynamic_or_missing_inline_code": 17,
+    "javascript:input_not_statically_resolved": 42,
+    "python:dynamic_or_missing_inline_code": 17,
+    "python:syntax_error": 4,
+    "javascript:heredoc_has_unresolved_trailing_arguments": 4,
+    "javascript:syntax_error": 1
+  },
+  "syntax_error_rows": 5,
+  "observation_statuses": [
+    "outer_syntax_error",
+    "input_not_statically_resolved",
+    "parser_not_implemented",
+    "unsupported_python2_grammar",
+    "unsupported_javascript_module_mode",
+    "ambiguous_interpreter_options",
+    "dynamic_or_missing_inline_code",
+    "heredoc_has_unresolved_trailing_arguments",
+    "heredoc_not_proven_stdin",
+    "expanding_or_unresolved_heredoc",
+    "external_module_not_checked",
+    "syntax_valid",
+    "syntax_error",
+    "parser_unavailable"
+  ],
+  "input_policy": "技术事实和来源角色不属于模型输入；不能根据未验证状态生成负标签或更改原生概率",
+  "consumer_policy": "是否暂缓相关家族、设置损失mask、采样权重与阈值由使用者另行决定；本文件不包含最终训练裁决",
+  "references": [
+    "https://docs.python.org/3/library/ast.html",
+    "https://nodejs.org/api/vm.html#new-vmscriptcode-options"
+  ],
+  "identity": "5ebd8f9d8264467f991c0da3f4b5f8876304d0a41cf86e2ba8e72cc04ddc6316"
+}
