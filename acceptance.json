@@ -462,7 +462,7 @@
     }
   },
   "coverage_supplement_preparation": {
-    "status": "pipeline_running_not_yet_published",
+    "status": "pipeline_resuming_via_existing_ccswitch_proxy",
     "pilot_and_smoke_rows": 136,
     "views_equal": 3,
     "native_tasks": 19,
@@ -470,6 +470,20 @@
     "teacher_requests_replayed": true,
     "primary_rows_unchanged": 44761,
     "human_gold": false,
-    "note": "已验证私有临时快照；完整新增集尚未交付，不计入当前主池或已交付数据。"
+    "note": "用户确认额度恢复；生成改用现有cc-switch代理并实测HTTP200，1608条旧原生观察逐条保持，继续剩余392条配额。正式补充目录尚未交付，主池44761及概率保持。",
+    "checked_at": 1793419575.0736978,
+    "completed_queue_observations": 1608,
+    "temporary_snapshot_verified_rows": 1608,
+    "temporary_hf_views_rows_equal": {
+      "samples": 1608,
+      "annotations": 1608,
+      "provenance": 1608
+    },
+    "remaining_target_rows": 392,
+    "formal_hf_supplement_delivered": false,
+    "last_blocking_http_status": 402,
+    "last_blocking_error": "成员余额不足",
+    "last_generator_health_http": 200,
+    "generator_transport": "hyperhub run -> existing cc-switch local proxy"
   }
 }
