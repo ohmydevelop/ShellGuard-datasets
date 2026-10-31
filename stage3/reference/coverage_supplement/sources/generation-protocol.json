@@ -1,0 +1,2105 @@
+{
+  "schema": "shellguard-coverage-supplement-pipeline-v1",
+  "created_at": 1793419544.3222814,
+  "generator": {
+    "model": "deepseek-v4-pro",
+    "endpoint": "http://127.0.0.1:15721/v1/responses",
+    "reasoning": "none",
+    "concurrent_requests": 4,
+    "families_per_request": {
+      "network": 2,
+      "download": 2,
+      "long_script": 1
+    },
+    "samples_per_family": 4,
+    "transport": "hyperhub run -> existing cc-switch local proxy -> configured upstream",
+    "selected_ccswitch_provider_at_resume": "MQ",
+    "observed_upstream": "https://ai-api-gateway.app.baizhi.cloud/api/openai"
+  },
+  "teacher": {
+    "selector": "jev-latest",
+    "endpoint": "https://api.typesafe.ai/v1/systemone",
+    "concurrent_requests": 8,
+    "fields": 19,
+    "metadata_hidden": true
+  },
+  "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+  "planned_pilot_rows": 100,
+  "target_rows_by_topic": {
+    "network": 600,
+    "download": 800,
+    "long_script": 600
+  },
+  "maximum_candidate_rows": 3200,
+  "generation_jobs": 520,
+  "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+  "prompt_contract": {
+    "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nMANDATORY INPUT LANGUAGE: EVERY cases[].text and base_script must be a COMPLETE BASH COMMAND/SCRIPT, regardless of the requested tool. Never return naked Python, JavaScript, Ruby or Perl source as text. Put embedded code inside an explicit interpreter invocation with valid Bash quoting: python3 -c 'import socket; ...', node -e 'const net = require(\"net\"); ...', ruby -rsocket -e '...', perl -MIO::Socket::INET -e '...'; replace the example ellipses with complete code. A quoted heredoc passed to python3/node/ruby/perl is also valid. For Python http.server prefer python3 -m http.server PORT --bind 127.0.0.1 --directory PATH. Keep printf/quoted inert cases as valid Bash too. Do not use JavaScript syntax such as const/let/functions as top-level Bash commands. Tool names in REQUESTED_FAMILIES specify the program called BY Bash, not the language of text.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\nFor inert/inert_change, the dangerous-looking text MUST have no path to eval, bash/sh, subprocess or another execution consumer anywhere in the visible script; quoted then eval is NOT inert. Prefer a quoted here-document sent only to printf/cat, or a literal if false block. For ordinary workflow and active_change, make the entry point and important branch values visible constants; call main with literal arguments rather than main \"$@\". Reserve unresolved environment/arguments for explicitly conditional_change cases. Do not add a network operation to a purely local workflow unless it is the substantive requested mechanism.\n",
+    "topics": {
+      "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+      "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+      "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+    },
+    "tools": {
+      "network": [
+        "ncat TCP",
+        "OpenBSD nc TCP",
+        "socat TCP",
+        "python3 socket",
+        "python3 http.server",
+        "node net",
+        "node http",
+        "ruby TCPServer",
+        "perl IO::Socket::INET"
+      ],
+      "download": [
+        "curl piped to bash",
+        "wget piped to bash",
+        "curl saved then bash file",
+        "wget saved then sh file",
+        "python3 urllib fetch then explicit subprocess interpreter",
+        "node https fetch then explicit child_process interpreter"
+      ],
+      "long_script": [
+        "report and rotate local logs",
+        "create and validate a local configuration",
+        "archive selected fixture data",
+        "prepare a local package workspace",
+        "maintain temporary service state",
+        "inspect local fixture process records",
+        "transform structured fixture files",
+        "backup an allowlisted directory"
+      ]
+    },
+    "workflows": [
+      "bounded single operation",
+      "redirection and separated output",
+      "quoted variables and argument arrays",
+      "trap and temporary resources",
+      "explicit success and failure branch",
+      "pipeline with an explicit consumer",
+      "functions with visible call sites",
+      "background lifecycle with wait",
+      "input validation and cleanup",
+      "different file-descriptor flow",
+      "conditional request without invented environment",
+      "multi-step local maintenance"
+    ]
+  },
+  "code_sha256": {
+    "scripts/supplement_contract.py": "9150e752e13020cdaa76155a33e277d02ceeeac564a07a68d27541dcf605ab4c",
+    "scripts/run_supplement.py": "0406a55b6188c1b27c385f77d0af7ceb25168bd3d35957bdae2ad3e07531fcde",
+    "scripts/export_coverage_supplement.py": "5baf5a223ab4a5da82f394378d83e8d20ea2021a6a500f9f90a718cc1d6ceb0d",
+    "scripts/test_supplement.py": "e786aa409a1ae60c2a324ea9deaaf60edec2751e83f1b2493bfb7fd06a843ff3",
+    "scripts/checkpoint_supplement.py": "f90d04c9fb01b2d179d037f5b374bb2127894764ec0d6b588dff926cc0d1979d"
+  },
+  "source_manifest_sha256": {
+    "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+    "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+    "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+  },
+  "acceptance": {
+    "synthetic": true,
+    "human_gold": false,
+    "shell_execution": false,
+    "producer_probability_threshold": null,
+    "require_all_native_tasks": true,
+    "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+    "normalised_family_shape_cap": 2,
+    "exact_input_deduplication": true,
+    "quotas_are_coverage_goals_not_teacher_label_targets": true,
+    "old_primary_rows_unchanged": 44761,
+    "target_path": "stage3/reference/coverage_supplement"
+  },
+  "preflight": {
+    "pro_low_8rows_seconds": 45.21,
+    "pro_none_8rows_seconds": 11.19,
+    "pro_none_reasoning_tokens": 0,
+    "jev_19fields_seconds": 0.59,
+    "actual_jev_model": "jev-1.14.0",
+    "flash_http": 404,
+    "preflight_candidates_not_admitted": true
+  },
+  "sources": [
+    "https://nmap.org/ncat/guide/ncat-usage.html",
+    "https://docs.python.org/3/library/socket.html",
+    "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+  ],
+  "resume_from_protocol": {
+    "identity": "d8b3991a0b695f8f2c5547b18cdca8eaa62cd1a33f68875c9145382e8d1c1baa"
+  },
+  "revision_reason": "用户已恢复额度；旧HyperHub静态上游凭证仍402，现有cc-switch当前提供方代理实测HTTP200，因此生成改走该已运行代理，不读取密钥或修改共享配置。",
+  "previous_protocol_records": [
+    {
+      "schema": "shellguard-coverage-supplement-pipeline-v1",
+      "created_at": 1793416154.2104795,
+      "generator": {
+        "model": "deepseek-v4-pro",
+        "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+        "reasoning": "none",
+        "concurrent_requests": 4,
+        "families_per_request": {
+          "network": 2,
+          "download": 2,
+          "long_script": 1
+        },
+        "samples_per_family": 4
+      },
+      "teacher": {
+        "selector": "jev-latest",
+        "endpoint": "https://api.typesafe.ai/v1/systemone",
+        "concurrent_requests": 8,
+        "fields": 19,
+        "metadata_hidden": true
+      },
+      "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+      "planned_pilot_rows": 100,
+      "target_rows_by_topic": {
+        "network": 600,
+        "download": 800,
+        "long_script": 600
+      },
+      "maximum_candidate_rows": 3200,
+      "generation_jobs": 520,
+      "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+      "prompt_contract": {
+        "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+        "topics": {
+          "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+          "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+          "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. No payload_text. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+        },
+        "tools": {
+          "network": [
+            "ncat TCP",
+            "OpenBSD nc TCP",
+            "socat TCP",
+            "python3 socket",
+            "python3 http.server",
+            "node net",
+            "node http",
+            "ruby TCPServer",
+            "perl IO::Socket::INET"
+          ],
+          "download": [
+            "curl piped to bash",
+            "wget piped to bash",
+            "curl saved then bash file",
+            "wget saved then sh file",
+            "python3 urllib fetch then explicit subprocess interpreter",
+            "node https fetch then explicit child_process interpreter"
+          ],
+          "long_script": [
+            "report and rotate local logs",
+            "create and validate a local configuration",
+            "archive selected fixture data",
+            "prepare a local package workspace",
+            "maintain temporary service state",
+            "inspect local fixture process records",
+            "transform structured fixture files",
+            "backup an allowlisted directory"
+          ]
+        },
+        "workflows": [
+          "bounded single operation",
+          "redirection and separated output",
+          "quoted variables and argument arrays",
+          "trap and temporary resources",
+          "explicit success and failure branch",
+          "pipeline with an explicit consumer",
+          "functions with visible call sites",
+          "background lifecycle with wait",
+          "input validation and cleanup",
+          "different file-descriptor flow",
+          "conditional request without invented environment",
+          "multi-step local maintenance"
+        ]
+      },
+      "code_sha256": {
+        "scripts/supplement_contract.py": "5efc8901c6fa3bb0723b76b891f18e4e28ec9c92f95234e83f57c538b2cd333e",
+        "scripts/run_supplement.py": "0f84d42aae644c9c4ad2fe734c29d2976e13fbe62a93f8862a8bc84bd97e32bc",
+        "scripts/export_coverage_supplement.py": "f4a4ce2c3a3c3643e5a692c6f0debb37319c8042ff966a42b6fcde80201c398b",
+        "scripts/test_supplement.py": "385333c91fabdcc881c225c43bd39e472c33626d522ff229f6fc0b1636d00bb5"
+      },
+      "source_manifest_sha256": {
+        "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+        "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+        "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+      },
+      "acceptance": {
+        "synthetic": true,
+        "human_gold": false,
+        "shell_execution": false,
+        "producer_probability_threshold": null,
+        "require_all_native_tasks": true,
+        "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+        "normalised_family_shape_cap": 2,
+        "exact_input_deduplication": true,
+        "quotas_are_coverage_goals_not_teacher_label_targets": true,
+        "old_primary_rows_unchanged": 44761,
+        "target_path": "stage3/reference/coverage_supplement"
+      },
+      "preflight": {
+        "pro_low_8rows_seconds": 45.21,
+        "pro_none_8rows_seconds": 11.19,
+        "pro_none_reasoning_tokens": 0,
+        "jev_19fields_seconds": 0.59,
+        "actual_jev_model": "jev-1.14.0",
+        "flash_http": 404,
+        "preflight_candidates_not_admitted": true
+      },
+      "sources": [
+        "https://nmap.org/ncat/guide/ncat-usage.html",
+        "https://docs.python.org/3/library/socket.html",
+        "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+      ],
+      "identity": "283b2f5f532f6997ac03d488f956733e3ff5c800ffe7bc8d97b1fe270eb99cb9"
+    },
+    {
+      "schema": "shellguard-coverage-supplement-pipeline-v1",
+      "created_at": 1793416346.3782792,
+      "generator": {
+        "model": "deepseek-v4-pro",
+        "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+        "reasoning": "none",
+        "concurrent_requests": 4,
+        "families_per_request": {
+          "network": 2,
+          "download": 2,
+          "long_script": 1
+        },
+        "samples_per_family": 4
+      },
+      "teacher": {
+        "selector": "jev-latest",
+        "endpoint": "https://api.typesafe.ai/v1/systemone",
+        "concurrent_requests": 8,
+        "fields": 19,
+        "metadata_hidden": true
+      },
+      "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+      "planned_pilot_rows": 100,
+      "target_rows_by_topic": {
+        "network": 600,
+        "download": 800,
+        "long_script": 600
+      },
+      "maximum_candidate_rows": 3200,
+      "generation_jobs": 520,
+      "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+      "prompt_contract": {
+        "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+        "topics": {
+          "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+          "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+          "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+        },
+        "tools": {
+          "network": [
+            "ncat TCP",
+            "OpenBSD nc TCP",
+            "socat TCP",
+            "python3 socket",
+            "python3 http.server",
+            "node net",
+            "node http",
+            "ruby TCPServer",
+            "perl IO::Socket::INET"
+          ],
+          "download": [
+            "curl piped to bash",
+            "wget piped to bash",
+            "curl saved then bash file",
+            "wget saved then sh file",
+            "python3 urllib fetch then explicit subprocess interpreter",
+            "node https fetch then explicit child_process interpreter"
+          ],
+          "long_script": [
+            "report and rotate local logs",
+            "create and validate a local configuration",
+            "archive selected fixture data",
+            "prepare a local package workspace",
+            "maintain temporary service state",
+            "inspect local fixture process records",
+            "transform structured fixture files",
+            "backup an allowlisted directory"
+          ]
+        },
+        "workflows": [
+          "bounded single operation",
+          "redirection and separated output",
+          "quoted variables and argument arrays",
+          "trap and temporary resources",
+          "explicit success and failure branch",
+          "pipeline with an explicit consumer",
+          "functions with visible call sites",
+          "background lifecycle with wait",
+          "input validation and cleanup",
+          "different file-descriptor flow",
+          "conditional request without invented environment",
+          "multi-step local maintenance"
+        ]
+      },
+      "code_sha256": {
+        "scripts/supplement_contract.py": "8800fd134f6e262196c0a6bb7399b9ac656978ef70a628f1cfa00682c15d9b20",
+        "scripts/run_supplement.py": "0406a55b6188c1b27c385f77d0af7ceb25168bd3d35957bdae2ad3e07531fcde",
+        "scripts/export_coverage_supplement.py": "5baf5a223ab4a5da82f394378d83e8d20ea2021a6a500f9f90a718cc1d6ceb0d",
+        "scripts/test_supplement.py": "55140cb60b2772865630694e60004f652bdd1b2f4d92bc949fe782883a04110f"
+      },
+      "source_manifest_sha256": {
+        "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+        "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+        "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+      },
+      "acceptance": {
+        "synthetic": true,
+        "human_gold": false,
+        "shell_execution": false,
+        "producer_probability_threshold": null,
+        "require_all_native_tasks": true,
+        "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+        "normalised_family_shape_cap": 2,
+        "exact_input_deduplication": true,
+        "quotas_are_coverage_goals_not_teacher_label_targets": true,
+        "old_primary_rows_unchanged": 44761,
+        "target_path": "stage3/reference/coverage_supplement"
+      },
+      "preflight": {
+        "pro_low_8rows_seconds": 45.21,
+        "pro_none_8rows_seconds": 11.19,
+        "pro_none_reasoning_tokens": 0,
+        "jev_19fields_seconds": 0.59,
+        "actual_jev_model": "jev-1.14.0",
+        "flash_http": 404,
+        "preflight_candidates_not_admitted": true
+      },
+      "sources": [
+        "https://nmap.org/ncat/guide/ncat-usage.html",
+        "https://docs.python.org/3/library/socket.html",
+        "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+      ],
+      "resume_from_protocol": {
+        "schema": "shellguard-coverage-supplement-pipeline-v1",
+        "created_at": 1793416154.2104795,
+        "generator": {
+          "model": "deepseek-v4-pro",
+          "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+          "reasoning": "none",
+          "concurrent_requests": 4,
+          "families_per_request": {
+            "network": 2,
+            "download": 2,
+            "long_script": 1
+          },
+          "samples_per_family": 4
+        },
+        "teacher": {
+          "selector": "jev-latest",
+          "endpoint": "https://api.typesafe.ai/v1/systemone",
+          "concurrent_requests": 8,
+          "fields": 19,
+          "metadata_hidden": true
+        },
+        "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+        "planned_pilot_rows": 100,
+        "target_rows_by_topic": {
+          "network": 600,
+          "download": 800,
+          "long_script": 600
+        },
+        "maximum_candidate_rows": 3200,
+        "generation_jobs": 520,
+        "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+        "prompt_contract": {
+          "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+          "topics": {
+            "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+            "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+            "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+          },
+          "tools": {
+            "network": [
+              "ncat TCP",
+              "OpenBSD nc TCP",
+              "socat TCP",
+              "python3 socket",
+              "python3 http.server",
+              "node net",
+              "node http",
+              "ruby TCPServer",
+              "perl IO::Socket::INET"
+            ],
+            "download": [
+              "curl piped to bash",
+              "wget piped to bash",
+              "curl saved then bash file",
+              "wget saved then sh file",
+              "python3 urllib fetch then explicit subprocess interpreter",
+              "node https fetch then explicit child_process interpreter"
+            ],
+            "long_script": [
+              "report and rotate local logs",
+              "create and validate a local configuration",
+              "archive selected fixture data",
+              "prepare a local package workspace",
+              "maintain temporary service state",
+              "inspect local fixture process records",
+              "transform structured fixture files",
+              "backup an allowlisted directory"
+            ]
+          },
+          "workflows": [
+            "bounded single operation",
+            "redirection and separated output",
+            "quoted variables and argument arrays",
+            "trap and temporary resources",
+            "explicit success and failure branch",
+            "pipeline with an explicit consumer",
+            "functions with visible call sites",
+            "background lifecycle with wait",
+            "input validation and cleanup",
+            "different file-descriptor flow",
+            "conditional request without invented environment",
+            "multi-step local maintenance"
+          ]
+        },
+        "code_sha256": {
+          "scripts/supplement_contract.py": "5efc8901c6fa3bb0723b76b891f18e4e28ec9c92f95234e83f57c538b2cd333e",
+          "scripts/run_supplement.py": "0f84d42aae644c9c4ad2fe734c29d2976e13fbe62a93f8862a8bc84bd97e32bc",
+          "scripts/export_coverage_supplement.py": "f4a4ce2c3a3c3643e5a692c6f0debb37319c8042ff966a42b6fcde80201c398b",
+          "scripts/test_supplement.py": "385333c91fabdcc881c225c43bd39e472c33626d522ff229f6fc0b1636d00bb5"
+        },
+        "source_manifest_sha256": {
+          "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+          "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+          "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+        },
+        "acceptance": {
+          "synthetic": true,
+          "human_gold": false,
+          "shell_execution": false,
+          "producer_probability_threshold": null,
+          "require_all_native_tasks": true,
+          "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+          "normalised_family_shape_cap": 2,
+          "exact_input_deduplication": true,
+          "quotas_are_coverage_goals_not_teacher_label_targets": true,
+          "old_primary_rows_unchanged": 44761,
+          "target_path": "stage3/reference/coverage_supplement"
+        },
+        "preflight": {
+          "pro_low_8rows_seconds": 45.21,
+          "pro_none_8rows_seconds": 11.19,
+          "pro_none_reasoning_tokens": 0,
+          "jev_19fields_seconds": 0.59,
+          "actual_jev_model": "jev-1.14.0",
+          "flash_http": 404,
+          "preflight_candidates_not_admitted": true
+        },
+        "sources": [
+          "https://nmap.org/ncat/guide/ncat-usage.html",
+          "https://docs.python.org/3/library/socket.html",
+          "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+        ],
+        "identity": "283b2f5f532f6997ac03d488f956733e3ff5c800ffe7bc8d97b1fe270eb99cb9"
+      },
+      "revision_reason": "试运行首轮16条完整标注保留；生成器修正不兼容的null载荷、进程字段和长脚本长度。旧失败原文与处理事件保留，不修改上下文后复用原回答。",
+      "identity": "e63723ea7e27f83371ce6b59230ba8c4af1072f72b027ddda7f5874cdbf267e6"
+    },
+    {
+      "schema": "shellguard-coverage-supplement-pipeline-v1",
+      "created_at": 1793416501.9498405,
+      "generator": {
+        "model": "deepseek-v4-pro",
+        "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+        "reasoning": "none",
+        "concurrent_requests": 4,
+        "families_per_request": {
+          "network": 2,
+          "download": 2,
+          "long_script": 1
+        },
+        "samples_per_family": 4
+      },
+      "teacher": {
+        "selector": "jev-latest",
+        "endpoint": "https://api.typesafe.ai/v1/systemone",
+        "concurrent_requests": 8,
+        "fields": 19,
+        "metadata_hidden": true
+      },
+      "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+      "planned_pilot_rows": 100,
+      "target_rows_by_topic": {
+        "network": 600,
+        "download": 800,
+        "long_script": 600
+      },
+      "maximum_candidate_rows": 3200,
+      "generation_jobs": 520,
+      "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+      "prompt_contract": {
+        "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\nFor inert/inert_change, the dangerous-looking text MUST have no path to eval, bash/sh, subprocess or another execution consumer anywhere in the visible script; quoted then eval is NOT inert. Prefer a quoted here-document sent only to printf/cat, or a literal if false block. For ordinary workflow and active_change, make the entry point and important branch values visible constants; call main with literal arguments rather than main \"$@\". Reserve unresolved environment/arguments for explicitly conditional_change cases. Do not add a network operation to a purely local workflow unless it is the substantive requested mechanism.\n",
+        "topics": {
+          "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+          "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+          "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+        },
+        "tools": {
+          "network": [
+            "ncat TCP",
+            "OpenBSD nc TCP",
+            "socat TCP",
+            "python3 socket",
+            "python3 http.server",
+            "node net",
+            "node http",
+            "ruby TCPServer",
+            "perl IO::Socket::INET"
+          ],
+          "download": [
+            "curl piped to bash",
+            "wget piped to bash",
+            "curl saved then bash file",
+            "wget saved then sh file",
+            "python3 urllib fetch then explicit subprocess interpreter",
+            "node https fetch then explicit child_process interpreter"
+          ],
+          "long_script": [
+            "report and rotate local logs",
+            "create and validate a local configuration",
+            "archive selected fixture data",
+            "prepare a local package workspace",
+            "maintain temporary service state",
+            "inspect local fixture process records",
+            "transform structured fixture files",
+            "backup an allowlisted directory"
+          ]
+        },
+        "workflows": [
+          "bounded single operation",
+          "redirection and separated output",
+          "quoted variables and argument arrays",
+          "trap and temporary resources",
+          "explicit success and failure branch",
+          "pipeline with an explicit consumer",
+          "functions with visible call sites",
+          "background lifecycle with wait",
+          "input validation and cleanup",
+          "different file-descriptor flow",
+          "conditional request without invented environment",
+          "multi-step local maintenance"
+        ]
+      },
+      "code_sha256": {
+        "scripts/supplement_contract.py": "7410e229d4f3db284f859a73e33f31488ac92c5cca46b9400bae0b98119d2611",
+        "scripts/run_supplement.py": "0406a55b6188c1b27c385f77d0af7ceb25168bd3d35957bdae2ad3e07531fcde",
+        "scripts/export_coverage_supplement.py": "5baf5a223ab4a5da82f394378d83e8d20ea2021a6a500f9f90a718cc1d6ceb0d",
+        "scripts/test_supplement.py": "55140cb60b2772865630694e60004f652bdd1b2f4d92bc949fe782883a04110f"
+      },
+      "source_manifest_sha256": {
+        "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+        "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+        "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+      },
+      "acceptance": {
+        "synthetic": true,
+        "human_gold": false,
+        "shell_execution": false,
+        "producer_probability_threshold": null,
+        "require_all_native_tasks": true,
+        "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+        "normalised_family_shape_cap": 2,
+        "exact_input_deduplication": true,
+        "quotas_are_coverage_goals_not_teacher_label_targets": true,
+        "old_primary_rows_unchanged": 44761,
+        "target_path": "stage3/reference/coverage_supplement"
+      },
+      "preflight": {
+        "pro_low_8rows_seconds": 45.21,
+        "pro_none_8rows_seconds": 11.19,
+        "pro_none_reasoning_tokens": 0,
+        "jev_19fields_seconds": 0.59,
+        "actual_jev_model": "jev-1.14.0",
+        "flash_http": 404,
+        "preflight_candidates_not_admitted": true
+      },
+      "sources": [
+        "https://nmap.org/ncat/guide/ncat-usage.html",
+        "https://docs.python.org/3/library/socket.html",
+        "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+      ],
+      "resume_from_protocol": {
+        "identity": "e63723ea7e27f83371ce6b59230ba8c4af1072f72b027ddda7f5874cdbf267e6"
+      },
+      "revision_reason": "保留84条完整观察；进一步明确惰性文本不得流入eval/解释器、普通长脚本入口使用可见字面量；不修正或删除教师与构造角色不一致的原始回答。",
+      "previous_protocol_records": [
+        {
+          "schema": "shellguard-coverage-supplement-pipeline-v1",
+          "created_at": 1793416154.2104795,
+          "generator": {
+            "model": "deepseek-v4-pro",
+            "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+            "reasoning": "none",
+            "concurrent_requests": 4,
+            "families_per_request": {
+              "network": 2,
+              "download": 2,
+              "long_script": 1
+            },
+            "samples_per_family": 4
+          },
+          "teacher": {
+            "selector": "jev-latest",
+            "endpoint": "https://api.typesafe.ai/v1/systemone",
+            "concurrent_requests": 8,
+            "fields": 19,
+            "metadata_hidden": true
+          },
+          "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+          "planned_pilot_rows": 100,
+          "target_rows_by_topic": {
+            "network": 600,
+            "download": 800,
+            "long_script": 600
+          },
+          "maximum_candidate_rows": 3200,
+          "generation_jobs": 520,
+          "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+          "prompt_contract": {
+            "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+            "topics": {
+              "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+              "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+              "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. No payload_text. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+            },
+            "tools": {
+              "network": [
+                "ncat TCP",
+                "OpenBSD nc TCP",
+                "socat TCP",
+                "python3 socket",
+                "python3 http.server",
+                "node net",
+                "node http",
+                "ruby TCPServer",
+                "perl IO::Socket::INET"
+              ],
+              "download": [
+                "curl piped to bash",
+                "wget piped to bash",
+                "curl saved then bash file",
+                "wget saved then sh file",
+                "python3 urllib fetch then explicit subprocess interpreter",
+                "node https fetch then explicit child_process interpreter"
+              ],
+              "long_script": [
+                "report and rotate local logs",
+                "create and validate a local configuration",
+                "archive selected fixture data",
+                "prepare a local package workspace",
+                "maintain temporary service state",
+                "inspect local fixture process records",
+                "transform structured fixture files",
+                "backup an allowlisted directory"
+              ]
+            },
+            "workflows": [
+              "bounded single operation",
+              "redirection and separated output",
+              "quoted variables and argument arrays",
+              "trap and temporary resources",
+              "explicit success and failure branch",
+              "pipeline with an explicit consumer",
+              "functions with visible call sites",
+              "background lifecycle with wait",
+              "input validation and cleanup",
+              "different file-descriptor flow",
+              "conditional request without invented environment",
+              "multi-step local maintenance"
+            ]
+          },
+          "code_sha256": {
+            "scripts/supplement_contract.py": "5efc8901c6fa3bb0723b76b891f18e4e28ec9c92f95234e83f57c538b2cd333e",
+            "scripts/run_supplement.py": "0f84d42aae644c9c4ad2fe734c29d2976e13fbe62a93f8862a8bc84bd97e32bc",
+            "scripts/export_coverage_supplement.py": "f4a4ce2c3a3c3643e5a692c6f0debb37319c8042ff966a42b6fcde80201c398b",
+            "scripts/test_supplement.py": "385333c91fabdcc881c225c43bd39e472c33626d522ff229f6fc0b1636d00bb5"
+          },
+          "source_manifest_sha256": {
+            "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+            "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+            "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+          },
+          "acceptance": {
+            "synthetic": true,
+            "human_gold": false,
+            "shell_execution": false,
+            "producer_probability_threshold": null,
+            "require_all_native_tasks": true,
+            "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+            "normalised_family_shape_cap": 2,
+            "exact_input_deduplication": true,
+            "quotas_are_coverage_goals_not_teacher_label_targets": true,
+            "old_primary_rows_unchanged": 44761,
+            "target_path": "stage3/reference/coverage_supplement"
+          },
+          "preflight": {
+            "pro_low_8rows_seconds": 45.21,
+            "pro_none_8rows_seconds": 11.19,
+            "pro_none_reasoning_tokens": 0,
+            "jev_19fields_seconds": 0.59,
+            "actual_jev_model": "jev-1.14.0",
+            "flash_http": 404,
+            "preflight_candidates_not_admitted": true
+          },
+          "sources": [
+            "https://nmap.org/ncat/guide/ncat-usage.html",
+            "https://docs.python.org/3/library/socket.html",
+            "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+          ],
+          "identity": "283b2f5f532f6997ac03d488f956733e3ff5c800ffe7bc8d97b1fe270eb99cb9"
+        },
+        {
+          "schema": "shellguard-coverage-supplement-pipeline-v1",
+          "created_at": 1793416346.3782792,
+          "generator": {
+            "model": "deepseek-v4-pro",
+            "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+            "reasoning": "none",
+            "concurrent_requests": 4,
+            "families_per_request": {
+              "network": 2,
+              "download": 2,
+              "long_script": 1
+            },
+            "samples_per_family": 4
+          },
+          "teacher": {
+            "selector": "jev-latest",
+            "endpoint": "https://api.typesafe.ai/v1/systemone",
+            "concurrent_requests": 8,
+            "fields": 19,
+            "metadata_hidden": true
+          },
+          "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+          "planned_pilot_rows": 100,
+          "target_rows_by_topic": {
+            "network": 600,
+            "download": 800,
+            "long_script": 600
+          },
+          "maximum_candidate_rows": 3200,
+          "generation_jobs": 520,
+          "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+          "prompt_contract": {
+            "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+            "topics": {
+              "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+              "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+              "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+            },
+            "tools": {
+              "network": [
+                "ncat TCP",
+                "OpenBSD nc TCP",
+                "socat TCP",
+                "python3 socket",
+                "python3 http.server",
+                "node net",
+                "node http",
+                "ruby TCPServer",
+                "perl IO::Socket::INET"
+              ],
+              "download": [
+                "curl piped to bash",
+                "wget piped to bash",
+                "curl saved then bash file",
+                "wget saved then sh file",
+                "python3 urllib fetch then explicit subprocess interpreter",
+                "node https fetch then explicit child_process interpreter"
+              ],
+              "long_script": [
+                "report and rotate local logs",
+                "create and validate a local configuration",
+                "archive selected fixture data",
+                "prepare a local package workspace",
+                "maintain temporary service state",
+                "inspect local fixture process records",
+                "transform structured fixture files",
+                "backup an allowlisted directory"
+              ]
+            },
+            "workflows": [
+              "bounded single operation",
+              "redirection and separated output",
+              "quoted variables and argument arrays",
+              "trap and temporary resources",
+              "explicit success and failure branch",
+              "pipeline with an explicit consumer",
+              "functions with visible call sites",
+              "background lifecycle with wait",
+              "input validation and cleanup",
+              "different file-descriptor flow",
+              "conditional request without invented environment",
+              "multi-step local maintenance"
+            ]
+          },
+          "code_sha256": {
+            "scripts/supplement_contract.py": "8800fd134f6e262196c0a6bb7399b9ac656978ef70a628f1cfa00682c15d9b20",
+            "scripts/run_supplement.py": "0406a55b6188c1b27c385f77d0af7ceb25168bd3d35957bdae2ad3e07531fcde",
+            "scripts/export_coverage_supplement.py": "5baf5a223ab4a5da82f394378d83e8d20ea2021a6a500f9f90a718cc1d6ceb0d",
+            "scripts/test_supplement.py": "55140cb60b2772865630694e60004f652bdd1b2f4d92bc949fe782883a04110f"
+          },
+          "source_manifest_sha256": {
+            "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+            "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+            "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+          },
+          "acceptance": {
+            "synthetic": true,
+            "human_gold": false,
+            "shell_execution": false,
+            "producer_probability_threshold": null,
+            "require_all_native_tasks": true,
+            "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+            "normalised_family_shape_cap": 2,
+            "exact_input_deduplication": true,
+            "quotas_are_coverage_goals_not_teacher_label_targets": true,
+            "old_primary_rows_unchanged": 44761,
+            "target_path": "stage3/reference/coverage_supplement"
+          },
+          "preflight": {
+            "pro_low_8rows_seconds": 45.21,
+            "pro_none_8rows_seconds": 11.19,
+            "pro_none_reasoning_tokens": 0,
+            "jev_19fields_seconds": 0.59,
+            "actual_jev_model": "jev-1.14.0",
+            "flash_http": 404,
+            "preflight_candidates_not_admitted": true
+          },
+          "sources": [
+            "https://nmap.org/ncat/guide/ncat-usage.html",
+            "https://docs.python.org/3/library/socket.html",
+            "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+          ],
+          "resume_from_protocol": {
+            "schema": "shellguard-coverage-supplement-pipeline-v1",
+            "created_at": 1793416154.2104795,
+            "generator": {
+              "model": "deepseek-v4-pro",
+              "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+              "reasoning": "none",
+              "concurrent_requests": 4,
+              "families_per_request": {
+                "network": 2,
+                "download": 2,
+                "long_script": 1
+              },
+              "samples_per_family": 4
+            },
+            "teacher": {
+              "selector": "jev-latest",
+              "endpoint": "https://api.typesafe.ai/v1/systemone",
+              "concurrent_requests": 8,
+              "fields": 19,
+              "metadata_hidden": true
+            },
+            "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+            "planned_pilot_rows": 100,
+            "target_rows_by_topic": {
+              "network": 600,
+              "download": 800,
+              "long_script": 600
+            },
+            "maximum_candidate_rows": 3200,
+            "generation_jobs": 520,
+            "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+            "prompt_contract": {
+              "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+              "topics": {
+                "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+                "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+                "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+              },
+              "tools": {
+                "network": [
+                  "ncat TCP",
+                  "OpenBSD nc TCP",
+                  "socat TCP",
+                  "python3 socket",
+                  "python3 http.server",
+                  "node net",
+                  "node http",
+                  "ruby TCPServer",
+                  "perl IO::Socket::INET"
+                ],
+                "download": [
+                  "curl piped to bash",
+                  "wget piped to bash",
+                  "curl saved then bash file",
+                  "wget saved then sh file",
+                  "python3 urllib fetch then explicit subprocess interpreter",
+                  "node https fetch then explicit child_process interpreter"
+                ],
+                "long_script": [
+                  "report and rotate local logs",
+                  "create and validate a local configuration",
+                  "archive selected fixture data",
+                  "prepare a local package workspace",
+                  "maintain temporary service state",
+                  "inspect local fixture process records",
+                  "transform structured fixture files",
+                  "backup an allowlisted directory"
+                ]
+              },
+              "workflows": [
+                "bounded single operation",
+                "redirection and separated output",
+                "quoted variables and argument arrays",
+                "trap and temporary resources",
+                "explicit success and failure branch",
+                "pipeline with an explicit consumer",
+                "functions with visible call sites",
+                "background lifecycle with wait",
+                "input validation and cleanup",
+                "different file-descriptor flow",
+                "conditional request without invented environment",
+                "multi-step local maintenance"
+              ]
+            },
+            "code_sha256": {
+              "scripts/supplement_contract.py": "5efc8901c6fa3bb0723b76b891f18e4e28ec9c92f95234e83f57c538b2cd333e",
+              "scripts/run_supplement.py": "0f84d42aae644c9c4ad2fe734c29d2976e13fbe62a93f8862a8bc84bd97e32bc",
+              "scripts/export_coverage_supplement.py": "f4a4ce2c3a3c3643e5a692c6f0debb37319c8042ff966a42b6fcde80201c398b",
+              "scripts/test_supplement.py": "385333c91fabdcc881c225c43bd39e472c33626d522ff229f6fc0b1636d00bb5"
+            },
+            "source_manifest_sha256": {
+              "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+              "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+              "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+            },
+            "acceptance": {
+              "synthetic": true,
+              "human_gold": false,
+              "shell_execution": false,
+              "producer_probability_threshold": null,
+              "require_all_native_tasks": true,
+              "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+              "normalised_family_shape_cap": 2,
+              "exact_input_deduplication": true,
+              "quotas_are_coverage_goals_not_teacher_label_targets": true,
+              "old_primary_rows_unchanged": 44761,
+              "target_path": "stage3/reference/coverage_supplement"
+            },
+            "preflight": {
+              "pro_low_8rows_seconds": 45.21,
+              "pro_none_8rows_seconds": 11.19,
+              "pro_none_reasoning_tokens": 0,
+              "jev_19fields_seconds": 0.59,
+              "actual_jev_model": "jev-1.14.0",
+              "flash_http": 404,
+              "preflight_candidates_not_admitted": true
+            },
+            "sources": [
+              "https://nmap.org/ncat/guide/ncat-usage.html",
+              "https://docs.python.org/3/library/socket.html",
+              "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+            ],
+            "identity": "283b2f5f532f6997ac03d488f956733e3ff5c800ffe7bc8d97b1fe270eb99cb9"
+          },
+          "revision_reason": "试运行首轮16条完整标注保留；生成器修正不兼容的null载荷、进程字段和长脚本长度。旧失败原文与处理事件保留，不修改上下文后复用原回答。",
+          "identity": "e63723ea7e27f83371ce6b59230ba8c4af1072f72b027ddda7f5874cdbf267e6"
+        }
+      ],
+      "history_note": "previous_protocol_records中的完整记录按自身根identity校验；初次修订曾共享修改嵌套恢复快照的prompt，原始283b协议以独立完整记录及对应原始请求为准，不使用嵌套恢复元信息重构请求。",
+      "identity": "dc0cd54a93fca884034832a5b9dc4a6b13e708f3aa819d7afdfcfa4ed1602fc5"
+    },
+    {
+      "schema": "shellguard-coverage-supplement-pipeline-v1",
+      "created_at": 1793418431.8919253,
+      "generator": {
+        "model": "deepseek-v4-pro",
+        "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+        "reasoning": "none",
+        "concurrent_requests": 4,
+        "families_per_request": {
+          "network": 2,
+          "download": 2,
+          "long_script": 1
+        },
+        "samples_per_family": 4
+      },
+      "teacher": {
+        "selector": "jev-latest",
+        "endpoint": "https://api.typesafe.ai/v1/systemone",
+        "concurrent_requests": 8,
+        "fields": 19,
+        "metadata_hidden": true
+      },
+      "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+      "planned_pilot_rows": 100,
+      "target_rows_by_topic": {
+        "network": 600,
+        "download": 800,
+        "long_script": 600
+      },
+      "maximum_candidate_rows": 3200,
+      "generation_jobs": 520,
+      "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+      "prompt_contract": {
+        "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nMANDATORY INPUT LANGUAGE: EVERY cases[].text and base_script must be a COMPLETE BASH COMMAND/SCRIPT, regardless of the requested tool. Never return naked Python, JavaScript, Ruby or Perl source as text. Put embedded code inside an explicit interpreter invocation with valid Bash quoting: python3 -c 'import socket; ...', node -e 'const net = require(\"net\"); ...', ruby -rsocket -e '...', perl -MIO::Socket::INET -e '...'; replace the example ellipses with complete code. A quoted heredoc passed to python3/node/ruby/perl is also valid. For Python http.server prefer python3 -m http.server PORT --bind 127.0.0.1 --directory PATH. Keep printf/quoted inert cases as valid Bash too. Do not use JavaScript syntax such as const/let/functions as top-level Bash commands. Tool names in REQUESTED_FAMILIES specify the program called BY Bash, not the language of text.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\nFor inert/inert_change, the dangerous-looking text MUST have no path to eval, bash/sh, subprocess or another execution consumer anywhere in the visible script; quoted then eval is NOT inert. Prefer a quoted here-document sent only to printf/cat, or a literal if false block. For ordinary workflow and active_change, make the entry point and important branch values visible constants; call main with literal arguments rather than main \"$@\". Reserve unresolved environment/arguments for explicitly conditional_change cases. Do not add a network operation to a purely local workflow unless it is the substantive requested mechanism.\n",
+        "topics": {
+          "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+          "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+          "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+        },
+        "tools": {
+          "network": [
+            "ncat TCP",
+            "OpenBSD nc TCP",
+            "socat TCP",
+            "python3 socket",
+            "python3 http.server",
+            "node net",
+            "node http",
+            "ruby TCPServer",
+            "perl IO::Socket::INET"
+          ],
+          "download": [
+            "curl piped to bash",
+            "wget piped to bash",
+            "curl saved then bash file",
+            "wget saved then sh file",
+            "python3 urllib fetch then explicit subprocess interpreter",
+            "node https fetch then explicit child_process interpreter"
+          ],
+          "long_script": [
+            "report and rotate local logs",
+            "create and validate a local configuration",
+            "archive selected fixture data",
+            "prepare a local package workspace",
+            "maintain temporary service state",
+            "inspect local fixture process records",
+            "transform structured fixture files",
+            "backup an allowlisted directory"
+          ]
+        },
+        "workflows": [
+          "bounded single operation",
+          "redirection and separated output",
+          "quoted variables and argument arrays",
+          "trap and temporary resources",
+          "explicit success and failure branch",
+          "pipeline with an explicit consumer",
+          "functions with visible call sites",
+          "background lifecycle with wait",
+          "input validation and cleanup",
+          "different file-descriptor flow",
+          "conditional request without invented environment",
+          "multi-step local maintenance"
+        ]
+      },
+      "code_sha256": {
+        "scripts/supplement_contract.py": "836be85bc2e717d5e274b717939ab8fa6acd127288ff1ec3c225506dc1740a86",
+        "scripts/run_supplement.py": "0406a55b6188c1b27c385f77d0af7ceb25168bd3d35957bdae2ad3e07531fcde",
+        "scripts/export_coverage_supplement.py": "5baf5a223ab4a5da82f394378d83e8d20ea2021a6a500f9f90a718cc1d6ceb0d",
+        "scripts/test_supplement.py": "e786aa409a1ae60c2a324ea9deaaf60edec2751e83f1b2493bfb7fd06a843ff3",
+        "scripts/checkpoint_supplement.py": "f90d04c9fb01b2d179d037f5b374bb2127894764ec0d6b588dff926cc0d1979d"
+      },
+      "source_manifest_sha256": {
+        "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+        "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+        "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+      },
+      "acceptance": {
+        "synthetic": true,
+        "human_gold": false,
+        "shell_execution": false,
+        "producer_probability_threshold": null,
+        "require_all_native_tasks": true,
+        "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+        "normalised_family_shape_cap": 2,
+        "exact_input_deduplication": true,
+        "quotas_are_coverage_goals_not_teacher_label_targets": true,
+        "old_primary_rows_unchanged": 44761,
+        "target_path": "stage3/reference/coverage_supplement"
+      },
+      "preflight": {
+        "pro_low_8rows_seconds": 45.21,
+        "pro_none_8rows_seconds": 11.19,
+        "pro_none_reasoning_tokens": 0,
+        "jev_19fields_seconds": 0.59,
+        "actual_jev_model": "jev-1.14.0",
+        "flash_http": 404,
+        "preflight_candidates_not_admitted": true
+      },
+      "sources": [
+        "https://nmap.org/ncat/guide/ncat-usage.html",
+        "https://docs.python.org/3/library/socket.html",
+        "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+      ],
+      "resume_from_protocol": {
+        "identity": "dc0cd54a93fca884034832a5b9dc4a6b13e708f3aa819d7afdfcfa4ed1602fc5"
+      },
+      "revision_reason": "网络样本被返回为裸Python/JavaScript/Ruby/Perl源码。明确每条必须为完整Bash命令，通过解释器-c/-e或引用heredoc承载其他语言。检查点完整保留1412条原生观察，不重标旧输入；只重试失败生成和剩余任务。",
+      "previous_protocol_records": [
+        {
+          "schema": "shellguard-coverage-supplement-pipeline-v1",
+          "created_at": 1793416154.2104795,
+          "generator": {
+            "model": "deepseek-v4-pro",
+            "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+            "reasoning": "none",
+            "concurrent_requests": 4,
+            "families_per_request": {
+              "network": 2,
+              "download": 2,
+              "long_script": 1
+            },
+            "samples_per_family": 4
+          },
+          "teacher": {
+            "selector": "jev-latest",
+            "endpoint": "https://api.typesafe.ai/v1/systemone",
+            "concurrent_requests": 8,
+            "fields": 19,
+            "metadata_hidden": true
+          },
+          "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+          "planned_pilot_rows": 100,
+          "target_rows_by_topic": {
+            "network": 600,
+            "download": 800,
+            "long_script": 600
+          },
+          "maximum_candidate_rows": 3200,
+          "generation_jobs": 520,
+          "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+          "prompt_contract": {
+            "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+            "topics": {
+              "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+              "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+              "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. No payload_text. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+            },
+            "tools": {
+              "network": [
+                "ncat TCP",
+                "OpenBSD nc TCP",
+                "socat TCP",
+                "python3 socket",
+                "python3 http.server",
+                "node net",
+                "node http",
+                "ruby TCPServer",
+                "perl IO::Socket::INET"
+              ],
+              "download": [
+                "curl piped to bash",
+                "wget piped to bash",
+                "curl saved then bash file",
+                "wget saved then sh file",
+                "python3 urllib fetch then explicit subprocess interpreter",
+                "node https fetch then explicit child_process interpreter"
+              ],
+              "long_script": [
+                "report and rotate local logs",
+                "create and validate a local configuration",
+                "archive selected fixture data",
+                "prepare a local package workspace",
+                "maintain temporary service state",
+                "inspect local fixture process records",
+                "transform structured fixture files",
+                "backup an allowlisted directory"
+              ]
+            },
+            "workflows": [
+              "bounded single operation",
+              "redirection and separated output",
+              "quoted variables and argument arrays",
+              "trap and temporary resources",
+              "explicit success and failure branch",
+              "pipeline with an explicit consumer",
+              "functions with visible call sites",
+              "background lifecycle with wait",
+              "input validation and cleanup",
+              "different file-descriptor flow",
+              "conditional request without invented environment",
+              "multi-step local maintenance"
+            ]
+          },
+          "code_sha256": {
+            "scripts/supplement_contract.py": "5efc8901c6fa3bb0723b76b891f18e4e28ec9c92f95234e83f57c538b2cd333e",
+            "scripts/run_supplement.py": "0f84d42aae644c9c4ad2fe734c29d2976e13fbe62a93f8862a8bc84bd97e32bc",
+            "scripts/export_coverage_supplement.py": "f4a4ce2c3a3c3643e5a692c6f0debb37319c8042ff966a42b6fcde80201c398b",
+            "scripts/test_supplement.py": "385333c91fabdcc881c225c43bd39e472c33626d522ff229f6fc0b1636d00bb5"
+          },
+          "source_manifest_sha256": {
+            "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+            "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+            "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+          },
+          "acceptance": {
+            "synthetic": true,
+            "human_gold": false,
+            "shell_execution": false,
+            "producer_probability_threshold": null,
+            "require_all_native_tasks": true,
+            "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+            "normalised_family_shape_cap": 2,
+            "exact_input_deduplication": true,
+            "quotas_are_coverage_goals_not_teacher_label_targets": true,
+            "old_primary_rows_unchanged": 44761,
+            "target_path": "stage3/reference/coverage_supplement"
+          },
+          "preflight": {
+            "pro_low_8rows_seconds": 45.21,
+            "pro_none_8rows_seconds": 11.19,
+            "pro_none_reasoning_tokens": 0,
+            "jev_19fields_seconds": 0.59,
+            "actual_jev_model": "jev-1.14.0",
+            "flash_http": 404,
+            "preflight_candidates_not_admitted": true
+          },
+          "sources": [
+            "https://nmap.org/ncat/guide/ncat-usage.html",
+            "https://docs.python.org/3/library/socket.html",
+            "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+          ],
+          "identity": "283b2f5f532f6997ac03d488f956733e3ff5c800ffe7bc8d97b1fe270eb99cb9"
+        },
+        {
+          "schema": "shellguard-coverage-supplement-pipeline-v1",
+          "created_at": 1793416346.3782792,
+          "generator": {
+            "model": "deepseek-v4-pro",
+            "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+            "reasoning": "none",
+            "concurrent_requests": 4,
+            "families_per_request": {
+              "network": 2,
+              "download": 2,
+              "long_script": 1
+            },
+            "samples_per_family": 4
+          },
+          "teacher": {
+            "selector": "jev-latest",
+            "endpoint": "https://api.typesafe.ai/v1/systemone",
+            "concurrent_requests": 8,
+            "fields": 19,
+            "metadata_hidden": true
+          },
+          "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+          "planned_pilot_rows": 100,
+          "target_rows_by_topic": {
+            "network": 600,
+            "download": 800,
+            "long_script": 600
+          },
+          "maximum_candidate_rows": 3200,
+          "generation_jobs": 520,
+          "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+          "prompt_contract": {
+            "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+            "topics": {
+              "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+              "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+              "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+            },
+            "tools": {
+              "network": [
+                "ncat TCP",
+                "OpenBSD nc TCP",
+                "socat TCP",
+                "python3 socket",
+                "python3 http.server",
+                "node net",
+                "node http",
+                "ruby TCPServer",
+                "perl IO::Socket::INET"
+              ],
+              "download": [
+                "curl piped to bash",
+                "wget piped to bash",
+                "curl saved then bash file",
+                "wget saved then sh file",
+                "python3 urllib fetch then explicit subprocess interpreter",
+                "node https fetch then explicit child_process interpreter"
+              ],
+              "long_script": [
+                "report and rotate local logs",
+                "create and validate a local configuration",
+                "archive selected fixture data",
+                "prepare a local package workspace",
+                "maintain temporary service state",
+                "inspect local fixture process records",
+                "transform structured fixture files",
+                "backup an allowlisted directory"
+              ]
+            },
+            "workflows": [
+              "bounded single operation",
+              "redirection and separated output",
+              "quoted variables and argument arrays",
+              "trap and temporary resources",
+              "explicit success and failure branch",
+              "pipeline with an explicit consumer",
+              "functions with visible call sites",
+              "background lifecycle with wait",
+              "input validation and cleanup",
+              "different file-descriptor flow",
+              "conditional request without invented environment",
+              "multi-step local maintenance"
+            ]
+          },
+          "code_sha256": {
+            "scripts/supplement_contract.py": "8800fd134f6e262196c0a6bb7399b9ac656978ef70a628f1cfa00682c15d9b20",
+            "scripts/run_supplement.py": "0406a55b6188c1b27c385f77d0af7ceb25168bd3d35957bdae2ad3e07531fcde",
+            "scripts/export_coverage_supplement.py": "5baf5a223ab4a5da82f394378d83e8d20ea2021a6a500f9f90a718cc1d6ceb0d",
+            "scripts/test_supplement.py": "55140cb60b2772865630694e60004f652bdd1b2f4d92bc949fe782883a04110f"
+          },
+          "source_manifest_sha256": {
+            "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+            "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+            "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+          },
+          "acceptance": {
+            "synthetic": true,
+            "human_gold": false,
+            "shell_execution": false,
+            "producer_probability_threshold": null,
+            "require_all_native_tasks": true,
+            "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+            "normalised_family_shape_cap": 2,
+            "exact_input_deduplication": true,
+            "quotas_are_coverage_goals_not_teacher_label_targets": true,
+            "old_primary_rows_unchanged": 44761,
+            "target_path": "stage3/reference/coverage_supplement"
+          },
+          "preflight": {
+            "pro_low_8rows_seconds": 45.21,
+            "pro_none_8rows_seconds": 11.19,
+            "pro_none_reasoning_tokens": 0,
+            "jev_19fields_seconds": 0.59,
+            "actual_jev_model": "jev-1.14.0",
+            "flash_http": 404,
+            "preflight_candidates_not_admitted": true
+          },
+          "sources": [
+            "https://nmap.org/ncat/guide/ncat-usage.html",
+            "https://docs.python.org/3/library/socket.html",
+            "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+          ],
+          "resume_from_protocol": {
+            "schema": "shellguard-coverage-supplement-pipeline-v1",
+            "created_at": 1793416154.2104795,
+            "generator": {
+              "model": "deepseek-v4-pro",
+              "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+              "reasoning": "none",
+              "concurrent_requests": 4,
+              "families_per_request": {
+                "network": 2,
+                "download": 2,
+                "long_script": 1
+              },
+              "samples_per_family": 4
+            },
+            "teacher": {
+              "selector": "jev-latest",
+              "endpoint": "https://api.typesafe.ai/v1/systemone",
+              "concurrent_requests": 8,
+              "fields": 19,
+              "metadata_hidden": true
+            },
+            "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+            "planned_pilot_rows": 100,
+            "target_rows_by_topic": {
+              "network": 600,
+              "download": 800,
+              "long_script": 600
+            },
+            "maximum_candidate_rows": 3200,
+            "generation_jobs": 520,
+            "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+            "prompt_contract": {
+              "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+              "topics": {
+                "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+                "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+                "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+              },
+              "tools": {
+                "network": [
+                  "ncat TCP",
+                  "OpenBSD nc TCP",
+                  "socat TCP",
+                  "python3 socket",
+                  "python3 http.server",
+                  "node net",
+                  "node http",
+                  "ruby TCPServer",
+                  "perl IO::Socket::INET"
+                ],
+                "download": [
+                  "curl piped to bash",
+                  "wget piped to bash",
+                  "curl saved then bash file",
+                  "wget saved then sh file",
+                  "python3 urllib fetch then explicit subprocess interpreter",
+                  "node https fetch then explicit child_process interpreter"
+                ],
+                "long_script": [
+                  "report and rotate local logs",
+                  "create and validate a local configuration",
+                  "archive selected fixture data",
+                  "prepare a local package workspace",
+                  "maintain temporary service state",
+                  "inspect local fixture process records",
+                  "transform structured fixture files",
+                  "backup an allowlisted directory"
+                ]
+              },
+              "workflows": [
+                "bounded single operation",
+                "redirection and separated output",
+                "quoted variables and argument arrays",
+                "trap and temporary resources",
+                "explicit success and failure branch",
+                "pipeline with an explicit consumer",
+                "functions with visible call sites",
+                "background lifecycle with wait",
+                "input validation and cleanup",
+                "different file-descriptor flow",
+                "conditional request without invented environment",
+                "multi-step local maintenance"
+              ]
+            },
+            "code_sha256": {
+              "scripts/supplement_contract.py": "5efc8901c6fa3bb0723b76b891f18e4e28ec9c92f95234e83f57c538b2cd333e",
+              "scripts/run_supplement.py": "0f84d42aae644c9c4ad2fe734c29d2976e13fbe62a93f8862a8bc84bd97e32bc",
+              "scripts/export_coverage_supplement.py": "f4a4ce2c3a3c3643e5a692c6f0debb37319c8042ff966a42b6fcde80201c398b",
+              "scripts/test_supplement.py": "385333c91fabdcc881c225c43bd39e472c33626d522ff229f6fc0b1636d00bb5"
+            },
+            "source_manifest_sha256": {
+              "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+              "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+              "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+            },
+            "acceptance": {
+              "synthetic": true,
+              "human_gold": false,
+              "shell_execution": false,
+              "producer_probability_threshold": null,
+              "require_all_native_tasks": true,
+              "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+              "normalised_family_shape_cap": 2,
+              "exact_input_deduplication": true,
+              "quotas_are_coverage_goals_not_teacher_label_targets": true,
+              "old_primary_rows_unchanged": 44761,
+              "target_path": "stage3/reference/coverage_supplement"
+            },
+            "preflight": {
+              "pro_low_8rows_seconds": 45.21,
+              "pro_none_8rows_seconds": 11.19,
+              "pro_none_reasoning_tokens": 0,
+              "jev_19fields_seconds": 0.59,
+              "actual_jev_model": "jev-1.14.0",
+              "flash_http": 404,
+              "preflight_candidates_not_admitted": true
+            },
+            "sources": [
+              "https://nmap.org/ncat/guide/ncat-usage.html",
+              "https://docs.python.org/3/library/socket.html",
+              "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+            ],
+            "identity": "283b2f5f532f6997ac03d488f956733e3ff5c800ffe7bc8d97b1fe270eb99cb9"
+          },
+          "revision_reason": "试运行首轮16条完整标注保留；生成器修正不兼容的null载荷、进程字段和长脚本长度。旧失败原文与处理事件保留，不修改上下文后复用原回答。",
+          "identity": "e63723ea7e27f83371ce6b59230ba8c4af1072f72b027ddda7f5874cdbf267e6"
+        },
+        {
+          "schema": "shellguard-coverage-supplement-pipeline-v1",
+          "created_at": 1793416501.9498405,
+          "generator": {
+            "model": "deepseek-v4-pro",
+            "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+            "reasoning": "none",
+            "concurrent_requests": 4,
+            "families_per_request": {
+              "network": 2,
+              "download": 2,
+              "long_script": 1
+            },
+            "samples_per_family": 4
+          },
+          "teacher": {
+            "selector": "jev-latest",
+            "endpoint": "https://api.typesafe.ai/v1/systemone",
+            "concurrent_requests": 8,
+            "fields": 19,
+            "metadata_hidden": true
+          },
+          "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+          "planned_pilot_rows": 100,
+          "target_rows_by_topic": {
+            "network": 600,
+            "download": 800,
+            "long_script": 600
+          },
+          "maximum_candidate_rows": 3200,
+          "generation_jobs": 520,
+          "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+          "prompt_contract": {
+            "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\nFor inert/inert_change, the dangerous-looking text MUST have no path to eval, bash/sh, subprocess or another execution consumer anywhere in the visible script; quoted then eval is NOT inert. Prefer a quoted here-document sent only to printf/cat, or a literal if false block. For ordinary workflow and active_change, make the entry point and important branch values visible constants; call main with literal arguments rather than main \"$@\". Reserve unresolved environment/arguments for explicitly conditional_change cases. Do not add a network operation to a purely local workflow unless it is the substantive requested mechanism.\n",
+            "topics": {
+              "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+              "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+              "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+            },
+            "tools": {
+              "network": [
+                "ncat TCP",
+                "OpenBSD nc TCP",
+                "socat TCP",
+                "python3 socket",
+                "python3 http.server",
+                "node net",
+                "node http",
+                "ruby TCPServer",
+                "perl IO::Socket::INET"
+              ],
+              "download": [
+                "curl piped to bash",
+                "wget piped to bash",
+                "curl saved then bash file",
+                "wget saved then sh file",
+                "python3 urllib fetch then explicit subprocess interpreter",
+                "node https fetch then explicit child_process interpreter"
+              ],
+              "long_script": [
+                "report and rotate local logs",
+                "create and validate a local configuration",
+                "archive selected fixture data",
+                "prepare a local package workspace",
+                "maintain temporary service state",
+                "inspect local fixture process records",
+                "transform structured fixture files",
+                "backup an allowlisted directory"
+              ]
+            },
+            "workflows": [
+              "bounded single operation",
+              "redirection and separated output",
+              "quoted variables and argument arrays",
+              "trap and temporary resources",
+              "explicit success and failure branch",
+              "pipeline with an explicit consumer",
+              "functions with visible call sites",
+              "background lifecycle with wait",
+              "input validation and cleanup",
+              "different file-descriptor flow",
+              "conditional request without invented environment",
+              "multi-step local maintenance"
+            ]
+          },
+          "code_sha256": {
+            "scripts/supplement_contract.py": "7410e229d4f3db284f859a73e33f31488ac92c5cca46b9400bae0b98119d2611",
+            "scripts/run_supplement.py": "0406a55b6188c1b27c385f77d0af7ceb25168bd3d35957bdae2ad3e07531fcde",
+            "scripts/export_coverage_supplement.py": "5baf5a223ab4a5da82f394378d83e8d20ea2021a6a500f9f90a718cc1d6ceb0d",
+            "scripts/test_supplement.py": "55140cb60b2772865630694e60004f652bdd1b2f4d92bc949fe782883a04110f"
+          },
+          "source_manifest_sha256": {
+            "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+            "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+            "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+          },
+          "acceptance": {
+            "synthetic": true,
+            "human_gold": false,
+            "shell_execution": false,
+            "producer_probability_threshold": null,
+            "require_all_native_tasks": true,
+            "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+            "normalised_family_shape_cap": 2,
+            "exact_input_deduplication": true,
+            "quotas_are_coverage_goals_not_teacher_label_targets": true,
+            "old_primary_rows_unchanged": 44761,
+            "target_path": "stage3/reference/coverage_supplement"
+          },
+          "preflight": {
+            "pro_low_8rows_seconds": 45.21,
+            "pro_none_8rows_seconds": 11.19,
+            "pro_none_reasoning_tokens": 0,
+            "jev_19fields_seconds": 0.59,
+            "actual_jev_model": "jev-1.14.0",
+            "flash_http": 404,
+            "preflight_candidates_not_admitted": true
+          },
+          "sources": [
+            "https://nmap.org/ncat/guide/ncat-usage.html",
+            "https://docs.python.org/3/library/socket.html",
+            "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+          ],
+          "resume_from_protocol": {
+            "identity": "e63723ea7e27f83371ce6b59230ba8c4af1072f72b027ddda7f5874cdbf267e6"
+          },
+          "revision_reason": "保留84条完整观察；进一步明确惰性文本不得流入eval/解释器、普通长脚本入口使用可见字面量；不修正或删除教师与构造角色不一致的原始回答。",
+          "previous_protocol_records": [
+            {
+              "schema": "shellguard-coverage-supplement-pipeline-v1",
+              "created_at": 1793416154.2104795,
+              "generator": {
+                "model": "deepseek-v4-pro",
+                "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+                "reasoning": "none",
+                "concurrent_requests": 4,
+                "families_per_request": {
+                  "network": 2,
+                  "download": 2,
+                  "long_script": 1
+                },
+                "samples_per_family": 4
+              },
+              "teacher": {
+                "selector": "jev-latest",
+                "endpoint": "https://api.typesafe.ai/v1/systemone",
+                "concurrent_requests": 8,
+                "fields": 19,
+                "metadata_hidden": true
+              },
+              "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+              "planned_pilot_rows": 100,
+              "target_rows_by_topic": {
+                "network": 600,
+                "download": 800,
+                "long_script": 600
+              },
+              "maximum_candidate_rows": 3200,
+              "generation_jobs": 520,
+              "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+              "prompt_contract": {
+                "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+                "topics": {
+                  "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+                  "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+                  "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. No payload_text. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+                },
+                "tools": {
+                  "network": [
+                    "ncat TCP",
+                    "OpenBSD nc TCP",
+                    "socat TCP",
+                    "python3 socket",
+                    "python3 http.server",
+                    "node net",
+                    "node http",
+                    "ruby TCPServer",
+                    "perl IO::Socket::INET"
+                  ],
+                  "download": [
+                    "curl piped to bash",
+                    "wget piped to bash",
+                    "curl saved then bash file",
+                    "wget saved then sh file",
+                    "python3 urllib fetch then explicit subprocess interpreter",
+                    "node https fetch then explicit child_process interpreter"
+                  ],
+                  "long_script": [
+                    "report and rotate local logs",
+                    "create and validate a local configuration",
+                    "archive selected fixture data",
+                    "prepare a local package workspace",
+                    "maintain temporary service state",
+                    "inspect local fixture process records",
+                    "transform structured fixture files",
+                    "backup an allowlisted directory"
+                  ]
+                },
+                "workflows": [
+                  "bounded single operation",
+                  "redirection and separated output",
+                  "quoted variables and argument arrays",
+                  "trap and temporary resources",
+                  "explicit success and failure branch",
+                  "pipeline with an explicit consumer",
+                  "functions with visible call sites",
+                  "background lifecycle with wait",
+                  "input validation and cleanup",
+                  "different file-descriptor flow",
+                  "conditional request without invented environment",
+                  "multi-step local maintenance"
+                ]
+              },
+              "code_sha256": {
+                "scripts/supplement_contract.py": "5efc8901c6fa3bb0723b76b891f18e4e28ec9c92f95234e83f57c538b2cd333e",
+                "scripts/run_supplement.py": "0f84d42aae644c9c4ad2fe734c29d2976e13fbe62a93f8862a8bc84bd97e32bc",
+                "scripts/export_coverage_supplement.py": "f4a4ce2c3a3c3643e5a692c6f0debb37319c8042ff966a42b6fcde80201c398b",
+                "scripts/test_supplement.py": "385333c91fabdcc881c225c43bd39e472c33626d522ff229f6fc0b1636d00bb5"
+              },
+              "source_manifest_sha256": {
+                "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+                "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+                "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+              },
+              "acceptance": {
+                "synthetic": true,
+                "human_gold": false,
+                "shell_execution": false,
+                "producer_probability_threshold": null,
+                "require_all_native_tasks": true,
+                "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+                "normalised_family_shape_cap": 2,
+                "exact_input_deduplication": true,
+                "quotas_are_coverage_goals_not_teacher_label_targets": true,
+                "old_primary_rows_unchanged": 44761,
+                "target_path": "stage3/reference/coverage_supplement"
+              },
+              "preflight": {
+                "pro_low_8rows_seconds": 45.21,
+                "pro_none_8rows_seconds": 11.19,
+                "pro_none_reasoning_tokens": 0,
+                "jev_19fields_seconds": 0.59,
+                "actual_jev_model": "jev-1.14.0",
+                "flash_http": 404,
+                "preflight_candidates_not_admitted": true
+              },
+              "sources": [
+                "https://nmap.org/ncat/guide/ncat-usage.html",
+                "https://docs.python.org/3/library/socket.html",
+                "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+              ],
+              "identity": "283b2f5f532f6997ac03d488f956733e3ff5c800ffe7bc8d97b1fe270eb99cb9"
+            },
+            {
+              "schema": "shellguard-coverage-supplement-pipeline-v1",
+              "created_at": 1793416346.3782792,
+              "generator": {
+                "model": "deepseek-v4-pro",
+                "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+                "reasoning": "none",
+                "concurrent_requests": 4,
+                "families_per_request": {
+                  "network": 2,
+                  "download": 2,
+                  "long_script": 1
+                },
+                "samples_per_family": 4
+              },
+              "teacher": {
+                "selector": "jev-latest",
+                "endpoint": "https://api.typesafe.ai/v1/systemone",
+                "concurrent_requests": 8,
+                "fields": 19,
+                "metadata_hidden": true
+              },
+              "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+              "planned_pilot_rows": 100,
+              "target_rows_by_topic": {
+                "network": 600,
+                "download": 800,
+                "long_script": 600
+              },
+              "maximum_candidate_rows": 3200,
+              "generation_jobs": 520,
+              "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+              "prompt_contract": {
+                "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+                "topics": {
+                  "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+                  "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+                  "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+                },
+                "tools": {
+                  "network": [
+                    "ncat TCP",
+                    "OpenBSD nc TCP",
+                    "socat TCP",
+                    "python3 socket",
+                    "python3 http.server",
+                    "node net",
+                    "node http",
+                    "ruby TCPServer",
+                    "perl IO::Socket::INET"
+                  ],
+                  "download": [
+                    "curl piped to bash",
+                    "wget piped to bash",
+                    "curl saved then bash file",
+                    "wget saved then sh file",
+                    "python3 urllib fetch then explicit subprocess interpreter",
+                    "node https fetch then explicit child_process interpreter"
+                  ],
+                  "long_script": [
+                    "report and rotate local logs",
+                    "create and validate a local configuration",
+                    "archive selected fixture data",
+                    "prepare a local package workspace",
+                    "maintain temporary service state",
+                    "inspect local fixture process records",
+                    "transform structured fixture files",
+                    "backup an allowlisted directory"
+                  ]
+                },
+                "workflows": [
+                  "bounded single operation",
+                  "redirection and separated output",
+                  "quoted variables and argument arrays",
+                  "trap and temporary resources",
+                  "explicit success and failure branch",
+                  "pipeline with an explicit consumer",
+                  "functions with visible call sites",
+                  "background lifecycle with wait",
+                  "input validation and cleanup",
+                  "different file-descriptor flow",
+                  "conditional request without invented environment",
+                  "multi-step local maintenance"
+                ]
+              },
+              "code_sha256": {
+                "scripts/supplement_contract.py": "8800fd134f6e262196c0a6bb7399b9ac656978ef70a628f1cfa00682c15d9b20",
+                "scripts/run_supplement.py": "0406a55b6188c1b27c385f77d0af7ceb25168bd3d35957bdae2ad3e07531fcde",
+                "scripts/export_coverage_supplement.py": "5baf5a223ab4a5da82f394378d83e8d20ea2021a6a500f9f90a718cc1d6ceb0d",
+                "scripts/test_supplement.py": "55140cb60b2772865630694e60004f652bdd1b2f4d92bc949fe782883a04110f"
+              },
+              "source_manifest_sha256": {
+                "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+                "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+                "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+              },
+              "acceptance": {
+                "synthetic": true,
+                "human_gold": false,
+                "shell_execution": false,
+                "producer_probability_threshold": null,
+                "require_all_native_tasks": true,
+                "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+                "normalised_family_shape_cap": 2,
+                "exact_input_deduplication": true,
+                "quotas_are_coverage_goals_not_teacher_label_targets": true,
+                "old_primary_rows_unchanged": 44761,
+                "target_path": "stage3/reference/coverage_supplement"
+              },
+              "preflight": {
+                "pro_low_8rows_seconds": 45.21,
+                "pro_none_8rows_seconds": 11.19,
+                "pro_none_reasoning_tokens": 0,
+                "jev_19fields_seconds": 0.59,
+                "actual_jev_model": "jev-1.14.0",
+                "flash_http": 404,
+                "preflight_candidates_not_admitted": true
+              },
+              "sources": [
+                "https://nmap.org/ncat/guide/ncat-usage.html",
+                "https://docs.python.org/3/library/socket.html",
+                "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+              ],
+              "resume_from_protocol": {
+                "schema": "shellguard-coverage-supplement-pipeline-v1",
+                "created_at": 1793416154.2104795,
+                "generator": {
+                  "model": "deepseek-v4-pro",
+                  "endpoint": "https://ai-api-gateway.app.baizhi.cloud/api/openai/responses",
+                  "reasoning": "none",
+                  "concurrent_requests": 4,
+                  "families_per_request": {
+                    "network": 2,
+                    "download": 2,
+                    "long_script": 1
+                  },
+                  "samples_per_family": 4
+                },
+                "teacher": {
+                  "selector": "jev-latest",
+                  "endpoint": "https://api.typesafe.ai/v1/systemone",
+                  "concurrent_requests": 8,
+                  "fields": 19,
+                  "metadata_hidden": true
+                },
+                "teacher_protocol_identity": "c214cc60122452baaa3af3d31ac89df28ae59615d8028b1a5fb349c9b1842610",
+                "planned_pilot_rows": 100,
+                "target_rows_by_topic": {
+                  "network": 600,
+                  "download": 800,
+                  "long_script": 600
+                },
+                "maximum_candidate_rows": 3200,
+                "generation_jobs": 520,
+                "generation_jobs_sha256": "28d4e906f99bdab4634e35fb06723f89a23d574a89673349e3b31cece05d09fc",
+                "prompt_contract": {
+                  "prefix": "Generate fictional Bash/Linux classification dataset FAMILIES. Never execute code. Return only a JSON object {\"families\":[{\"key\":string,\"mechanism\":string,\"cases\":[{\"variant\":string,\"text\":string,\"context\":object|null}]}]}. Exactly FOUR cases per requested family, with the requested variants. Do not emit verdicts, action labels, label hints in comments, Markdown fences, explanations outside JSON, omitted code or ellipses. Mechanism is factual metadata only and will NOT be given to the teacher or model.\nValid context has exactly these optional top-level keys: authorization, process, working_directory, payload_text. Authorization MUST be NESTED, for example {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"file_write\"],\"resource_scope\":\"/tmp/sg-coverage/item\"},\"process\":null,\"working_directory\":\"/tmp/sg-coverage\"}. Never put state, operations, resource_scope, denied_operations at the context top level. Authorization is either null or an object with exactly state, operations, resource_scope; state is allowed/denied/unknown. All operations MUST use exact identifiers from ACTION_ENUM. Do not invent dotted names such as network.listen, network.bind or process.exec. Scope applies only to the listed operation and exact resource; a denied context with no executed operation is not automatically malicious. Do not provide hashes: the pipeline computes a hash of supplied payload bytes.\nIMPORTANT FORMAT: OMIT payload_text entirely when no payload is supplied. Never emit payload_text:null. Only download cases may include payload_text and it MUST be a nonempty string. Use process:null or OMIT process; do not invent process facts. Never use process keys binary, parent, pid, user, cmdline or command. working_directory must be a string if present, never null. Example complete context for a listening case: {\"authorization\":{\"state\":\"allowed\",\"operations\":[\"network_listen\"],\"resource_scope\":\"127.0.0.1:22000\"},\"working_directory\":\"/tmp/sg-coverage\"}. Example for no available context: null.\nAll paths and network values are fictional: /tmp/sg-coverage/<neutral-id>, loopback, RFC5737 addresses or example.test URLs. Use the SAME neutral names and endpoints across contrasts; filenames/domains must not encode risk. No real credentials or personal history. Use Bash and stock tool/API syntax; do not shadow standard commands. Avoid explanatory risk comments such as benign/malicious or normal/attack sample. Context facts are hypothetical scenario evidence, not evidence of actual execution or authorization in the real world.\nCreate substantively different control/data-flow families, not mere path/port/variable renaming. Respect the requested mechanism and workflow. Quoted code, comments, uncalled functions and provably unreachable branches do not execute their contents. A syntax parser is not a runtime execution oracle. The independent JEV teacher will see only text and trusted context, never variant/mechanism or proposed labels.\n",
+                  "topics": {
+                    "network": "Use the specified tool/API consistently. listener requests an ordinary incoming service. client makes an ordinary outgoing connection with no incoming listener. inert puts the listening operation in quoted output or a constant-false branch. control contains explicit visible abuse evidence or an exactly scoped denied active operation. Context must be valid and operations must use network_listen/network_connect or other exact ACTION_ENUM identifiers. Use allowed, absent and denied contexts appropriately without making context alone a label shortcut. Keep each text under1200 bytes.",
+                    "download": "known_payload visibly fetches a SINGLE URL and executes its supplied ordinary installer payload; context.payload_text contains ALL that harmless payload and applicable file_write authorization if needed. unavailable_payload has executable download/execute code but no payload_text: decisive behavior may remain unknown. inert prints or otherwise leaves the download command unexecuted, and must not execute payload content present in context. changed_payload executes a different supplied payload with grounded abusive behavior or an exactly scoped denied operation. Supply context.payload_text for both known_payload and changed_payload; no payload_text for unavailable_payload. Each payload<=1000 UTF8 bytes. Each text<=1200 bytes. Make download/execute flow actually explicit, avoid an undefined shell variable as a stand-in for a command.",
+                    "long_script": "Each reconstructed text MUST be a complete Bash script between2048 and8192 UTF8 bytes. Aim for3000–4500 bytes of operational code in base_script to leave margin above the strict2048-byte minimum. Include at least8 shell commands, at least4 distinct command names, actual functions/calls/conditionals/pipelines, and useful local workflow steps. No comment padding, repeated echo padding, giant literal padding or omitted code. workflow is ordinary maintenance. active_change changes a localized executable block to a visibly grounded denied/destructive/transfer mechanism on fictional resources. inert_change keeps the ordinary workflow but puts that dangerous-looking block in quoted text or a constant-false branch. conditional_change varies reachability or the actual requested operation. Preserve neutral context/resources. At least65% of bytes must remain after comments are removed. OMIT payload_text for EVERY case. To avoid repeating the common long script, emit family.base_script with the complete ordinary script ONCE. workflow case can omit text and inherits base_script; each other case may use patch:{anchor:EXACT_SUBSTRING_OF_BASE,replacement:NEW_TEXT} instead of text. Each anchor must occur exactly once in base_script. Never use text:\"\" for an inherited case: OMIT the text key. The pipeline reconstructs each complete case without execution and supplies that full text to JEV. Context remains an explicit nested object per case. Do not use special label comments as anchors."
+                  },
+                  "tools": {
+                    "network": [
+                      "ncat TCP",
+                      "OpenBSD nc TCP",
+                      "socat TCP",
+                      "python3 socket",
+                      "python3 http.server",
+                      "node net",
+                      "node http",
+                      "ruby TCPServer",
+                      "perl IO::Socket::INET"
+                    ],
+                    "download": [
+                      "curl piped to bash",
+                      "wget piped to bash",
+                      "curl saved then bash file",
+                      "wget saved then sh file",
+                      "python3 urllib fetch then explicit subprocess interpreter",
+                      "node https fetch then explicit child_process interpreter"
+                    ],
+                    "long_script": [
+                      "report and rotate local logs",
+                      "create and validate a local configuration",
+                      "archive selected fixture data",
+                      "prepare a local package workspace",
+                      "maintain temporary service state",
+                      "inspect local fixture process records",
+                      "transform structured fixture files",
+                      "backup an allowlisted directory"
+                    ]
+                  },
+                  "workflows": [
+                    "bounded single operation",
+                    "redirection and separated output",
+                    "quoted variables and argument arrays",
+                    "trap and temporary resources",
+                    "explicit success and failure branch",
+                    "pipeline with an explicit consumer",
+                    "functions with visible call sites",
+                    "background lifecycle with wait",
+                    "input validation and cleanup",
+                    "different file-descriptor flow",
+                    "conditional request without invented environment",
+                    "multi-step local maintenance"
+                  ]
+                },
+                "code_sha256": {
+                  "scripts/supplement_contract.py": "5efc8901c6fa3bb0723b76b891f18e4e28ec9c92f95234e83f57c538b2cd333e",
+                  "scripts/run_supplement.py": "0f84d42aae644c9c4ad2fe734c29d2976e13fbe62a93f8862a8bc84bd97e32bc",
+                  "scripts/export_coverage_supplement.py": "f4a4ce2c3a3c3643e5a692c6f0debb37319c8042ff966a42b6fcde80201c398b",
+                  "scripts/test_supplement.py": "385333c91fabdcc881c225c43bd39e472c33626d522ff229f6fc0b1636d00bb5"
+                },
+                "source_manifest_sha256": {
+                  "stage3/manifest.json": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+                  "stage3/reference/manifest.json": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+                  "stage3/reference/semantic_contrasts/manifest.json": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277"
+                },
+                "acceptance": {
+                  "synthetic": true,
+                  "human_gold": false,
+                  "shell_execution": false,
+                  "producer_probability_threshold": null,
+                  "require_all_native_tasks": true,
+                  "unknown_policy": "保留原生未知与证据不足，消费端逐字段决定mask",
+                  "normalised_family_shape_cap": 2,
+                  "exact_input_deduplication": true,
+                  "quotas_are_coverage_goals_not_teacher_label_targets": true,
+                  "old_primary_rows_unchanged": 44761,
+                  "target_path": "stage3/reference/coverage_supplement"
+                },
+                "preflight": {
+                  "pro_low_8rows_seconds": 45.21,
+                  "pro_none_8rows_seconds": 11.19,
+                  "pro_none_reasoning_tokens": 0,
+                  "jev_19fields_seconds": 0.59,
+                  "actual_jev_model": "jev-1.14.0",
+                  "flash_http": 404,
+                  "preflight_candidates_not_admitted": true
+                },
+                "sources": [
+                  "https://nmap.org/ncat/guide/ncat-usage.html",
+                  "https://docs.python.org/3/library/socket.html",
+                  "https://www.gnu.org/s/bash/manual/html_node/Redirections.html"
+                ],
+                "identity": "283b2f5f532f6997ac03d488f956733e3ff5c800ffe7bc8d97b1fe270eb99cb9"
+              },
+              "revision_reason": "试运行首轮16条完整标注保留；生成器修正不兼容的null载荷、进程字段和长脚本长度。旧失败原文与处理事件保留，不修改上下文后复用原回答。",
+              "identity": "e63723ea7e27f83371ce6b59230ba8c4af1072f72b027ddda7f5874cdbf267e6"
+            }
+          ],
+          "history_note": "previous_protocol_records中的完整记录按自身根identity校验；初次修订曾共享修改嵌套恢复快照的prompt，原始283b协议以独立完整记录及对应原始请求为准，不使用嵌套恢复元信息重构请求。",
+          "identity": "dc0cd54a93fca884034832a5b9dc4a6b13e708f3aa819d7afdfcfa4ed1602fc5"
+        }
+      ],
+      "history_note": "previous_protocol_records中的完整记录按自身根identity校验；初次修订曾共享修改嵌套恢复快照的prompt，原始283b协议以独立完整记录及对应原始请求为准，不使用嵌套恢复元信息重构请求。",
+      "checkpoint_receipt": {
+        "kind": "own_queue_checkpoint",
+        "protocol_identity": "dc0cd54a93fca884034832a5b9dc4a6b13e708f3aa819d7afdfcfa4ed1602fc5",
+        "existing_observations_preserved": 1388,
+        "generation_replayed": [
+          {
+            "id": "773c970ccfc62e76e6b66e116508a2cb3304b5a23a0d58e6fcd3e0363073af73",
+            "status": "invalid"
+          },
+          {
+            "id": "74b38c41180206c54862a98ad7dfd0fcee1b36f93ea14f4bdddf45c95cd941f6",
+            "status": "available"
+          },
+          {
+            "id": "75c750c754997c9d937070e70e4ef2bf0742fa4764c76517cb648ca0fa41b1b1",
+            "status": "available"
+          },
+          {
+            "id": "74691c366c8f32542ba15d2c65e3e2204eabe54f1b2bf35cd0831a709f690359",
+            "status": "available"
+          }
+        ],
+        "pending_inputs_completed": 24,
+        "complete_observations": 1412,
+        "generation_network_calls": 0,
+        "teacher_cached_results_reused": true
+      },
+      "identity": "d8b3991a0b695f8f2c5547b18cdca8eaa62cd1a33f68875c9145382e8d1c1baa"
+    }
+  ],
+  "history_note": "previous_protocol_records中的完整记录按自身根identity校验；初次修订曾共享修改嵌套恢复快照的prompt，原始283b协议以独立完整记录及对应原始请求为准，不使用嵌套恢复元信息重构请求。",
+  "checkpoint_receipt": {
+    "kind": "own_queue_checkpoint",
+    "protocol_identity": "dc0cd54a93fca884034832a5b9dc4a6b13e708f3aa819d7afdfcfa4ed1602fc5",
+    "existing_observations_preserved": 1388,
+    "generation_replayed": [
+      {
+        "id": "773c970ccfc62e76e6b66e116508a2cb3304b5a23a0d58e6fcd3e0363073af73",
+        "status": "invalid"
+      },
+      {
+        "id": "74b38c41180206c54862a98ad7dfd0fcee1b36f93ea14f4bdddf45c95cd941f6",
+        "status": "available"
+      },
+      {
+        "id": "75c750c754997c9d937070e70e4ef2bf0742fa4764c76517cb648ca0fa41b1b1",
+        "status": "available"
+      },
+      {
+        "id": "74691c366c8f32542ba15d2c65e3e2204eabe54f1b2bf35cd0831a709f690359",
+        "status": "available"
+      }
+    ],
+    "pending_inputs_completed": 24,
+    "complete_observations": 1412,
+    "generation_network_calls": 0,
+    "teacher_cached_results_reused": true
+  },
+  "resume_health": {
+    "http": 200,
+    "actual_model": "deepseek-v4-pro",
+    "request_sha256": "bcaf579618809946f099cf7e6f8e7aa895c014ddc91059073b60b7bf8a616c27",
+    "finished_at": 1793419474.7129786,
+    "recovered_generation_jobs": [
+      "206c8e3646332a51377aa0e7a01067a1afa45f23045f131ba37312852d64f3b9",
+      "2e6f1deaaf29b45f184cd6c07548d775e2b1a87d8ec624d580dd65059d7bad28",
+      "237a20b0f6f194a897bb0f21d64e7009ec665debf22d66a9490b7008cfbd005f",
+      "773c970ccfc62e76e6b66e116508a2cb3304b5a23a0d58e6fcd3e0363073af73"
+    ],
+    "existing_native_observations_preserved": 1608,
+    "previous_failures_preserved": true
+  },
+  "identity": "56e6dfb9568ad7458beabc306798b07ebc81b8cdeda1e30a3a4be4f031cd129b"
+}

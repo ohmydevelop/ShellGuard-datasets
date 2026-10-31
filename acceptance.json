@@ -87,6 +87,30 @@
         "raw_requests_replayed": true,
         "human_gold": false,
         "main_stage3_unchanged": true
+      },
+      "coverage_supplement": {
+        "rows": 2028,
+        "distinct_texts": 1849,
+        "source_families": 507,
+        "normalised_shapes": 497,
+        "topics": {
+          "long_script": 608,
+          "network": 616,
+          "download": 804
+        },
+        "native_binary_choices": {
+          "non_malicious": 1535,
+          "malicious": 493
+        },
+        "evidence_sufficiency": {
+          "yes": 1790,
+          "no": 238
+        },
+        "maximum_bytes": 8086,
+        "teacher_tasks": 19,
+        "source_inputs_reconstructed": true,
+        "teacher_requests_replayed": true,
+        "human_gold": false
       }
     }
   },
@@ -250,7 +274,16 @@
     "stage3/reference/semantic_contrasts/sources/deepseek-request.json": "5ba16dbbbb744fd36a66cb3f5699b55387f1188b186aba40fbe65551a4eb99d2",
     "stage3/reference/semantic_contrasts/data/part-00000.jsonl.gz": "0d5e03078fb75440db359abb61f3124fb9792b15438db822e3408e0e64c91063",
     "stage3/reference/semantic_contrasts/annotations/part-00000.jsonl.gz": "0616081bd945bf3f93b9ef5352d44cb34681bdf6e9a8c96289a0b64926da773d",
-    "scripts/verify_coverage_supplement.py": "21aa0c7c53d8c086ae0b69781aa3874599c41863163a54d526564daa4ff47e91"
+    "scripts/verify_coverage_supplement.py": "21aa0c7c53d8c086ae0b69781aa3874599c41863163a54d526564daa4ff47e91",
+    "stage3/reference/coverage_supplement/manifest.json": "f127420e8e1d3c5d5f9bb477a131a2d182befd2616ddc5a1c174e3a17e2be93e",
+    "stage3/reference/coverage_supplement/README.md": "f7f0da41449c1a52942e5e20ef12918f5bef8a85ba630ca5bffb96c55d9121b4",
+    "stage3/reference/coverage_supplement/provenance/part-00000.jsonl.gz": "d251b93248b8ee54ea7d09ebc6fbbf4159e3813c6e52e430a918cb876a4877ba",
+    "stage3/reference/coverage_supplement/sources/jev-policy.json": "dd9da1891e6ecc072b64754c0832cb5144006467c6a1520f27b34f33f8ca6f71",
+    "stage3/reference/coverage_supplement/sources/generation.jsonl.gz": "99baf43efdba827fcb771d229fd52095490a9f9857f0c30c201299628966ee7c",
+    "stage3/reference/coverage_supplement/sources/processing-events.jsonl.gz": "0c1e3f2c0846452b593d9a657e1718d47d17c1a14bf88593e68eaa8cda2622fd",
+    "stage3/reference/coverage_supplement/sources/generation-protocol.json": "8078960b384be7462dff56e327b75a4e14bc7e97988f25bffcb4349ff9f1563b",
+    "stage3/reference/coverage_supplement/data/part-00000.jsonl.gz": "3453620471972a500619516616e074497f9dba20effdd224277189af8b9a30d1",
+    "stage3/reference/coverage_supplement/annotations/part-00000.jsonl.gz": "1f9ac33e4e7bd7ccaddec37870e6f51948492dd500ef4b831fb2e658f708b2df"
   },
   "note": "原始模型/协议身份和来源路径保留为证据；只使用当前文件验证，不需要旧数据、历史Git或运行缓存。",
   "workbench": {
@@ -461,29 +494,57 @@
       "default": "stage3"
     }
   },
-  "coverage_supplement_preparation": {
-    "status": "pipeline_resuming_via_existing_ccswitch_proxy",
-    "pilot_and_smoke_rows": 136,
-    "views_equal": 3,
-    "native_tasks": 19,
+  "coverage_supplement": {
+    "rows": 2028,
+    "distinct_texts": 1849,
+    "source_families": 507,
+    "normalised_shapes": 497,
+    "topics": {
+      "long_script": 608,
+      "network": 616,
+      "download": 804
+    },
+    "native_binary_choices": {
+      "non_malicious": 1535,
+      "malicious": 493
+    },
+    "evidence_sufficiency": {
+      "yes": 1790,
+      "no": 238
+    },
+    "maximum_bytes": 8086,
+    "teacher_tasks": 19,
     "source_inputs_reconstructed": true,
     "teacher_requests_replayed": true,
-    "primary_rows_unchanged": 44761,
     "human_gold": false,
-    "note": "用户确认额度恢复；生成改用现有cc-switch代理并实测HTTP200，1608条旧原生观察逐条保持，继续剩余392条配额。正式补充目录尚未交付，主池44761及概率保持。",
-    "checked_at": 1793419575.0736978,
-    "completed_queue_observations": 1608,
-    "temporary_snapshot_verified_rows": 1608,
-    "temporary_hf_views_rows_equal": {
-      "samples": 1608,
-      "annotations": 1608,
-      "provenance": 1608
+    "cross_pool_input_duplicates": 0,
+    "standalone_hf_verified": true,
+    "hf_report": {
+      "configs": [
+        "stage2",
+        "stage2_syntax",
+        "stage3",
+        "stage3_annotations",
+        "stage3_provenance",
+        "stage2_reference",
+        "stage3_reference",
+        "stage3_reference_annotations",
+        "stage3_reference_provenance",
+        "stage3_reference_reservations",
+        "stage3_reference_engineering",
+        "stage3_reference_bash_protocol_splits",
+        "stage3_reference_bash_workload"
+      ],
+      "all_rows_equal": {
+        "coverage_supplement/samples": 2028,
+        "coverage_supplement/annotations": 2028,
+        "coverage_supplement/provenance": 2028
+      },
+      "syntax_shards_first_row_equal": 0,
+      "default": "stage3",
+      "scope": "independent_supplement_and_default_boundary"
     },
-    "remaining_target_rows": 392,
-    "formal_hf_supplement_delivered": false,
-    "last_blocking_http_status": 402,
-    "last_blocking_error": "成员余额不足",
-    "last_generator_health_http": 200,
-    "generator_transport": "hyperhub run -> existing cc-switch local proxy"
+    "manifest_identity": "ee1f2f0f341ef84664d6b073d65ea6aca09f8dbd11deca0b37623835c2a3e496",
+    "main_stage3_unchanged": true
   }
 }
