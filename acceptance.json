@@ -206,8 +206,8 @@
     "stage3/source-cases/part-00000.jsonl.gz": "6eefbcaaad1877ed605ec129fe55a1c05c4fe640818e947f08262c8287a6e7a8",
     "stage3/taxonomy.json": "97ac50d1ec68728d98c3e65a83a09844caf42f68cc75b4ba31cbaacf75e67e3f",
     "workbench/DESIGN.md": "8849ca89f60a6ca2195cfa711563849591a988f131a044a66aaf1bc36d2144b8",
-    "workbench/README.md": "366e66b225fad3073e9d2936424ad44489fb1ecc899ff2f5ad554cdfe73308bd",
-    "workbench/VALIDATION.md": "b10e712140dd41c4c1e6614a23bc18c443f231909beb7108bc2d4430408ce2b1",
+    "workbench/README.md": "09935412acabaf4f152ed65d31f5173c153115f8607c3eb8cef6e6dca0fa7e70",
+    "workbench/VALIDATION.md": "57938247591df43a0a3dd50b6f89b4ab33d7c614d8c9257a41e0fa785c674b73",
     "workbench/__init__.py": "fc7c0fbb52328266fb7f4939f1a0740bff3b6c957138393c0570b58579c9ed4c",
     "workbench/gold_schema.py": "3f195af4c7501c19e7a0c4eb3d32f3b6c95fa1f8c4467d254f798e973c785040",
     "workbench/index.py": "18315dc62e7b3c10b75f0a14eee601ceadc2c431e9c6c391c1dd872f1fced16d",
@@ -216,7 +216,7 @@
     "workbench/service.py": "0c6df0719e92b0a041d6be371ab82eff260e6612481f1f9b619aed88ff26a968",
     "workbench/static/app.js": "9e12716f0724158181f2561a48463702670ccd2b7e359e124888147a56ab3a12",
     "workbench/static/favicon.svg": "1cab0fe58f68ba89f63baf5148ecdb91416097a9fe265ca25718cf9007fc8740",
-    "workbench/static/index.html": "e99a69dddacdee9869b860570652dd77901b1ab09fc24c0a2cb558f73fe37cee",
+    "workbench/static/index.html": "d01554a7cb0898e770cc81c1486118ca3c09b7843019be408ac7078e34083c49",
     "workbench/static/style.css": "76b7e01f2b0a31a81a6a3899b8c34faa0afb41845e39df58286b1f7d286209da",
     "workbench/static/ui.js": "c4a63b758062512b3751828c685af4bcf55d1c787cc18838e0a4e8bbc3fbe248",
     "workbench/static/views.js": "ebe9e492d6b7ff634205b6723dec36db0708c8c6b1eea68c6b96ac99603056f0",
@@ -323,6 +323,20 @@
       "startup_failure_visible": true,
       "js_errors": [],
       "all_test_writes_temporary": true
+    },
+    "experiment_panel_entry": {
+      "url": "http://192.168.8.206:8788/",
+      "navigation_http_verified": true,
+      "dataset_server_restarted": false,
+      "training_or_SSH_added_to_dataset_server": false,
+      "original_inputs_changed": false,
+      "dataset_verify_passed": true,
+      "implementation_repository": "ShellGuard-deployment-benchmark",
+      "implementation_commit": "a84d3b24166364c29ecb7821cabaf885b9c41c9e",
+      "source_validation_path": "panel/validation.json",
+      "source_validation_sha256": "1742c7b0eccc6ceaf6245a7cc943b93270019c02d2c9cbffdb28acb5c3b14664",
+      "new_panel_real_browser_visual_verified": false,
+      "scope": "仅私有LAN静态外链，实验执行与验证位于独立工程，原数据工作台历史浏览器回执不移用"
     }
   },
   "consolidation": {

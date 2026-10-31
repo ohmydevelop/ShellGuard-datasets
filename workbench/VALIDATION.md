@@ -53,3 +53,12 @@ Chrome实测首次内容绘制108ms，点击浏览到结果125ms；浏览页838�
 通过真实Chrome复现：普通局域网HTTP为非安全上下文，crypto.randomUUID不可用，模块顶层初始化抛出TypeError；原首屏连接提示因此一直保留。后端meta/stats请求实测约2–5毫秒。已将标签页身份改为randomUUID可用时使用、否则以getRandomValues生成随机标识；该标识不用于认证。同时为复制原文、ID与冲突草稿添加普通HTTP兼容路径，模块启动失败显示可刷新错误提示。
 
 新增可重复执行的普通HTTP浏览器回归：`python3 -m workbench.tests.browser_http --host <本机局域网IP>`。需可选Playwright及Chrome，复用当前索引，所有人工写入位于临时gold。当前192.168.8.206实测通过：确认isSecureContext=false且randomUUID/clipboard不存在，概览391.1ms可用；验证刷新保持标签页身份、不同窗口身份隔离、916条curl bash搜索、复制内容与原文相等、草稿保存和刷新恢复；模拟模块顶层失败时显示明确错误，不再保留加载提示。正常路径无JS错误。该时间为当次本机实际HTTP及浏览器启动后的页面导航测量，不代表其他设备和网络延迟。
+
+
+## 独立实验面板入口（2026-10-31）
+
+侧栏增加“实验面板 ↗”，链接至局域网独立服务http://192.168.8.206:8788/。只修改静态导航和说明，不向数据工作台后端增加SSH/训练执行，不重启数据服务或回写数据/金标。实际读取8787首页确认入口已生效，8788页面、脚本、样式及缓存状态接口HTTP200。
+
+实验工程10项HTTP/启动守卫测试、JavaScript语法及DOM替身前端状态测试通过；真实启动API返回already_running、原队列PID148888保持，没有启动第二份训练。这里不沿用旧工作台浏览器回归来声称新面板已完成真实视觉验收；本次工具无连接的浏览器。详细验收在独立工程panel/validation.json。
+
+数据根python3 scripts/verify.py通过：Stage2 209133、Stage3 44761及完整JEV概率、独立reference/3072条语义参考保持。HF schema未变，未重复全量HF加载或深度Stage2重解析。原概率及人工事件账本未修改，旧Tokenizer面板及数据工作台均保持运行。
