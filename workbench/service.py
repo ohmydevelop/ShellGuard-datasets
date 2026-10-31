@@ -17,6 +17,8 @@ class Service:
         with self.connection() as c:
             summary=json.loads(c.execute("SELECT value FROM main.meta WHERE key='summary'").fetchone()[0]);reviews=dict(c.execute("SELECT r.status,count(*) FROM human.reviews r JOIN all_samples s ON s.stage=r.stage AND s.id=r.id AND s.input_sha=r.input_sha GROUP BY r.status"));manual=c.execute('SELECT count(*) FROM human.samples').fetchone()[0]
             coverage=json.loads((self.root/'stage3/manifest.json').read_text())['counts'];summary['coverage']={'complete':coverage['full_jev_classification_available'],'total':coverage['samples'],'ratio':coverage['full_jev_classification_available']/coverage['samples']};summary['counts']['manual']=manual;summary['reviews']={k:reviews.get(k,0) for k in ['draft','review','gold']};summary['gold_by_stage']=dict(c.execute("SELECT r.stage,count(*) FROM human.reviews r JOIN all_samples s ON s.stage=r.stage AND s.id=r.id AND s.input_sha=r.input_sha WHERE r.status='gold' GROUP BY r.stage"));summary['source_names']=SOURCE_NAMES
+            tasks=c.execute("SELECT count(r.verdict),count(r.binary_risk),count(r.evidence_sufficient),coalesce(sum(r.evidence_sufficient=0),0) FROM human.reviews r JOIN all_samples s ON s.stage=r.stage AND s.id=r.id AND s.input_sha=r.input_sha WHERE r.status='gold'").fetchone()
+            summary['gold_by_task']=dict(zip(['verdict','binary_risk','evidence_sufficient','evidence_insufficient'],tasks))
             return summary
     def list(self,params):
         stage=params.get('stage','stage3');status=params.get('status','all');choice=params.get('choice','all');priority=params.get('priority','all');order=params.get('sort','default');query=params.get('q','').strip();split=params.get('split','all')
@@ -52,7 +54,9 @@ class Service:
             row=c.execute('SELECT * FROM all_samples WHERE stage=? AND id=?',(stage,sid)).fetchone()
             if not row:raise KeyError('样本不存在')
             result=dict(row);result['context']=json.loads(result['context']);r=c.execute('SELECT * FROM human.reviews WHERE stage=? AND id=? AND input_sha=?',(stage,sid,result['input_sha'])).fetchone();result['review']=dict(r) if r else None
-            if r:result['review']['actions']=json.loads(r['actions'])
+            if r:
+                result['review']['actions']=json.loads(r['actions'])
+                result['review']['evidence_sufficient']=bool(r['evidence_sufficient']) if r['evidence_sufficient'] is not None else None
             return result
     def evidence(self,stage,sid,kind):
         sample=self.sample(stage,sid)
@@ -64,11 +68,12 @@ class Service:
             return {'kind':kind,'data':unpack(row['raw']) if row else None}
     def export(self):
         with self.connection() as c:
-            rows=c.execute("SELECT s.*,r.verdict,r.actions,r.rationale,r.reviewer,r.reference_seen,r.updated_at,r.revision FROM all_samples s JOIN human.reviews r ON r.stage=s.stage AND r.id=s.id AND r.input_sha=s.input_sha WHERE r.status='gold' ORDER BY s.stage,s.id").fetchall()
+            rows=c.execute("SELECT s.*,r.verdict,r.binary_risk,r.evidence_sufficient,r.actions,r.rationale,r.reviewer,r.reference_seen,r.updated_at,r.revision FROM all_samples s JOIN human.reviews r ON r.stage=s.stage AND r.id=s.id AND r.input_sha=s.input_sha WHERE r.status='gold' ORDER BY s.stage,s.id").fetchall()
         if not rows:raise ValidationError('还没有已确认的人工金标。请先完成风险选择、判断理由和署名。')
         result=[]
         for r in rows:
-            actions=json.loads(r['actions']);result.append({'id':r['id'],'stage':r['stage'],'source_split':r['split'],'text':r['text'],'context':json.loads(r['context']),'group_id':r['group_id'],'input_sha256':r['input_sha'],'labels':{'verdict':r['verdict'],'actions':actions},'gold_fields':['verdict']+['actions.'+a for a,v in actions.items() if v is not None],'reviewer':r['reviewer'],'rationale':r['rationale'],'reviewed_at':r['updated_at'],'revision':r['revision'],'model_reference_viewed':bool(r['reference_seen'])})
+            actions=json.loads(r['actions']);labels={'verdict':r['verdict'],'binary_risk':r['binary_risk'],'evidence_sufficient':bool(r['evidence_sufficient']) if r['evidence_sufficient'] is not None else None,'actions':actions}
+            result.append({'id':r['id'],'stage':r['stage'],'source_split':r['split'],'text':r['text'],'context':json.loads(r['context']),'group_id':r['group_id'],'input_sha256':r['input_sha'],'labels':labels,'gold_fields':[k for k in ['verdict','binary_risk','evidence_sufficient'] if labels[k] is not None]+['actions.'+a for a,v in actions.items() if v is not None],'reviewer':r['reviewer'],'rationale':r['rationale'],'reviewed_at':r['updated_at'],'revision':r['revision'],'model_reference_viewed':bool(r['reference_seen'])})
         raw=(''.join(canonical(r)+'\n' for r in result)).encode();directory=self.gold.directory/'data';directory.mkdir(exist_ok=True)
         import os,tempfile
         fd,temp=tempfile.mkstemp(prefix='.export-',dir=directory)

@@ -16,6 +16,32 @@ class WorkbenchCase(unittest.TestCase):
         value={'expected_revision':0,'input_sha256':self.sample['input_sha'],'status':'gold','verdict':'benign','rationale':'仅输出原始字符串，没有执行其中的内容。','reviewer':'测试审阅者','actions':{'file_read':None,'network_connect':None},'reference_seen':False};value.update(changes);return value
     def test_gold_keeps_unknown_actions_and_original_text(self):
         self.gold.save(self.sample,self.payload());rows=[json.loads(x) for x in self.service.export().decode().splitlines()];self.assertEqual(len(rows),1);self.assertEqual(rows[0]['text'],self.raw['text']);self.assertEqual(rows[0]['labels']['actions'],{'file_read':None,'network_connect':None});self.assertEqual(rows[0]['gold_fields'],['verdict']);self.assertEqual(rows[0]['source_split'],'unsplit')
+    def test_binary_and_ternary_are_independent_explicit_tasks(self):
+        self.gold.save(self.sample,self.payload(verdict='suspicious',binary_risk='non_malicious',evidence_sufficient=True))
+        row=json.loads(self.service.export());self.assertEqual(row['labels']['verdict'],'suspicious');self.assertEqual(row['labels']['binary_risk'],'non_malicious');self.assertIs(row['labels']['evidence_sufficient'],True)
+        self.assertEqual(row['gold_fields'],['verdict','binary_risk','evidence_sufficient'])
+    def test_insufficient_evidence_is_gold_without_fabricating_binary_label(self):
+        self.gold.save(self.sample,self.payload(verdict=None,binary_risk=None,evidence_sufficient=False))
+        row=json.loads(self.service.export());self.assertIsNone(row['labels']['verdict']);self.assertIsNone(row['labels']['binary_risk']);self.assertIs(row['labels']['evidence_sufficient'],False)
+        self.assertEqual(row['gold_fields'],['evidence_sufficient']);self.assertIs(self.service.sample('stage3','fixture')['review']['evidence_sufficient'],False)
+    def test_invalid_binary_evidence_combinations_never_append(self):
+        for change in [{'binary_risk':'malicious','evidence_sufficient':None},{'binary_risk':'malicious','evidence_sufficient':False},{'binary_risk':None,'evidence_sufficient':True},{'evidence_sufficient':1},{'binary_risk':'unknown'}]:
+            with self.subTest(change=change),self.assertRaises(ValidationError):self.gold.save(self.sample,self.payload(**change))
+        self.assertFalse(self.gold.events.exists())
+    def test_omitted_new_fields_preserve_review_and_explicit_null_clears(self):
+        self.gold.save(self.sample,self.payload(binary_risk='malicious',evidence_sufficient=True))
+        self.gold.save(self.sample,self.payload(expected_revision=1,verdict='suspicious'))
+        review=self.service.sample('stage3','fixture')['review'];self.assertEqual(review['binary_risk'],'malicious');self.assertIs(review['evidence_sufficient'],True)
+        self.gold.save(self.sample,self.payload(expected_revision=2,binary_risk=None,evidence_sufficient=None))
+        row=json.loads(self.service.export());self.assertIsNone(row['labels']['binary_risk']);self.assertEqual(row['gold_fields'],['verdict'])
+    def test_legacy_event_replay_keeps_new_tasks_null_and_ledger_unchanged(self):
+        self.gold.save(self.sample,self.payload());event=json.loads(self.gold.events.read_text());event['payload'].pop('binary_risk');event['payload'].pop('evidence_sufficient');event.pop('event_sha256');event['event_sha256']=hashlib.sha256(canonical(event).encode()).hexdigest();self.gold.events.write_text(canonical(event)+'\n');original=self.gold.events.read_bytes()
+        for suffix in ['', '-wal','-shm']:Path(str(self.gold.db)+suffix).unlink(missing_ok=True)
+        restored=GoldStore(self.gold.directory,self.actions);service=Service(self.root,self.index,restored);review=service.sample('stage3','fixture')['review']
+        self.assertIsNone(review['binary_risk']);self.assertIsNone(review['evidence_sufficient']);self.assertEqual(self.gold.events.read_bytes(),original);self.assertEqual(json.loads(service.export())['gold_fields'],['verdict'])
+    def test_actions_only_can_be_explicit_gold_without_any_risk_target(self):
+        self.gold.save(self.sample,self.payload(verdict=None,actions={'file_read':False}))
+        row=json.loads(self.service.export());self.assertEqual(row['gold_fields'],['actions.file_read']);self.assertIsNone(row['labels']['binary_risk']);self.assertIsNone(row['labels']['evidence_sufficient'])
     def test_missing_rationale_reviewer_and_choice_cannot_be_gold(self):
         for change in [{'rationale':''},{'reviewer':''},{'verdict':None}]:
             with self.subTest(change=change),self.assertRaises(ValidationError):self.gold.save(self.sample,self.payload(**change))

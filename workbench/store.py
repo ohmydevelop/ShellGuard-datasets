@@ -22,6 +22,9 @@ class GoldStore:
                 c.execute('ALTER TABLE audit ADD COLUMN stage TEXT');c.execute('ALTER TABLE audit ADD COLUMN id TEXT')
                 c.execute("UPDATE audit SET stage=coalesce(json_extract(event,'$.payload.stage'),'manual'),id=json_extract(event,'$.payload.id')")
             c.execute('CREATE INDEX IF NOT EXISTS audit_sample ON audit(stage,id,seq DESC)')
+            review_columns={r['name'] for r in c.execute('PRAGMA table_info(reviews)')}
+            for name,kind in [('binary_risk','TEXT'),('evidence_sufficient','INTEGER')]:
+                if name not in review_columns:c.execute(f'ALTER TABLE reviews ADD COLUMN {name} {kind}')
             c.execute("INSERT OR IGNORE INTO meta VALUES('offset','0')");c.execute("INSERT OR IGNORE INTO meta VALUES('seq','0')")
         self.sync()
 
@@ -30,7 +33,7 @@ class GoldStore:
         if kind=='sample.created':
             c.execute('INSERT INTO samples(stage,id,split,group_id,text,context,input_sha,source,chars) VALUES(?,?,?,?,?,?,?,?,?)',('manual',payload['id'],'unsplit',payload['group_id'],payload['text'],canonical(payload['context']),payload['input_sha256'],'人工构建',len(payload['text'])))
         elif kind=='annotation.saved':
-            c.execute('INSERT INTO reviews VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(stage,id) DO UPDATE SET input_sha=excluded.input_sha,revision=excluded.revision,status=excluded.status,verdict=excluded.verdict,actions=excluded.actions,rationale=excluded.rationale,reviewer=excluded.reviewer,reference_seen=excluded.reference_seen,updated_at=excluded.updated_at',(payload['stage'],payload['id'],payload['input_sha256'],payload['revision'],payload['status'],payload['verdict'],canonical(payload['actions']),payload['rationale'],payload['reviewer'],int(payload['reference_seen']),event['timestamp']))
+            c.execute('INSERT INTO reviews(stage,id,input_sha,revision,status,verdict,actions,rationale,reviewer,reference_seen,updated_at,binary_risk,evidence_sufficient) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(stage,id) DO UPDATE SET input_sha=excluded.input_sha,revision=excluded.revision,status=excluded.status,verdict=excluded.verdict,actions=excluded.actions,rationale=excluded.rationale,reviewer=excluded.reviewer,reference_seen=excluded.reference_seen,updated_at=excluded.updated_at,binary_risk=excluded.binary_risk,evidence_sufficient=excluded.evidence_sufficient',(payload['stage'],payload['id'],payload['input_sha256'],payload['revision'],payload['status'],payload['verdict'],canonical(payload['actions']),payload['rationale'],payload['reviewer'],int(payload['reference_seen']),event['timestamp'],payload.get('binary_risk'),payload.get('evidence_sufficient')))
         else:raise ValidationError('未知人工事件类型')
         c.execute('INSERT INTO audit(seq,event,stage,id) VALUES(?,?,?,?)',(event['seq'],canonical(event),payload.get('stage','manual'),payload['id']))
         c.execute("UPDATE meta SET value=? WHERE key='seq'",(str(event['seq']),))
@@ -73,15 +76,22 @@ class GoldStore:
         expected=payload.get('expected_revision')
         if type(expected) is not int or expected<0:raise ValidationError('缺少有效修订号')
         status=payload.get('status');verdict=payload.get('verdict');rationale=payload.get('rationale','');reviewer=payload.get('reviewer','');actions=payload.get('actions',{})
-        if status not in {'draft','review','gold'} or verdict not in {None,'benign','suspicious','malicious'}:raise ValidationError('人工状态或风险选择不正确')
+        if status not in ['draft','review','gold'] or verdict not in [None,'benign','suspicious','malicious']:raise ValidationError('人工状态或风险选择不正确')
         if not isinstance(rationale,str) or len(rationale)>20000 or not isinstance(reviewer,str) or len(reviewer)>100:raise ValidationError('理由或署名长度不正确')
         if not isinstance(actions,dict) or set(actions)-set(self.actions) or any(v is not None and type(v) is not bool for v in actions.values()):raise ValidationError('行为只能为是、否或未判定')
         if type(payload.get('reference_seen',False)) is not bool:raise ValidationError('模型参考状态不正确')
-        if status=='gold' and (verdict is None or len(rationale.strip())<4 or not reviewer.strip()):raise ValidationError('确认金标需要风险选择、至少4个字符的判断理由和审阅署名。')
+        if status=='gold' and (len(rationale.strip())<4 or not reviewer.strip()):raise ValidationError('确认金标需要至少4个字符的判断理由和审阅署名。')
         with self.transaction() as c:
-            old=c.execute('SELECT revision,reference_seen FROM reviews WHERE stage=? AND id=?',(sample['stage'],sample['id'])).fetchone();revision=old['revision'] if old else 0
+            old=c.execute('SELECT revision,reference_seen,binary_risk,evidence_sufficient FROM reviews WHERE stage=? AND id=?',(sample['stage'],sample['id'])).fetchone();revision=old['revision'] if old else 0
             if expected!=revision:raise ConflictError('此样本已在另一窗口更新。请重新载入最新修订后继续，当前修改没有覆盖。')
-            result={'stage':sample['stage'],'id':sample['id'],'input_sha256':sample['input_sha'],'revision':revision+1,'status':status,'verdict':verdict,'actions':{a:actions.get(a) for a in self.actions},'rationale':rationale.strip(),'reviewer':reviewer.strip(),'reference_seen':bool(old and old['reference_seen'] or payload.get('reference_seen',False))}
+            binary=payload.get('binary_risk',old['binary_risk'] if old else None)
+            prior_evidence=old['evidence_sufficient'] if old else None
+            evidence=payload.get('evidence_sufficient',bool(prior_evidence) if prior_evidence is not None else None)
+            if binary not in [None,'non_malicious','malicious'] or evidence is not None and type(evidence) is not bool:raise ValidationError('二分类或证据充分性选择不正确')
+            if binary is not None and evidence is not True:raise ValidationError('证据充分后才能确认二分类；证据不足或未判定时请保留未判定。')
+            if status=='gold' and evidence is True and binary is None:raise ValidationError('已选择证据充分，请完成二分类或将证据充分性保留未判定。')
+            if status=='gold' and verdict is None and evidence is None and not any(type(v) is bool for v in actions.values()):raise ValidationError('确认金标需要至少一个明确人工判断的任务。')
+            result={'stage':sample['stage'],'id':sample['id'],'input_sha256':sample['input_sha'],'revision':revision+1,'status':status,'verdict':verdict,'binary_risk':binary,'evidence_sufficient':evidence,'actions':{a:actions.get(a) for a in self.actions},'rationale':rationale.strip(),'reviewer':reviewer.strip(),'reference_seen':bool(old and old['reference_seen'] or payload.get('reference_seen',False))}
             event=self._append(c,'annotation.saved',result)
         return {**result,'updated_at':event['timestamp']}
 

@@ -25,3 +25,5 @@
 }
 .metric>small{flex-wrap:wrap}.metric>small a:hover{color:var(--accent)}.risk-legend>button{display:flex;align-items:center;gap:9px;font-size:12px;width:100%;text-align:left;padding:0;border-radius:4px}.risk-legend>button:hover{color:var(--accent);background:var(--soft)}.risk-legend>button strong{margin-left:auto;font-size:12px;font-weight:550;font-variant-numeric:tabular-nums}.risk-legend>button small{width:43px;text-align:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .conflict-banner{margin-top:13px;padding:10px 12px;background:var(--accent-soft);border-radius:7px;font-size:10px;color:var(--muted);display:flex;gap:9px;align-items:center;justify-content:space-between}.conflict-banner button{color:var(--accent);font-size:10px;white-space:nowrap}.modal>footer{gap:8px}
+
+#binary-review .tri-state>button{min-width:42px}#binary-review .tri-state>button.selected{color:var(--accent);font-weight:600}.teacher-probabilities .risk-fill-non_malicious,.teacher-probabilities .risk-fill-yes,.teacher-probabilities .risk-fill-no{background:var(--accent)}

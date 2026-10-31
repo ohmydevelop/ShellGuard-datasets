@@ -8,7 +8,7 @@ def features(root,actions):
     path=Path(root)/'stage3/features.json'
     context=copy.deepcopy(json.loads(path.read_text())['data']['context']) if path.exists() else {'authorization':{'operations':strings(),'resource_scope':value(),'state':value()},'process':{'executable':value(),'parent_executable':value(),'parent_cmdline':value(),'network_application_ancestor':value('bool')}}
     fields={k:value() for k in ['id','stage','source_split','text','group_id','input_sha256','reviewer','rationale','reviewed_at']}
-    fields.update({'context':context,'labels':{'verdict':value(),'actions':{a:value('bool') for a in actions}},'gold_fields':strings(),'revision':value('int64'),'model_reference_viewed':value('bool')})
+    fields.update({'context':context,'labels':{'verdict':value(),'binary_risk':value(),'evidence_sufficient':value('bool'),'actions':{a:value('bool') for a in actions}},'gold_fields':strings(),'revision':value('int64'),'model_reference_viewed':value('bool')})
     return fields
 
 def field(name,feature):
