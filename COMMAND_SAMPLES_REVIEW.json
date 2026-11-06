@@ -1,0 +1,3137 @@
+{
+  "schema": "shellguard-command-samples-independent-review-v1",
+  "status": "inventory_complete_export_review_pending",
+  "inventory": {
+    "benchmark_table_files": 269,
+    "benchmark_families": {
+      ".": {
+        ".json": 8
+      },
+      "adversarial-20261103": {
+        ".json": 27,
+        ".jsonl": 74
+      },
+      "augmented-readiness": {
+        ".json": 1,
+        ".jsonl": 1
+      },
+      "bin": {
+        ".json": 8
+      },
+      "binary-risk": {
+        ".json": 18,
+        ".jsonl.gz": 2,
+        ".sqlite": 1
+      },
+      "blind-review": {
+        ".json": 2,
+        ".jsonl": 2
+      },
+      "cli-size": {
+        ".json": 17,
+        ".jsonl": 2
+      },
+      "command-adversary-20261105": {
+        ".json": 5,
+        ".jsonl": 2
+      },
+      "command-adversary-20261106": {
+        ".json": 2,
+        ".jsonl": 2
+      },
+      "coverage-ab": {
+        ".json": 10
+      },
+      "coverage-mixture": {
+        ".json": 11
+      },
+      "coverage-supplement": {
+        ".json": 10761,
+        ".sqlite": 1
+      },
+      "detection-improvement": {
+        ".json": 15,
+        ".jsonl": 3
+      },
+      "encoders": {
+        ".json": 6
+      },
+      "evaluation": {
+        ".jsonl": 7,
+        ".json": 8
+      },
+      "execution-contrast": {
+        ".json": 17
+      },
+      "execution-view-independent-review-20261106": {
+        ".jsonl": 1
+      },
+      "finetune-smoke": {
+        ".json": 7
+      },
+      "github-cli-v1.0.0": {
+        ".json": 3
+      },
+      "heads": {
+        ".json": 18
+      },
+      "history-scan": {
+        ".json": 2,
+        ".jsonl": 1
+      },
+      "improvement-20261103": {
+        ".json": 45,
+        ".jsonl": 10,
+        ".jsonl.gz": 1,
+        ".parquet": 1
+      },
+      "inference-cli": {
+        ".json": 12,
+        ".jsonl": 2
+      },
+      "int8-continuation": {
+        ".json": 23,
+        ".jsonl.gz": 1
+      },
+      "int8-validation": {
+        ".json": 12,
+        ".jsonl.gz": 1
+      },
+      "mixed-runtime": {
+        ".json": 5
+      },
+      "packages": {
+        ".json": 25
+      },
+      "performance": {
+        ".json": 23,
+        ".jsonl": 21
+      },
+      "preexec-adapter": {
+        ".json": 4
+      },
+      "preflight": {
+        ".json": 8
+      },
+      "production-readiness-20261106": {
+        ".json": 10835,
+        ".jsonl": 70,
+        ".jsonl.gz": 7,
+        ".sqlite": 16
+      },
+      "production-workflow": {
+        ".jsonl": 4,
+        ".json": 4
+      },
+      "realtime-release": {
+        ".json": 113
+      },
+      "risk-only-continuation": {
+        ".json": 4
+      },
+      "risk-priority": {
+        ".json": 1300,
+        ".jsonl": 1
+      },
+      "routed-runtime": {
+        ".json": 10
+      },
+      "runtime-fit": {
+        ".json": 4
+      },
+      "runtime-guard": {
+        ".json": 16,
+        ".jsonl": 5
+      },
+      "score-cache": {
+        ".json": 13
+      },
+      "semantic-action-calibration": {
+        ".json": 1
+      },
+      "semantic-repair-20261105": {
+        ".json": 34416,
+        ".sqlite": 3,
+        ".jsonl.gz": 10
+      },
+      "semantics": {
+        ".json": 12,
+        ".jsonl": 1,
+        ".jsonl.gz": 1,
+        ".sqlite": 1
+      },
+      "sparse-classifier": {
+        ".json": 6,
+        ".jsonl.gz": 1
+      },
+      "supported-domain": {
+        ".json": 3811,
+        ".sqlite": 1,
+        ".jsonl.gz": 9
+      },
+      "systematic": {
+        ".json": 29,
+        ".jsonl": 1
+      },
+      "weight-space-20261103": {
+        ".json": 4
+      },
+      "window-readout": {
+        ".json": 4,
+        ".jsonl": 2
+      }
+    },
+    "other_worktrees": {
+      "ShellGuard": {
+        "table_files": 8,
+        "preliminary_roles": {
+          "local_only_input_projection_no_student_predictions": 4,
+          "model_cache_or_training_history_review_exclusion": 2,
+          "exclude_service_state": 2
+        }
+      },
+      "ShellGuard-bash-scratch": {
+        "table_files": 135,
+        "preliminary_roles": {
+          "source_record_or_mixed_observation_requires_adapter": 1,
+          "materialized_input_or_provenance_candidate": 72,
+          "model_cache_or_training_history_review_exclusion": 40,
+          "student_prediction_excluded_input_coverage_still_required": 15,
+          "sealed_identity_mechanical_only": 7
+        }
+      },
+      "ShellGuard-tokenizer-study": {
+        "table_files": 0,
+        "preliminary_roles": {}
+      },
+      "ShellGuard-dapt-pilot": {
+        "table_files": 6,
+        "preliminary_roles": {
+          "materialized_input_or_provenance_candidate": 5,
+          "sealed_identity_mechanical_only": 1
+        }
+      },
+      "ShellGuard-dapt-validation": {
+        "table_files": 1,
+        "preliminary_roles": {
+          "materialized_input_or_provenance_candidate": 1
+        }
+      }
+    },
+    "table_files": [
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v1/candidates.jsonl",
+        "bytes": 215384,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v1/rejected.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v1/requests.jsonl",
+        "bytes": 71136,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v1/responses.jsonl",
+        "bytes": 552765,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v1/scoring-errors.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v2/candidates.jsonl",
+        "bytes": 856616,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v2/rejected.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v2/requests.jsonl",
+        "bytes": 291366,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v2/responses.jsonl",
+        "bytes": 2216492,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/display-contrasts-v2/scoring-errors.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/candidates_all.jsonl",
+        "bytes": 38814,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/raw_requests_responses.jsonl",
+        "bytes": 223640,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/all_candidates.jsonl",
+        "bytes": 608709,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/errors.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/fn_malicious_low.jsonl",
+        "bytes": 342754,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/fp_benign_high.jsonl",
+        "bytes": 1546,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/paired_bypass.jsonl",
+        "bytes": 35645,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/raw_requests_responses.jsonl",
+        "bytes": 1414289,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/rejections.jsonl",
+        "bytes": 51883,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/tn_benign_low.jsonl",
+        "bytes": 56666,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/tp_malicious_high.jsonl",
+        "bytes": 207743,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage2/tree_sitter_audit.jsonl",
+        "bytes": 791356,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage3/contrast_rejections.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage3/contrast_rejections_v2.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage3/contrast_samples.jsonl",
+        "bytes": 842106,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/stage3/contrast_samples_v2.jsonl",
+        "bytes": 950856,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/generator/success_list.jsonl",
+        "bytes": 28573,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/candidates.jsonl",
+        "bytes": 109312,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/requests.jsonl",
+        "bytes": 51002,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/responses.jsonl",
+        "bytes": 596683,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/reviewed-selection-v2.jsonl",
+        "bytes": 67166,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/reviewed-selection.jsonl",
+        "bytes": 72604,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/success.jsonl",
+        "bytes": 115790,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/targeted/candidates.jsonl",
+        "bytes": 91393,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/targeted/paired.jsonl",
+        "bytes": 25145,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/targeted/requests.jsonl",
+        "bytes": 54012,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/primary/targeted/responses.jsonl",
+        "bytes": 594868,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-001/findings.jsonl",
+        "bytes": 93555,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-001/requests.jsonl",
+        "bytes": 21293,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-001/round-1.stdout.jsonl",
+        "bytes": 239773,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-001/round-2.stdout.jsonl",
+        "bytes": 239927,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-001/selected.jsonl",
+        "bytes": 72604,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-002/findings.jsonl",
+        "bytes": 87817,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-002/requests.jsonl",
+        "bytes": 21267,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-002/round-1.stdout.jsonl",
+        "bytes": 239166,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-002/round-2.stdout.jsonl",
+        "bytes": 239205,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/replay-002/selected.jsonl",
+        "bytes": 67166,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/scale-pilot/cases.jsonl",
+        "bytes": 11834,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/scale-pilot/requests.jsonl",
+        "bytes": 4100,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/scale-pilot/responses.jsonl",
+        "bytes": 39036,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-21000/candidates.jsonl",
+        "bytes": 21923282,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-21000/requests.jsonl",
+        "bytes": 6572288,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-21000/responses.jsonl",
+        "bytes": 26543246,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-21000/scoring-errors.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-balanced-pilot/candidates.jsonl",
+        "bytes": 93840,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-balanced-pilot/requests.jsonl",
+        "bytes": 28050,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-balanced-pilot/responses.jsonl",
+        "bytes": 113414,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-balanced-pilot/scoring-errors.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-diverse-840/candidates.jsonl",
+        "bytes": 846869,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-diverse-840/requests.jsonl",
+        "bytes": 234059,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-diverse-840/responses.jsonl",
+        "bytes": 1063512,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-diverse-840/scoring-errors.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-pilot/candidates.jsonl",
+        "bytes": 58501,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-pilot/requests.jsonl",
+        "bytes": 16621,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-pilot/responses.jsonl",
+        "bytes": 75770,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-inert-pilot/scoring-errors.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-obfuscation-6000/candidates.jsonl",
+        "bytes": 7059540,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-obfuscation-6000/requests.jsonl",
+        "bytes": 2045598,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-obfuscation-6000/responses.jsonl",
+        "bytes": 10093086,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-obfuscation-6000/scoring-errors.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-obfuscation-pilot/candidates.jsonl",
+        "bytes": 357690,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-obfuscation-pilot/requests.jsonl",
+        "bytes": 108444,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-obfuscation-pilot/responses.jsonl",
+        "bytes": 504472,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/adversarial-20261103/train-obfuscation-pilot/scoring-errors.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/augmented-readiness/static-observations.jsonl",
+        "bytes": 531330,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/binary-risk/annotations-before.jsonl.gz",
+        "bytes": 29892230,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/binary-risk/annotations-next.jsonl.gz",
+        "bytes": 35057245,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/binary-risk/labels.sqlite",
+        "bytes": 40198144,
+        "suffix": ".sqlite",
+        "preliminary_role": "queue_or_teacher_store_requires_schema_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/blind-review/fixtures/browser-export.jsonl",
+        "bytes": 1953,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/blind-review/fixtures/browser-revised-export.jsonl",
+        "bytes": 2937,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/cli-size/release/examples/input.jsonl",
+        "bytes": 227,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/cli-size/release/examples/output.jsonl",
+        "bytes": 2559,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/command-adversary-20261105/inputs.jsonl",
+        "bytes": 703541,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/command-adversary-20261105/scores/scores.jsonl",
+        "bytes": 240211,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/command-adversary-20261106/inputs.jsonl",
+        "bytes": 604584,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/command-adversary-20261106/responses.jsonl",
+        "bytes": 642622,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/coverage-supplement/queue.sqlite",
+        "bytes": 24301568,
+        "suffix": ".sqlite",
+        "preliminary_role": "queue_or_teacher_store_requires_schema_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/detection-improvement/audit/development-disagreements.private.jsonl",
+        "bytes": 95851,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/detection-improvement/audit/machine-reference.private.jsonl",
+        "bytes": 1241235,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/detection-improvement/fixtures/browser-fixture-export.jsonl",
+        "bytes": 979,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/evaluation/shellguard-bash-1m-v1.jsonl",
+        "bytes": 1152560,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/evaluation/shellguard-bash-refill-fp32-v1.jsonl",
+        "bytes": 562629,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/evaluation/shellguard-compact-2m-v1.jsonl",
+        "bytes": 1153878,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/evaluation/shellguard-compact-4m-v1.jsonl",
+        "bytes": 1155761,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/evaluation/shellguard-ettin-17m-v1.jsonl",
+        "bytes": 1158186,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/evaluation/shellguard-ettin-17m-v2.jsonl",
+        "bytes": 1157920,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/evaluation/shellguard-minilm-30m-v1.jsonl",
+        "bytes": 1159933,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/execution-view-independent-review-20261106/natural22.private.jsonl",
+        "bytes": 40564,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/history-scan/predictions.private.jsonl",
+        "bytes": 519008,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/adaptive-synthetic-holdout.jsonl",
+        "bytes": 98532,
+        "suffix": ".jsonl",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/evaluation-once/release-cli-raw.jsonl",
+        "bytes": 100126,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/evaluation-once/scores.jsonl",
+        "bytes": 17996,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/external-source/evaluation/scores.jsonl",
+        "bytes": 127822,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/external-source/safe-bash-frozen.jsonl",
+        "bytes": 128306,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/external-source/test.parquet",
+        "bytes": 199050,
+        "suffix": ".parquet",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/generator/candidates.jsonl",
+        "bytes": 277009,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/generator/candidates_v2.jsonl",
+        "bytes": 333339,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/generator/candidates_v3.jsonl",
+        "bytes": 333459,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/generator/holdout_frozen_data_exfil_email.jsonl",
+        "bytes": 21141,
+        "suffix": ".jsonl",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/generator/rejections.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/improvement-20261103/train-augmentation.jsonl.gz",
+        "bytes": 2501938,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/inference-cli/release/examples/input.jsonl",
+        "bytes": 227,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/inference-cli/release/examples/output.jsonl",
+        "bytes": 2549,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/int8-continuation/preserved/development.jsonl.gz",
+        "bytes": 308351,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/int8-validation/development.jsonl.gz",
+        "bytes": 308351,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-bash-1m-v1-trial0/events.jsonl",
+        "bytes": 39697,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-bash-1m-v1-trial1/events.jsonl",
+        "bytes": 39666,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-bash-1m-v1-trial2/events.jsonl",
+        "bytes": 39685,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-bash-refill-fp32-v1-trial0/events.jsonl",
+        "bytes": 39845,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-bash-refill-fp32-v1-trial1/events.jsonl",
+        "bytes": 39829,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-bash-refill-fp32-v1-trial2/events.jsonl",
+        "bytes": 39827,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-compact-2m-v1-trial0/events.jsonl",
+        "bytes": 39793,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-compact-2m-v1-trial1/events.jsonl",
+        "bytes": 39771,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-compact-2m-v1-trial2/events.jsonl",
+        "bytes": 39783,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-compact-4m-v1-trial0/events.jsonl",
+        "bytes": 39795,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-compact-4m-v1-trial1/events.jsonl",
+        "bytes": 39774,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-compact-4m-v1-trial2/events.jsonl",
+        "bytes": 39778,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-ettin-17m-v1-trial0/events.jsonl",
+        "bytes": 39851,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-ettin-17m-v1-trial1/events.jsonl",
+        "bytes": 39855,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-ettin-17m-v1-trial2/events.jsonl",
+        "bytes": 39849,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-ettin-17m-v2-trial0/events.jsonl",
+        "bytes": 39851,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-ettin-17m-v2-trial1/events.jsonl",
+        "bytes": 39852,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-ettin-17m-v2-trial2/events.jsonl",
+        "bytes": 39850,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-minilm-30m-v1-trial0/events.jsonl",
+        "bytes": 40158,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-minilm-30m-v1-trial1/events.jsonl",
+        "bytes": 40156,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/performance/shellguard-minilm-30m-v1-trial2/events.jsonl",
+        "bytes": 40163,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/accepted-train-candidates.jsonl",
+        "bytes": 61018,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/compact-comparison/records.jsonl",
+        "bytes": 13242535,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/compact-comparison/requests.jsonl",
+        "bytes": 1980273,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/compact-comparison/shellguard-compact-2m-binary-risk-v1/scores.jsonl",
+        "bytes": 1730347,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/compact-comparison/shellguard-compact-4m-binary-risk-v1/scores.jsonl",
+        "bytes": 1732185,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/compact-comparison/strict-diagnostics/requests.jsonl",
+        "bytes": 667433,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/compact-comparison/strict-diagnostics/responses.jsonl",
+        "bytes": 597557,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/diagnostic-catalog.jsonl",
+        "bytes": 988973,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/distro-shell-r0/candidates.jsonl",
+        "bytes": 830903,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/distro-shell-r0/inventory.jsonl",
+        "bytes": 1627539,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/distro-shell-r1/candidates.jsonl",
+        "bytes": 835166,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/distro-shell-r1/inventory.jsonl",
+        "bytes": 1678359,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/distro-shell-r1/review-selection.jsonl",
+        "bytes": 90087,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/distro-shell-r2/candidates.jsonl",
+        "bytes": 874978,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/distro-shell-r2/inventory.jsonl",
+        "bytes": 1678359,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/distro-shell-r2/review-selection.jsonl",
+        "bytes": 94626,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/distro-shell-review/reviews.jsonl",
+        "bytes": 25100,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/execution-view-study/records.jsonl",
+        "bytes": 7287112,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/execution-view-study/scores/record-scores.jsonl",
+        "bytes": 11862966,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/execution-view-study/scores/responses.jsonl",
+        "bytes": 3706985,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/filter-semantics-audit/fixtures.jsonl",
+        "bytes": 7028,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/generator/candidates.jsonl",
+        "bytes": 48058,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/literal-action-consumer/train.jsonl.gz",
+        "bytes": 632998,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/literal-filter-action-consumer/train.jsonl.gz",
+        "bytes": 650796,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/native-teacher-pilot-r0/requests.jsonl",
+        "bytes": 415604,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/native-teacher-pilot-r1/requests.jsonl",
+        "bytes": 415604,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/native-teacher-pilot-r2/requests.jsonl",
+        "bytes": 415604,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/position-generator/roots.jsonl",
+        "bytes": 4738,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/position-generator/variants.jsonl",
+        "bytes": 90810,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/position-risk-study/scores.jsonl",
+        "bytes": 90786,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/routed-teacher-pilot/requests.jsonl",
+        "bytes": 20178441,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r0/server-0/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r0/server-1/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r0/server-2/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r0/server-3/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r0/server-4/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r0/server-5/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r0/server-6/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r0/server-7/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r1/server-0/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r1/server-1/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r1/server-2/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r1/server-3/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r1/server-4/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r1/server-5/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r1/server-6/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-api-bench-r1/server-7/reviews.sqlite",
+        "bytes": 65536,
+        "suffix": ".sqlite",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-evidence-fixtures/fixtures-v2.jsonl",
+        "bytes": 8861,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/runtime-evidence-fixtures/fixtures.jsonl",
+        "bytes": 8696,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/roots.jsonl",
+        "bytes": 41844,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/command_substitution.jsonl",
+        "bytes": 3443,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/conditional_control_flow.jsonl",
+        "bytes": 3763,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/exec_argv_boundaries.jsonl",
+        "bytes": 3373,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/functions_and_delayed_execution.jsonl",
+        "bytes": 3505,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/heredoc_and_herestring.jsonl",
+        "bytes": 3536,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/interpreters_and_eval.jsonl",
+        "bytes": 3300,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/nested_languages.jsonl",
+        "bytes": 3714,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/pipelines_and_consumers.jsonl",
+        "bytes": 3485,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/quoting_and_comments.jsonl",
+        "bytes": 3512,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/redirection_side_effects.jsonl",
+        "bytes": 3441,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/variables_and_indirect_calls.jsonl",
+        "bytes": 3509,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/generator/shards/wrapper_tools.jsonl",
+        "bytes": 3263,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/roots.jsonl",
+        "bytes": 65839,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/command_substitution.jsonl",
+        "bytes": 5641,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/conditional_control_flow.jsonl",
+        "bytes": 5446,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/exec_argv_boundaries.jsonl",
+        "bytes": 5397,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/functions_and_delayed_execution.jsonl",
+        "bytes": 5490,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/heredoc_and_herestring.jsonl",
+        "bytes": 5886,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/interpreters_and_eval.jsonl",
+        "bytes": 5527,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/nested_languages.jsonl",
+        "bytes": 5450,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/pipelines_and_consumers.jsonl",
+        "bytes": 5660,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/quoting_and_comments.jsonl",
+        "bytes": 4993,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/redirection_side_effects.jsonl",
+        "bytes": 5711,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/variables_and_indirect_calls.jsonl",
+        "bytes": 5679,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long-generator/shards/wrapper_tools.jsonl",
+        "bytes": 4959,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long48/dataset/development.jsonl.gz",
+        "bytes": 79518,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long48/dataset/train.jsonl.gz",
+        "bytes": 227392,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/long48/inputs.jsonl",
+        "bytes": 960262,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/roots72/dataset/development.jsonl.gz",
+        "bytes": 128999,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/roots72/dataset/train.jsonl.gz",
+        "bytes": 260741,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/roots72/inputs.jsonl",
+        "bytes": 841120,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/seed24/dataset/train.jsonl.gz",
+        "bytes": 103226,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/strict-pairs/seed24/inputs.jsonl",
+        "bytes": 198616,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/teacher-facts-pilot/requests.jsonl",
+        "bytes": 18550553,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/window-risk-study-r1/failed-preflight-cli-response.jsonl",
+        "bytes": 2911,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/window-risk-study-r1/records.jsonl",
+        "bytes": 13242535,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/window-risk-study-r1/requests.jsonl",
+        "bytes": 1980273,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/window-risk-study-r2/preflight-cli-response.jsonl",
+        "bytes": 3778,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/window-risk-study-r2/records.jsonl",
+        "bytes": 13242535,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/window-risk-study-r2/requests.jsonl",
+        "bytes": 1980273,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/window-risk-study-r2/scores.jsonl",
+        "bytes": 4487248,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/window-risk-study/records.jsonl",
+        "bytes": 13242535,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-readiness-20261106/window-risk-study/requests.jsonl",
+        "bytes": 1980273,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-workflow/calibration/empty.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-workflow/exec-shadow/bounded_20ms.jsonl",
+        "bytes": 346713,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-workflow/exec-shadow/diagnostic_1000ms.jsonl",
+        "bytes": 469691,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/production-workflow/routed-shadow/events.jsonl",
+        "bytes": 436845,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/risk-priority/audit/review.private.jsonl",
+        "bytes": 1472690,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/runtime-guard/local-exec/capture-errors.jsonl",
+        "bytes": 1037,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/runtime-guard/local-exec/events.jsonl",
+        "bytes": 252518,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/runtime-guard/local-exec/inputs.jsonl",
+        "bytes": 80406,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/runtime-guard/local-exec/manifest.jsonl",
+        "bytes": 877,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/runtime-guard/local-exec/review-tasks.jsonl",
+        "bytes": 168389,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/consumer/confirmation.jsonl.gz",
+        "bytes": 759289,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/consumer/development.jsonl.gz",
+        "bytes": 655848,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/consumer/train.jsonl.gz",
+        "bytes": 1929089,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/contrast-topup/queue.sqlite",
+        "bytes": 8208384,
+        "suffix": ".sqlite",
+        "preliminary_role": "queue_or_teacher_store_requires_schema_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/data/confirmation.jsonl.gz",
+        "bytes": 1112502,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/data/development.jsonl.gz",
+        "bytes": 950286,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/data/train.jsonl.gz",
+        "bytes": 2720872,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/dataset/data/confirmation.jsonl.gz",
+        "bytes": 1112502,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/dataset/data/development.jsonl.gz",
+        "bytes": 950286,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/dataset/data/train.jsonl.gz",
+        "bytes": 2720872,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/preflight/training-smoke.jsonl.gz",
+        "bytes": 6749,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/queue-broad-pilot.sqlite",
+        "bytes": 11988992,
+        "suffix": ".sqlite",
+        "preliminary_role": "queue_or_teacher_store_requires_schema_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/queue.sqlite",
+        "bytes": 34549760,
+        "suffix": ".sqlite",
+        "preliminary_role": "queue_or_teacher_store_requires_schema_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantics/cases.jsonl.gz",
+        "bytes": 211054,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantics/teacher-observations.jsonl",
+        "bytes": 8759389,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantics/teacher.sqlite",
+        "bytes": 12890112,
+        "suffix": ".sqlite",
+        "preliminary_role": "queue_or_teacher_store_requires_schema_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/sparse-classifier/rows.jsonl.gz",
+        "bytes": 8685503,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/consumer/confirmation.jsonl.gz",
+        "bytes": 64991,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/consumer/train.jsonl.gz",
+        "bytes": 278994,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/consumer/validation.jsonl.gz",
+        "bytes": 60453,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/data/confirmation.jsonl.gz",
+        "bytes": 103933,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/data/train.jsonl.gz",
+        "bytes": 428180,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/data/validation.jsonl.gz",
+        "bytes": 92855,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/hf/data/test.jsonl.gz",
+        "bytes": 103933,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/hf/data/train.jsonl.gz",
+        "bytes": 428180,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/hf/data/validation.jsonl.gz",
+        "bytes": 92855,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/queue.sqlite",
+        "bytes": 8028160,
+        "suffix": ".sqlite",
+        "preliminary_role": "queue_or_teacher_store_requires_schema_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/systematic/audit/review-queue.private.jsonl",
+        "bytes": 1573929,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/window-readout/admission-responses.private.jsonl",
+        "bytes": 263395,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/window-readout/long-machine-reference.private.jsonl",
+        "bytes": 16324,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard/.runtime/scheduled-task-scan-20261031T111854+0800/pass1/predictions.jsonl",
+        "bytes": 121308,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard/.runtime/scheduled-task-scan-20261031T111854+0800/pass1/results.csv",
+        "bytes": 19336,
+        "suffix": ".csv",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard/.runtime/scheduled-task-scan-20261031T111854+0800/predictions.jsonl",
+        "bytes": 150591,
+        "suffix": ".jsonl",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard/.runtime/scheduled-task-scan-20261031T111854+0800/results.csv",
+        "bytes": 24834,
+        "suffix": ".csv",
+        "preliminary_role": "local_only_input_projection_no_student_predictions"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard/.runtime/tokenizer-long-ab-20261019/returns/pilot/attempt-1/output/pilot/runs/A-20261017/metrics.jsonl",
+        "bytes": 15568801,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard/.runtime/tokenizer-long-ab-20261019/returns/pilot/attempt-1/output/pilot/runs/B-20261017/metrics.jsonl",
+        "bytes": 15568275,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard/.runtime/tokenizer-long-ab-20261019/runner-ssh.jsonl",
+        "bytes": 5886,
+        "suffix": ".jsonl",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard/.runtime/tokenizer-long-ab-20261019/transport-recovery.jsonl",
+        "bytes": 5875,
+        "suffix": ".jsonl",
+        "preliminary_role": "exclude_service_state"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-cpu-acceptance-owner-v2/host-load-observations.jsonl",
+        "bytes": 406,
+        "suffix": ".jsonl",
+        "preliminary_role": "source_record_or_mixed_observation_requires_adapter"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-cpu-probe-v1/workload/inputs.jsonl",
+        "bytes": 226064,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-e2-stage-v1/cache-2048/index.jsonl",
+        "bytes": 13843403,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-e2-stage-v1/cache-4096/index.jsonl",
+        "bytes": 12798219,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-e2-stage-v1/cache-8192/index.jsonl",
+        "bytes": 12105582,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-final-regression-v1/public-predictions.jsonl",
+        "bytes": 7350495,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v1/assets/cache-2048/excluded.jsonl",
+        "bytes": 1130939,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v1/assets/cache-2048/heldout.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v1/assets/cache-2048/index.jsonl",
+        "bytes": 23057503,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v1/assets/cache-4096/excluded.jsonl",
+        "bytes": 1130939,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v1/assets/cache-4096/heldout.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v1/assets/cache-4096/index.jsonl",
+        "bytes": 21301123,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v1/assets/cache-8192/excluded.jsonl",
+        "bytes": 1130939,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v1/assets/cache-8192/heldout.jsonl",
+        "bytes": 0,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v1/assets/cache-8192/index.jsonl",
+        "bytes": 20128719,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v2/assets/cache-2048/excluded.jsonl",
+        "bytes": 7455962,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v2/assets/cache-2048/heldout.jsonl",
+        "bytes": 45834572,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v2/assets/cache-2048/index.jsonl",
+        "bytes": 142585755,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v2/assets/cache-4096/excluded.jsonl",
+        "bytes": 7455962,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v2/assets/cache-4096/heldout.jsonl",
+        "bytes": 45834572,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v2/assets/cache-4096/index.jsonl",
+        "bytes": 131908517,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v2/assets/cache-8192/excluded.jsonl",
+        "bytes": 7455962,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v2/assets/cache-8192/heldout.jsonl",
+        "bytes": 45834572,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-cache-v2/assets/cache-8192/index.jsonl",
+        "bytes": 124783525,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-lexical-v1/workload/scripts.jsonl",
+        "bytes": 1498659,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-parallel-gpu-v1/package/input/assets/control-train-2048.jsonl.gz",
+        "bytes": 4065902,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-parallel-gpu-v1/package/input/assets/development-2048.jsonl.gz",
+        "bytes": 307553,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-parallel-gpu-v1/package/input/assets/refill-train-2048.jsonl.gz",
+        "bytes": 5820923,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/control-train-2048.jsonl.gz",
+        "bytes": 4065902,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/control-train-4096.jsonl.gz",
+        "bytes": 3980588,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/development-2048.jsonl.gz",
+        "bytes": 307553,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/development-4096.jsonl.gz",
+        "bytes": 301713,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/holdout-2048.jsonl.gz",
+        "bytes": 182321,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/holdout-4096.jsonl.gz",
+        "bytes": 179109,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/refill-train-2048.jsonl.gz",
+        "bytes": 5820923,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/refill-train-4096.jsonl.gz",
+        "bytes": 5703351,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/official-train.parquet",
+        "bytes": 2065036,
+        "suffix": ".parquet",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/small-2k-structure-control-s20261024/public-predictions.jsonl",
+        "bytes": 7002338,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/small-2k-structure-control-s20261025/public-predictions.jsonl",
+        "bytes": 7018273,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/small-2k-structure-control-s20261026/public-predictions.jsonl",
+        "bytes": 7020365,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/small-2k-structure-refill-s20261024/public-predictions.jsonl",
+        "bytes": 7025922,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/small-2k-structure-refill-s20261025/public-predictions.jsonl",
+        "bytes": 7040345,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/small-2k-structure-refill-s20261026/public-predictions.jsonl",
+        "bytes": 7027114,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/tiny-4k-mlm-control-s20261024/public-predictions.jsonl",
+        "bytes": 7013296,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/tiny-4k-mlm-control-s20261025/public-predictions.jsonl",
+        "bytes": 6982756,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/tiny-4k-mlm-control-s20261026/public-predictions.jsonl",
+        "bytes": 6998527,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/tiny-4k-mlm-refill-s20261024/public-predictions.jsonl",
+        "bytes": 7031230,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/tiny-4k-mlm-refill-s20261025/public-predictions.jsonl",
+        "bytes": 7005500,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/processed/tiny-4k-mlm-refill-s20261026/public-predictions.jsonl",
+        "bytes": 6992574,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/sources.jsonl",
+        "bytes": 11139764,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-converge-launch-v2/collected/.runtime/bash-scratch-rust-v1/experiment/converge-v1/small-2k-structure/training/history.jsonl",
+        "bytes": 95173,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-converge-resume-v6/collected/.runtime/bash-scratch-rust-v1/experiment/converge-recovery-v4/small-2k-structure/training/history.jsonl",
+        "bytes": 99594,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-full-pretrain-recovery-v1/collected/.runtime/bash-scratch-rust-v1/experiment/full-pretrain-v1/small-2k/history.jsonl",
+        "bytes": 391259,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-full-pretrain-recovery-v1/collected/.runtime/bash-scratch-rust-v1/experiment/full-pretrain-v1/tiny-4k/history.jsonl",
+        "bytes": 362345,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-result-recovery-v1/collected/.runtime/bash-scratch-rust-v1/experiment/converge-recovery-v5/small-2k-mlm/training/history.jsonl",
+        "bytes": 8301418,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-result-recovery-v1/collected/.runtime/bash-scratch-rust-v1/experiment/converge-recovery-v5/small-2k-role/training/history.jsonl",
+        "bytes": 7886851,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-result-recovery-v1/collected/.runtime/bash-scratch-rust-v1/experiment/converge-recovery-v5/small-2k-structure/training/history.jsonl",
+        "bytes": 6254581,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-result-recovery-v1/collected/.runtime/bash-scratch-rust-v1/experiment/converge-recovery-v5/tiny-4k-mlm/training/history.jsonl",
+        "bytes": 4595768,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-result-recovery-v1/collected/.runtime/bash-scratch-rust-v1/experiment/converge-recovery-v5/tiny-4k-role/training/history.jsonl",
+        "bytes": 7552609,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/cloud-result-recovery-v1/collected/.runtime/bash-scratch-rust-v1/experiment/converge-recovery-v5/tiny-4k-structure/training/history.jsonl",
+        "bytes": 6189353,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/assets/cache-2048/excluded.jsonl",
+        "bytes": 7455962,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/assets/cache-2048/heldout.jsonl",
+        "bytes": 45834572,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/assets/cache-2048/index.jsonl",
+        "bytes": 142585755,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/assets/cache-4096/excluded.jsonl",
+        "bytes": 7455962,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/assets/cache-4096/heldout.jsonl",
+        "bytes": 45834572,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/assets/cache-4096/index.jsonl",
+        "bytes": 131908517,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/assets/cache-8192/excluded.jsonl",
+        "bytes": 7455962,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/assets/cache-8192/heldout.jsonl",
+        "bytes": 45834572,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/assets/cache-8192/index.jsonl",
+        "bytes": 124783525,
+        "suffix": ".jsonl",
+        "preliminary_role": "model_cache_or_training_history_review_exclusion"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/isolation/candidates.jsonl",
+        "bytes": 70370080,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-bounded-r1/view/train.jsonl",
+        "bytes": 814,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-bounded-r1/workload-inputs.jsonl",
+        "bytes": 814,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-bounded-r1/workload/inputs.jsonl",
+        "bytes": 1294,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r1/view/train.jsonl",
+        "bytes": 1006,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r2/view/train.jsonl",
+        "bytes": 814,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r2/workload-inputs.jsonl",
+        "bytes": 814,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r2/workload/inputs.jsonl",
+        "bytes": 1294,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r3/view/train.jsonl",
+        "bytes": 814,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r3/workload-inputs.jsonl",
+        "bytes": 814,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r3/workload/inputs.jsonl",
+        "bytes": 1294,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r4/view/train.jsonl",
+        "bytes": 814,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r4/workload-inputs.jsonl",
+        "bytes": 814,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-r4/workload/inputs.jsonl",
+        "bytes": 1294,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-stage2-v1/assets/text-view/train.jsonl",
+        "bytes": 364037136,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-stage2-v2/text-view/train.jsonl",
+        "bytes": 364037136,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/assignment.jsonl",
+        "bytes": 6014262,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/development-2048.jsonl.gz",
+        "bytes": 101527,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/development-4096.jsonl.gz",
+        "bytes": 99525,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/test-2048.jsonl.gz",
+        "bytes": 105465,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/test-4096.jsonl.gz",
+        "bytes": 103718,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/train-2048.jsonl.gz",
+        "bytes": 4044982,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/train-4096.jsonl.gz",
+        "bytes": 3959619,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-final-v2/workload/inputs.jsonl",
+        "bytes": 226520,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/assets/assignment.jsonl",
+        "bytes": 7693733,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/assets/development-2048.jsonl.gz",
+        "bytes": 104146,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/assets/development-4096.jsonl.gz",
+        "bytes": 102003,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/assets/effective-targets-provenance.jsonl",
+        "bytes": 43280248,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/assets/test-2048.jsonl.gz",
+        "bytes": 108188,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/assets/test-4096.jsonl.gz",
+        "bytes": 106314,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/assets/train-2048.jsonl.gz",
+        "bytes": 120385,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/assets/train-4096.jsonl.gz",
+        "bytes": 117862,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/custom-workload-preview/inputs.jsonl",
+        "bytes": 226520,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v2/assets/development-2048.jsonl.gz",
+        "bytes": 101527,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v2/assets/development-4096.jsonl.gz",
+        "bytes": 99525,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v2/assets/train-2048.jsonl.gz",
+        "bytes": 4044982,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v2/assets/train-4096.jsonl.gz",
+        "bytes": 3959619,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v3/assets/development-2048.jsonl.gz",
+        "bytes": 101527,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v3/assets/development-4096.jsonl.gz",
+        "bytes": 99525,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v3/assets/train-2048.jsonl.gz",
+        "bytes": 4044982,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v3/assets/train-4096.jsonl.gz",
+        "bytes": 3959619,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v4/assets/development-2048.jsonl.gz",
+        "bytes": 101527,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v4/assets/development-4096.jsonl.gz",
+        "bytes": 99525,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v4/assets/train-2048.jsonl.gz",
+        "bytes": 4044982,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v4/assets/train-4096.jsonl.gz",
+        "bytes": 3959619,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v5/assets/development-2048.jsonl.gz",
+        "bytes": 101527,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v5/assets/development-4096.jsonl.gz",
+        "bytes": 99525,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v5/assets/train-2048.jsonl.gz",
+        "bytes": 4044982,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery-v5/assets/train-4096.jsonl.gz",
+        "bytes": 3959619,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery/assets/development-2048.jsonl.gz",
+        "bytes": 101527,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery/assets/development-4096.jsonl.gz",
+        "bytes": 99525,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery/assets/train-2048.jsonl.gz",
+        "bytes": 4044982,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/delivery/assets/train-4096.jsonl.gz",
+        "bytes": 3959619,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/snapshot/stage3/data/stage3.jsonl.gz",
+        "bytes": 15757410,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/snapshot/stage3/quality/quality-masks.jsonl.gz",
+        "bytes": 3123063,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/snapshot/stage3/sources/original.jsonl.gz",
+        "bytes": 8113376,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/snapshot/stage3/sources/supplement-continuous.jsonl.gz",
+        "bytes": 11359503,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-v1/snapshot/stage3/sources/supplement-refined.jsonl.gz",
+        "bytes": 286725,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-shellrisk-bench-v1/small-2k-structure/predictions.jsonl",
+        "bytes": 7067300,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-shellrisk-bench-v1/test.parquet",
+        "bytes": 517879,
+        "suffix": ".parquet",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-shellrisk-bench-v1/tiny-4k-mlm/predictions.jsonl",
+        "bytes": 7070916,
+        "suffix": ".jsonl",
+        "preliminary_role": "student_prediction_excluded_input_coverage_still_required"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-silver-pilot-v1/assets/assignment.jsonl",
+        "bytes": 6304720,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-silver-pilot-v1/assets/cached-2048.jsonl.gz",
+        "bytes": 279288,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-silver-pilot-v1/assets/cached-4096.jsonl.gz",
+        "bytes": 273294,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-silver-pilot-v1/assets/cached-8192.jsonl.gz",
+        "bytes": 268692,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-silver-pilot-v1/snapshot/view.jsonl",
+        "bytes": 95398051,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-dapt-pilot/datasets/pilot/audit-200.jsonl",
+        "bytes": 128383,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-dapt-pilot/datasets/pilot/data/test.jsonl.gz",
+        "bytes": 61548,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "sealed_identity_mechanical_only"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-dapt-pilot/datasets/pilot/data/train.jsonl.gz",
+        "bytes": 4227836,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-dapt-pilot/datasets/pilot/data/validation.jsonl.gz",
+        "bytes": 543831,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-dapt-pilot/raw/train.jsonl.gz",
+        "bytes": 17398421,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-dapt-pilot/raw/validation.jsonl.gz",
+        "bytes": 2182564,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-dapt-validation/sample-texts.jsonl",
+        "bytes": 195315,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      }
+    ],
+    "table_inventory_sha256": "fe9ac4fb56f9ff1da0d46458d961fcef4be49500e3a236ec80244e562604e5ab",
+    "queue_schema_inventory": [
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/binary-risk/labels.sqlite",
+        "schema_only": true,
+        "table_columns": {
+          "meta": [
+            "key",
+            "value"
+          ],
+          "jobs": [
+            "id",
+            "input_sha256",
+            "pilot",
+            "status",
+            "result"
+          ]
+        },
+        "wal_present": true,
+        "wal_bytes": 0
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/supported-domain/queue.sqlite",
+        "schema_only": true,
+        "table_columns": {
+          "meta": [
+            "key",
+            "value"
+          ],
+          "generation": [
+            "id",
+            "phase",
+            "job",
+            "status",
+            "result"
+          ],
+          "families": [
+            "key",
+            "signature",
+            "split",
+            "recipe"
+          ],
+          "candidates": [
+            "id",
+            "family_key",
+            "split",
+            "row",
+            "status",
+            "result"
+          ],
+          "generation_history": [
+            "id",
+            "protocol_identity",
+            "result"
+          ]
+        },
+        "wal_present": true,
+        "wal_bytes": 0
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantics/teacher.sqlite",
+        "schema_only": true,
+        "table_columns": {
+          "jobs": [
+            "id",
+            "status",
+            "result"
+          ],
+          "meta": [
+            "key",
+            "value"
+          ]
+        },
+        "wal_present": false,
+        "wal_bytes": null
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/coverage-supplement/queue.sqlite",
+        "schema_only": true,
+        "table_columns": {
+          "meta": [
+            "key",
+            "value"
+          ],
+          "generation": [
+            "id",
+            "phase",
+            "topic",
+            "job",
+            "status",
+            "result"
+          ],
+          "families": [
+            "key",
+            "signature",
+            "group_id",
+            "topic"
+          ],
+          "candidates": [
+            "id",
+            "family_key",
+            "topic",
+            "row",
+            "status",
+            "result"
+          ],
+          "processing_events": [
+            "event"
+          ]
+        },
+        "wal_present": false,
+        "wal_bytes": null
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/queue.sqlite",
+        "schema_only": true,
+        "table_columns": {
+          "jobs": [
+            "id",
+            "category",
+            "split",
+            "status",
+            "error"
+          ],
+          "families": [
+            "id",
+            "job",
+            "signature",
+            "split"
+          ],
+          "cases": [
+            "id",
+            "family",
+            "split",
+            "input",
+            "consumer",
+            "evidence",
+            "status",
+            "result"
+          ]
+        },
+        "wal_present": true,
+        "wal_bytes": 0
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/queue-broad-pilot.sqlite",
+        "schema_only": true,
+        "table_columns": {
+          "jobs": [
+            "id",
+            "category",
+            "split",
+            "status",
+            "error"
+          ],
+          "families": [
+            "id",
+            "job",
+            "signature",
+            "split"
+          ],
+          "cases": [
+            "id",
+            "family",
+            "split",
+            "input",
+            "consumer",
+            "evidence",
+            "status",
+            "result"
+          ]
+        },
+        "wal_present": false,
+        "wal_bytes": null
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/semantic-repair-20261105/contrast-topup/queue.sqlite",
+        "schema_only": true,
+        "table_columns": {
+          "jobs": [
+            "id",
+            "category",
+            "split",
+            "status",
+            "error"
+          ],
+          "families": [
+            "id",
+            "job",
+            "signature",
+            "split"
+          ],
+          "cases": [
+            "id",
+            "family",
+            "split",
+            "input",
+            "consumer",
+            "evidence",
+            "status",
+            "result"
+          ]
+        },
+        "wal_present": true,
+        "wal_bytes": 0
+      }
+    ],
+    "existing_manifest_sha256": {
+      "stage2/manifest.json": {
+        "sha256": "bfd2f168fac4937fc1ed39582e9fdc7cfde965a53d0ddf669e4b28076ebd144c",
+        "schema": "shellguard-text-v2"
+      },
+      "stage2/reference/manifest.json": {
+        "sha256": "335149bee3e6d8befa9f65dd9d2ffb46b0b285f9ce8d21e85b819725f09ae9db",
+        "schema": "shellguard-general-reference-v1"
+      },
+      "stage3/manifest.json": {
+        "sha256": "90adff81f8637e7eccf3b512f154d642eacb11b3d91ddf222bf900eb0c06b379",
+        "schema": "shellguard-stage3-observations-v1"
+      },
+      "stage3/reference/manifest.json": {
+        "sha256": "17567da6421786d2470c3fb9b5d5d62e349fb5a41d27f249ada2b9f1f21996b7",
+        "schema": "shellguard-reference-v1"
+      },
+      "stage3/reference/coverage_supplement/manifest.json": {
+        "sha256": "57026560f9b1b6b17f6ec0e0c3d6c88025b052ab8852262654796fdc96dad0d0",
+        "schema": "shellguard-coverage-supplement-v1"
+      },
+      "stage3/reference/semantic_contrasts/manifest.json": {
+        "sha256": "e8f342fa06785b1f4e38dc8a68d45ed92609cb99ef8c3203b2d8b157270be277",
+        "schema": "shellguard-semantic-reference-v1"
+      }
+    },
+    "registered_reference_origins": [
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/official-train.parquet",
+        "registered_sha256": "88b2bf56ffba81afe396cf2f1f27b3884dcdf76d588275c44cf9e9a6677fe4af",
+        "origin_exists": true,
+        "bytes": 2065036,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/sources.jsonl",
+        "registered_sha256": "b1eae949906e2ecbc10bb4c34b42448e6a5530f96da018b9a32da80137d21587",
+        "origin_exists": true,
+        "bytes": 11139764,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "sources",
+        "path": "/home/a/Works/ShellGuard-modern-encoders/.runtime/shellrisk-v1/test.jsonl",
+        "registered_sha256": "85f61f86f82c6689f534d7df870e7d5499d500a135209d730bd2293dfe6f0c31",
+        "origin_exists": false,
+        "bytes": null,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "sources",
+        "path": "/home/a/Works/ShellGuard-modern-encoders/.runtime/private-risk-v1/upstream/internal/guard/riskclassifier/testdata/golden.jsonl",
+        "registered_sha256": "dfa7c302fca69745168961bbca69c194c3b9051abac7a599040415af71ea1b3e",
+        "origin_exists": false,
+        "bytes": null,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-smoke-bounded-r1/workload-inputs.jsonl",
+        "registered_sha256": "aa56b9f067cd6f098bd8df89cba03184bbe5b3f339447509b78cb4a01daeee61",
+        "origin_exists": true,
+        "bytes": 814,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-scratch-rust-v1/offline-root/.runtime/bash-scratch-rust-v1/isolation/candidates.jsonl",
+        "registered_sha256": "0aee324e6b50443e10f15b39d296e3e775a2411af395b3782dd542a79019b283",
+        "origin_exists": true,
+        "bytes": 70370080,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "engineering_sources",
+        "path": "/home/a/Works/ShellGuard-modern-encoders/.runtime/language-pipeline-engineering-v1/bash.jsonl",
+        "registered_sha256": "eb98aa0c5f9cff4bc66854396cd7eea58a20729b1687120d7cd503b05f4c82d0",
+        "origin_exists": false,
+        "bytes": null,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "engineering_sources",
+        "path": "/home/a/Works/ShellGuard-modern-encoders/.runtime/language-pipeline-engineering-v1/cmd.jsonl",
+        "registered_sha256": "705c543fcddd556e7d13558a1e23bc243369b73672ec000f35e741831c82cee4",
+        "origin_exists": false,
+        "bytes": null,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "engineering_sources",
+        "path": "/home/a/Works/ShellGuard-modern-encoders/.runtime/language-pipeline-engineering-v1/powershell.jsonl",
+        "registered_sha256": "ad91bc56dd145e5683af4f38dacb3826b1aea5225bea406d4898701a6acd97ca",
+        "origin_exists": false,
+        "bytes": null,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "bash_protocol_sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/train-2048.jsonl.gz",
+        "registered_sha256": "bf4bcea41d3fb80154ed7d126e9a22d93f4df4ab08ad4836d5b26a085b291606",
+        "origin_exists": true,
+        "bytes": 4044982,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "bash_protocol_sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/development-2048.jsonl.gz",
+        "registered_sha256": "e171fa5ea03d51a00da7cef689f517f0916435a18f37fee341d0fbc8b147a16e",
+        "origin_exists": true,
+        "bytes": 101527,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "bash_protocol_sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-data-v2/assets/test-2048.jsonl.gz",
+        "registered_sha256": "8f24850d5d7c5b53e5d31e0aa59e3a2002e146b8410b6840159a16c3f27798db",
+        "origin_exists": true,
+        "bytes": 105465,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "bash_protocol_sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/control-train-2048.jsonl.gz",
+        "registered_sha256": "310d1db3902491736df9995e3f9cd5dbf02b624a4626bbab22c84e28ab966920",
+        "origin_exists": true,
+        "bytes": 4065902,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "bash_protocol_sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/refill-train-2048.jsonl.gz",
+        "registered_sha256": "7f97d834d4d8410ae4c721507dd2ce912a7c9078939b562af4210119491fd25e",
+        "origin_exists": true,
+        "bytes": 5820923,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "bash_protocol_sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/development-2048.jsonl.gz",
+        "registered_sha256": "2413ee81c8ef92d0cd4b0fc048de09e0ca3761f70f3653603448199602f99198",
+        "origin_exists": true,
+        "bytes": 307553,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "bash_protocol_sources",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-risk-refill-v1/assets/holdout-2048.jsonl.gz",
+        "registered_sha256": "33035b9546142fdaddc4155fae79fb3b46c02a005370c062506d0b32883ce878",
+        "origin_exists": true,
+        "bytes": 182321,
+        "interpretation": "已登记来源；旧路径不存在不等于现有归档缺失"
+      },
+      {
+        "manifest": "stage3/reference/manifest.json",
+        "field": "bash_workload_source",
+        "path": "/home/a/Works/ShellGuard-bash-scratch/.runtime/bash-selection-final-v2/workload/inputs.jsonl",
+        "registered_sha256": "8e992d5f8f4a80ed1baffc8a80cde9a01ec3cda7142a8f68ac7cba966efeb5a8",
+        "origin_exists": true,
+        "bytes": 226520
+      }
+    ],
+    "metadata_only": true,
+    "sample_payloads_opened": false,
+    "protected_labels_examined": false,
+    "scope": "当前物化表与已登记来源；文件数不等于新增输入数，非历史穷尽性声明"
+  },
+  "final_schema_verified": false,
+  "coverage_complete": false,
+  "training_ready": false,
+  "production_accepted": false,
+  "new_teacher_calls": 0,
+  "model_calls": 0,
+  "shell_executions": 0,
+  "audit_script_sha256": "a300a3f7c9c5a3fb27517751ab3bfad9c7bfc30a59cac3edfa89cb9b434a26d9"
+}
