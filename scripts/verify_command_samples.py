@@ -85,7 +85,8 @@ def registered_sources():
 
 def inventory():
     benchmark, families = scan(BENCH / 'artifacts')
-    other = {}; all_tables = list(benchmark)
+    benchmark_data, _ = scan(BENCH / 'data')
+    other = {}; all_tables = list(benchmark) + benchmark_data
     for name in ('ShellGuard', 'ShellGuard-bash-scratch', 'ShellGuard-tokenizer-study', 'ShellGuard-dapt-pilot', 'ShellGuard-dapt-validation'):
         rows, _ = scan(WORKS / name)
         other[name] = dict(table_files=len(rows), preliminary_roles=dict(Counter(r['preliminary_role'] for r in rows)))
@@ -102,7 +103,8 @@ def inventory():
         wal = Path(str(path) + '-wal')
         schemas.append(dict(path=str(path), schema_only=True, table_columns=tables, wal_present=wal.exists(),
                             wal_bytes=wal.stat().st_size if wal.exists() else None))
-    return dict(benchmark_table_files=len(benchmark), benchmark_families=families, other_worktrees=other,
+    return dict(benchmark_table_files=len(benchmark)+len(benchmark_data), benchmark_artifact_table_files=len(benchmark),
+                benchmark_data_table_files=len(benchmark_data), benchmark_families=families, other_worktrees=other,
                 table_files=all_tables, table_inventory_sha256=sha(canonical(all_tables)),
                 queue_schema_inventory=schemas,
                 existing_manifest_sha256=manifests, registered_reference_origins=registered,
@@ -115,6 +117,13 @@ def main():
     found = inventory()
     report = dict(schema='shellguard-command-samples-independent-review-v1',
                   status='inventory_complete_export_review_pending', inventory=found,
+                  initial_importer_findings=[
+                      dict(source_sha256='23d44aec6e77d6f5cd9cd90fa8aabcd9edf1fa547119141ccf8ecd5e967c5295',
+                           finding='private-public-dedup-exports-private-origin-and-blob-links',
+                           synthetic_reproduction={'merged_sample_private':0,'origin_links':2,'merged_blob_private':0},
+                           sample_payload='仅自编静态占位符；未读取个人或保护内容', status='reported_pending_final_revision'),
+                      dict(finding='initial-source-scan-omits-sqlite-parquet-other-worktrees-and-observations-json',
+                           status='reported_pending_final_revision')],
                   final_schema_verified=False, coverage_complete=False, training_ready=False,
                   production_accepted=False, new_teacher_calls=0, model_calls=0, shell_executions=0,
                   audit_script_sha256=sha(Path(__file__).read_bytes()))

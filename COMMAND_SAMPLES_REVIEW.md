@@ -15,6 +15,8 @@
 
 benchmark的artifacts基础清点为268个JSONL/JSONL.GZ/SQLite/CSV/TSV类文件；补入1个已物化Parquet后，本次独立清点共269个表类文件，另有大量JSON教师观察/生成响应。该数字是文件数，混有重复视图和预测，不能作新增样本量。不恢复已删除工作树或Git历史。
 
+补查benchmark独立data目录还有13个物化表，所以本轮该工程总计282个，连同其他目录150个，共432个文件条目。增加来自盘点范围补全，不是生成了新样本。
+
 其他目录的物化表计数：主仓.runtime 8、bash-scratch 135、tokenizer-study 0、dapt-pilot 6、dapt-validation 1。合计419个表文件仅做路径/大小/初步用途登记，未读取样本正文或标签；模型目录、环境依赖、编译目标目录不纳入语料盘点。
 
 主仓8个表中，4个scheduled-task-scan预测/CSV属于真实宿主输入，需提取输入到ignored本地集合；2个训练metrics和2个SSH/恢复日志应排除，不能因存在JSONL便纳入样本。bash-scratch 135个表包含40个缓存/训练历史和15个逐条student预测候选，仍需检查其输入是否已由原始来源覆盖，不能直接把整文件当标注导入。
@@ -51,3 +53,9 @@ benchmark的artifacts基础清点为268个JSONL/JSONL.GZ/SQLite/CSV/TSV类文件
 发行包原长/失败项的完整原文由父导入器另行归集时，核验当前读取身份、原inventory关系与必要原始字节，不按8192或语法成功裁剪。确认/保护人口只做机械ID/摘要/封存关系保持，不在根报告显示原文或标签分布；本地个人集合必须处于ignored路径。
 
 当前里程碑：独立只读来源清点完成，状态`inventory_complete_export_review_pending`。最终schema与导出尚未出现，validator只提供`--inventory-only`并在默认完整验证路径明确失败，未宣称coverage完整、主池扩充或训练准入。父文件、既有数据、当前history、活动worktree/服务均未改动；后续在这三个独占文件内补最终核验。
+
+## 导入器初稿读审发现（修订后需另验，不能倒改历史）
+
+初稿SHA `23d44aec6e77d6f5cd9cd90fa8aabcd9edf1fa547119141ccf8ecd5e967c5295` 中，private合并使用AND，使私有来源与公开来源相同输入去重后private=0，导出却仍汇集两者全部origins；blobs同样会公开私有origin链接。已用临时SQLite、自编静态占位符复现sample private=0、origin_links=2、blob private=0，没有读取个人记录或执行输入。应按来源隔离个人记录，或保守保持私有，不能靠公开同文解除个人出处/观察边界。
+
+同一初稿扫描只覆盖JSONL及部分teacher/native JSON，未覆盖SQLite、Parquet、其他工作树，且按目录名条件跳过strict observations和facts原响应；已先报告。父导入器正在修订，本报告不把初稿范围当最终交付，不并发修改父代码。最终验证须用修订后的实际schema/导出另行证明这些边界与覆盖。

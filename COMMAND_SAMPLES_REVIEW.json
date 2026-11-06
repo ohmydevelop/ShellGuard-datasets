@@ -2,7 +2,9 @@
   "schema": "shellguard-command-samples-independent-review-v1",
   "status": "inventory_complete_export_review_pending",
   "inventory": {
-    "benchmark_table_files": 269,
+    "benchmark_table_files": 282,
+    "benchmark_artifact_table_files": 269,
+    "benchmark_data_table_files": 13,
     "benchmark_families": {
       ".": {
         ".json": 8
@@ -1834,6 +1836,84 @@
         "preliminary_role": "materialized_input_or_provenance_candidate"
       },
       {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/binary-risk.jsonl.gz",
+        "bytes": 14635180,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/binary-smoke.jsonl.gz",
+        "bytes": 2391,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/coverage-ab.jsonl.gz",
+        "bytes": 15763721,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/coverage-candidate-index.jsonl.gz",
+        "bytes": 257706,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/detection-length-probe.jsonl.gz",
+        "bytes": 129636,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/execution-contrast.jsonl.gz",
+        "bytes": 14001231,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/frozen.jsonl.gz",
+        "bytes": 12449673,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/performance.jsonl",
+        "bytes": 231032,
+        "suffix": ".jsonl",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/risk-priority-audit.jsonl.gz",
+        "bytes": 109483,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/risk-priority-gradient.jsonl.gz",
+        "bytes": 371009,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/semantic-risk.jsonl.gz",
+        "bytes": 15021543,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/supported-development.jsonl.gz",
+        "bytes": 60453,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
+        "path": "/home/a/Works/ShellGuard-deployment-benchmark/data/supported-training.jsonl.gz",
+        "bytes": 278994,
+        "suffix": ".jsonl.gz",
+        "preliminary_role": "materialized_input_or_provenance_candidate"
+      },
+      {
         "path": "/home/a/Works/ShellGuard/.runtime/scheduled-task-scan-20261031T111854+0800/pass1/predictions.jsonl",
         "bytes": 121308,
         "suffix": ".jsonl",
@@ -2734,7 +2814,7 @@
         "preliminary_role": "materialized_input_or_provenance_candidate"
       }
     ],
-    "table_inventory_sha256": "fe9ac4fb56f9ff1da0d46458d961fcef4be49500e3a236ec80244e562604e5ab",
+    "table_inventory_sha256": "9d47e21a9967eafec186f6659ddb3a089265d5850b37a8ef9b5cb390300a4708",
     "queue_schema_inventory": [
       {
         "path": "/home/a/Works/ShellGuard-deployment-benchmark/artifacts/binary-risk/labels.sqlite",
@@ -3126,6 +3206,23 @@
     "protected_labels_examined": false,
     "scope": "当前物化表与已登记来源；文件数不等于新增输入数，非历史穷尽性声明"
   },
+  "initial_importer_findings": [
+    {
+      "source_sha256": "23d44aec6e77d6f5cd9cd90fa8aabcd9edf1fa547119141ccf8ecd5e967c5295",
+      "finding": "private-public-dedup-exports-private-origin-and-blob-links",
+      "synthetic_reproduction": {
+        "merged_sample_private": 0,
+        "origin_links": 2,
+        "merged_blob_private": 0
+      },
+      "sample_payload": "仅自编静态占位符；未读取个人或保护内容",
+      "status": "reported_pending_final_revision"
+    },
+    {
+      "finding": "initial-source-scan-omits-sqlite-parquet-other-worktrees-and-observations-json",
+      "status": "reported_pending_final_revision"
+    }
+  ],
   "final_schema_verified": false,
   "coverage_complete": false,
   "training_ready": false,
@@ -3133,5 +3230,5 @@
   "new_teacher_calls": 0,
   "model_calls": 0,
   "shell_executions": 0,
-  "audit_script_sha256": "a300a3f7c9c5a3fb27517751ab3bfad9c7bfc30a59cac3edfa89cb9b434a26d9"
+  "audit_script_sha256": "0f450eef884671fbdb593473b4d7f0cd3be42838012bce13cf1d2d6b755cfbc4"
 }
