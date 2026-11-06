@@ -105,6 +105,11 @@ def verify(root):
         spec=importlib.util.spec_from_file_location('coverage_reference',Path(__file__).with_name('verify_coverage_supplement.py'))
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         summary['coverage_supplement']=module.verify(coverage)
+    commands=root/'stage3/reference/command_samples'
+    if commands.exists():
+        spec=importlib.util.spec_from_file_location('command_reference',Path(__file__).with_name('verify_command_samples.py'))
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        summary['command_samples']=module.verify(commands)
     return summary
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);a=p.parse_args();print(json.dumps(verify(a.root),ensure_ascii=False,indent=2))

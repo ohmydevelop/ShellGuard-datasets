@@ -9,3 +9,4 @@ gold/events.jsonl filter=lfs diff=lfs merge=lfs -text
 gold/data/*.jsonl filter=lfs diff=lfs merge=lfs -text
 stage2/reference/**/*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
 stage3/reference/**/*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+stage3/reference/command_samples/source_inventory.json filter=lfs diff=lfs merge=lfs -text

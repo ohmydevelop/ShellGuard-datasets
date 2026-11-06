@@ -45,6 +45,22 @@ configs:
 - config_name: stage3_reference_bash_workload
   data_files:
   - {split: unsplit, path: stage3/reference/bash_workload/*.jsonl.gz}
+- config_name: stage3_reference_commands
+  data_files:
+  - split: unsplit
+    path: stage3/reference/command_samples/data/*.jsonl.gz
+- config_name: stage3_reference_commands_annotations
+  data_files:
+  - split: unsplit
+    path: stage3/reference/command_samples/annotations/*.jsonl.gz
+- config_name: stage3_reference_commands_provenance
+  data_files:
+  - split: unsplit
+    path: stage3/reference/command_samples/provenance/*.jsonl.gz
+- config_name: stage3_reference_commands_source_records
+  data_files:
+  - split: unsplit
+    path: stage3/reference/command_samples/source_records/*.jsonl.gz
 dataset_info:
 - config_name: stage2
   features:
@@ -154,6 +170,50 @@ dataset_info:
   - {"name": "context_json", "dtype": "string"}
   - {"name": "bucket", "dtype": "string"}
   - {"name": "usage", "dtype": "string"}
+- config_name: stage3_reference_commands
+  features:
+  - name: id
+    dtype: string
+  - name: input_kind
+    dtype: string
+  - name: text
+    dtype: string
+  - name: executable
+    dtype: string
+  - name: argv
+    list: string
+  - name: context_json
+    dtype: string
+  - name: group_ids
+    list: string
+  - name: source_splits
+    list: string
+  - name: existing_dataset_ids
+    list: string
+  - name: usage
+    dtype: string
+- config_name: stage3_reference_commands_annotations
+  features:
+  - name: id
+    dtype: string
+  - name: annotations_json
+    dtype: string
+- config_name: stage3_reference_commands_provenance
+  features:
+  - name: id
+    dtype: string
+  - name: source_json
+    dtype: string
+- config_name: stage3_reference_commands_source_records
+  features:
+  - name: source_id
+    dtype: string
+  - name: kind
+    dtype: string
+  - name: content_utf8
+    dtype: string
+  - name: origins_json
+    dtype: string
 ---
 # ShellGuard 数据集
 
@@ -278,3 +338,9 @@ Bash根目录HF配置名为stage3_reference_bash_protocol_splits（124,079条历
 定向覆盖补充集已交付2,028条完整输入，位于 [stage3/reference/coverage_supplement](stage3/reference/coverage_supplement/README.md)，覆盖监听/客户端616条、下载执行804条和2–8KiB长脚本608条。它采用独立HF子目录及samples/annotations/provenance三配置，保留完整19任务原生概率和合成家族来源；不改默认Stage3主池、原划分边界或人工金标。监听/客户端、可见载荷下载执行、2–8KiB长脚本是本批覆盖目标，数量以子目录manifest.json为准，候选和处理中数量不视为交付。独立完整性校验：`python3 scripts/verify_coverage_supplement.py stage3/reference/coverage_supplement`；HF逐行核对：`python3 scripts/check_loading.py --supplement-only coverage_supplement`。
 
 补充集的 `provenance.source_json.static_facts.embedded_audit` 保存Python/JavaScript中可静态确定的内嵌代码编译事实，包含5条语法问题及动态/未实现检查的明确状态。全部输入与原生概率保留；数据集不保存固定训练mask，不把未验证当正常，相关家族如何消费由使用者决定。方法、版本和代码随sources交付，三HF配置保持不变。
+
+## 已有命令材料归集
+
+`stage3/reference/command_samples`提供完整typed输入、原生观察、来源关联和请求/回答/协议等四个独立HF视图；根目录新增`stage3_reference_commands`及其`_annotations`、`_provenance`、`_source_records`配置。输入去重但保留旧split、分组、失败、unknown和历史暴露。个人/真实宿主材料只保存在ignored `local_workstation/command_samples`，不进入共享配置。所有新增材料为reference，未自动晋升人工gold或训练人口，默认stage3和44761条主池保持。详见子目录README与逐文件source_inventory.json。
+
+本次归集公开参考集含295,759个完整输入身份，另有547,073条去重来源资料和61,507个逐文件来源清点。按完整typed输入与context连接原Stage2/Stage3通用池，229,273条已有精确匹配，66,486条没有匹配；这不代表独立家族数、教师调用数或可训练人口。个人/真实宿主集合571输入只保存在ignored本地目录，公开同文不公开个人来源。所有原生unknown/null、失败、原split及封存关系保留；source_expectation不能冒充人工gold。
