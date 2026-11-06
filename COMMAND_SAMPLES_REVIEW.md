@@ -1,61 +1,97 @@
 # 全部已有命令样本归集独立审阅
 
-本轮只新增本文、COMMAND_SAMPLES_REVIEW.json、scripts/verify_command_samples.py。父线程独占导入器、schema、verify/HF/README/acceptance/PLAN；本线程先只读清点，再按最终schema独立核验，不修改父文件、旧数据或服务，不push。
+本次有界归集审阅完成，未发现尚未解决的来源处置、最终四视图或概率保真阻断。公开集合为 **295,759 个去重 typed 输入**，本地集合为 **571 个输入**。归集通过不代表标签正确、来源独立、许可放行或可直接训练：`human_gold=false`、`training_ready=false`、`production_accepted=false`，来源独立性保持 `null`。
 
-只归集已经物化的材料，不生成、教师、模型、分词、训练或执行输入。确认/保护人口只允许程序机械保持身份，不展示正文、不统计其标签、不改split或重划。个人history与真实宿主日志仅到ignored local_workstation，不读当前用户history补采、不提交。
+本线程只修改本文、`COMMAND_SAMPLES_REVIEW.json`、`scripts/verify_command_samples.py`、`scripts/command_sample_sources.py`。父线程独占导入器、数据、根验证/HF集成、README、acceptance与PLAN。本线程不修改这些文件，不运行真实归集、不生成样本、不请求教师或模型、不训练、不执行样本Shell、不读取当前history、不push。确认及保护人口只机械核对身份和封存关系，不展示正文、统计标签或重新划分。
 
-## 工作步骤
+## 工作计划与完成情况
 
-1. 元数据清点benchmark物化表、JSON观察/来源、SQLite及已登记其他工作树来源，逐项对照datasets现有manifest；不从源代码执行生成器来“恢复”样本。
-2. 列出必须覆盖的来源类别与遗漏风险；模型专用Token ID/特征/训练缓存/逐条student预测/服务凭证明确排除，输入夹在这些文件中的情况需区别处理。
-3. 父schema/导出出现后，独立验证data/annotations/provenance/source_records及逐文件coverage/disposition、SHA与普通文件自包含性；既有样本/概率/封存身份不变，未知和失败不冒充gold或负例。
-4. 只提交独占三文件；根verify、HF加载和acceptance由父线程负责，不并发修改或伪造其执行回执。
+1. 已完成：清点benchmark物化表、已登记工作树与原生观察类别，区分原始输入、消费产物、student输出、服务状态和个人来源。
+2. 已完成：新增额外来源适配器。SQLite使用只读连接的`backup()`一致快照；Parquet分批投影；保留原typed输入、分组、split与原生观察。实际`collect`仅由父线程调用，本线程没有调用父入口。
+3. 已完成：最终公开/本地四视图独立核验；470项来源处置核对；完整typed输入与context的旧池精确关联核对；概率原行回放。
+4. 已完成：12项validator反例和8项adapter fixture通过，根报告去除逐来源明细及个人路径，仅保留聚合与摘要。最终四文件独立提交，不改父文件或旧数据。
 
-## 初步来源清点
+适配器实际归集前已冻结，SHA为`b18758750e14b09ea2abaa8ab33b510213be62e41f92d09baf3c657962a7b869`。本轮结束时仍相同，没有在父归集运行期间修改。
 
-benchmark的artifacts基础清点为268个JSONL/JSONL.GZ/SQLite/CSV/TSV类文件；补入1个已物化Parquet后，本次独立清点共269个表类文件，另有大量JSON教师观察/生成响应。该数字是文件数，混有重复视图和预测，不能作新增样本量。不恢复已删除工作树或Git历史。
+## 最终集合与身份
 
-补查benchmark独立data目录还有13个物化表，所以本轮该工程总计282个，连同其他目录150个，共432个文件条目。增加来自盘点范围补全，不是生成了新样本。
+| 核验项 | 公开集合 | ignored本地集合 |
+| --- | ---: | ---: |
+| 唯一typed输入 | 295,759 | 571 |
+| annotations出现记录 | 435,965 | 0 |
+| 输入来源关联 | 998,777 | 1,742 |
+| 去重source_records | 547,073 | 4,134 |
+| source_inventory条目 | 61,507 | 30 |
 
-其他目录的物化表计数：主仓.runtime 8、bash-scratch 135、tokenizer-study 0、dapt-pilot 6、dapt-validation 1。合计419个表文件仅做路径/大小/初步用途登记，未读取样本正文或标签；模型目录、环境依赖、编译目标目录不纳入语料盘点。
+这些计数的分母不同，不能相加为独立样本或教师请求量。数据、注释和来源三个视图各有一行对应每个输入；源资料独立按内容SHA去重。个人输入及中立事件关系只保留在ignored集合，本报告不列个人路径、正文或标签分布。
 
-主仓8个表中，4个scheduled-task-scan预测/CSV属于真实宿主输入，需提取输入到ignored本地集合；2个训练metrics和2个SSH/恢复日志应排除，不能因存在JSONL便纳入样本。bash-scratch 135个表包含40个缓存/训练历史和15个逐条student预测候选，仍需检查其输入是否已由原始来源覆盖，不能直接把整文件当标注导入。
+公开最终manifest身份：`141a22ca7bb4eb5984cbc973c345e905844cd646aee8e7d3e8dc107c755a7358`。
 
-现有reference manifest登记17条来源关系，其中5个modern-encoders旧路径已不存在。它们已有reference登记，不能据此宣称数据丢失，后续必须核验现存来源视图或快照；其他12个原路径当前存在。各路径/登记SHA及存在状态记录于JSON，未打开这些来源的保护正文或标签。
+本地最终manifest身份：`02b82453d222b71c6d35cf6eee41b070017df9d07ac1ec417f32433d5b1ba50a`。
 
-已有manifest登记主Stage3、reference、coverage_supplement及semantic_contrasts，不能据此假定后续benchmark生成/教师材料都已归集。
+## 来源覆盖
 
-| 来源类别 | 不能漏的内容与边界 |
-| --- | --- |
-| 旧对抗/覆盖生成 | adversarial各轮、inert 21000/obfuscation 6000等候选、早期修订、未入选/拒绝项、原生成请求响应和失败；按完整输入去重但保留全部出处 |
-| 覆盖/支持域 | queue中已物化但未导出的case、完整原生观察、原split；不能只取最终HF/consumer或仅成功标签 |
-| 语义修复 | generic输入、真实exec_argv与旧consumer关系、原JEV观察及失败；mask派生不覆盖原概率；确认/保护关系机械封存 |
-| 生产研究候选 | 已接受144、seed24/roots72/long48、各父根/shard、位置根与视图、两次失败facts、native probe及96原生观察；原生区间不冒充原JEV分布 |
-| 发行包脚本 | r0/r1/r2来源与候选/审阅关系；仅inventory元数据的超长/失败项不能计完整原文。若另采当前宿主原文，须单列当前采集身份，不能伪装旧r2已物化快照 |
-| 工程/演示输入 | 运行证据中的实际输入、静态fixture、CLI示例，与训练监督分开；只有SHA/分数的记录不凭空生成原文 |
-| 个人/真实宿主 | history-scan、runtime-guard/local-exec、production-workflow及本地观察中的输入只留ignored本地；其中student分数不导入通用标注 |
-| 其他工作树 | 已登记Bash弱标签、原test/holdout/消费划分、DAPT与tokenizer语料来源需对照既有归集清单；目录副本数不等于新增输入数 |
+初盘为432份表类文件。补查benchmark的`.runtime`后，该目录38份表中4份属于第三方PyArrow依赖测试，不计入来源分母，但仍核对显式排除。最终为 **466份来源表 + 4份依赖排除 = 470项处置**，与公开/本地最终inventory逐项匹配，缺失处置为0。
 
-## 初步风险
+| 范围 | 表类文件数 |
+| --- | ---: |
+| benchmark artifacts | 269 |
+| benchmark data | 13 |
+| benchmark runtime（不含4份依赖测试） | 34 |
+| 其他已登记工作树 | 150 |
+| 来源表合计 | 466 |
 
-- 仅扫描JSONL会漏掉SQLite中的未导出case及JSON嵌套的原生成/教师材料；仅扫描最新修订会丢旧观察和失败。
-- 已只读查询7个队列的表结构，无数据行查询：原输入分别可能在cases.input、candidates.row，生成/教师观察可能在result及generation_history。4个队列存在WAL文件；不能仅复制/哈希主.sqlite当作完整、事务一致的来源快照。本次immutable连接只用于结构清点，不用它断言WAL中的数据覆盖情况。
-- 仅按渲染text去重会丢真实executable/argv/context边界；同一输入多个来源/split/group/教师必须保持多条关联，不能任取一条。
-- 数据与已有主池重合不等于来源观察已完整保存。弱标签、原生概率、消费mask、student预测需要按来源性质保留或排除。
-- 封存身份必须随全部来源关联传播；不能因同文又出现普通train来源就丢掉原确认/保护关系，不展示或汇总确认标签。
-- 真实宿主输入可能夹在预测/事件文件；不能整文件提交，也不能因排除预测而静默丢掉本地输入。
-- 原请求/响应保留范围必须与凭证/路由/服务状态分开；不能整目录复制API状态、review queue或service-token。
+其中7个队列均登记`sqlite_backup_query_only`及一致快照身份。适配器使用`mode=ro`与`query_only`后执行`backup()`，包含WAL已提交内容，不以immutable主文件复制代替数据快照。初步清点的immutable连接仅查询schema，不用于证明数据覆盖。
 
-## 最终schema核验待办
+17个服务状态SQLite明确排除，包括16个性能测试服务库及1个advisory服务库；另有2份传输历史表，不能混计为19个服务SQLite。2份编码缓存、模型矩阵、训练历史、student预测和无输入文件均有明确处置。夹带原始输入的student视图只提取输入及中立来源，不导入分数。只有sample_id/event_id/时间或student结果、没有原输入的事件文件，不被误报为丢失样本。
 
-按父线程已说明的schema，后续验证独立samples/annotations/provenance/source_records四配置：完整typed输入与context_json构成ID；多group/split/旧dataset ID关联不丢；annotations_json不把消费mask或student预测冒充教师；source_json和原记录SHA可追溯；原请求/响应/协议/许可blob普通文件自包含且无凭证/Token ID缓存。
+覆盖的材料类别包括旧对抗/混淆生成、覆盖与支持域队列、generic语义输入及真实argv、生产研究根及变体、原始教师请求/响应/失败、失败facts/native教师试验、完整发行包脚本及必要许可资料、工程fixture、已登记Bash/DAPT来源和既有运行快照。长或解析失败发行包脚本不按消费预算截断。个人和不明真实运行来源保守留在本地；没有重新采集当前history。
 
-发行包原长/失败项的完整原文由父导入器另行归集时，核验当前读取身份、原inventory关系与必要原始字节，不按8192或语法成功裁剪。确认/保护人口只做机械ID/摘要/封存关系保持，不在根报告显示原文或标签分布；本地个人集合必须处于ignored路径。
+470项处置是本次指定现存工作树范围的结论，不外推到已删除工作树、未登记历史或互联网全部样本。部分旧manifest登记的历史路径已经不存在，保留原登记身份；不能据此证明原历史目录可以恢复。根JSON保留清点摘要和最终源清单绑定，不包含个人路径或逐样本图。
 
-当前里程碑：独立只读来源清点完成，状态`inventory_complete_export_review_pending`。最终schema与导出尚未出现，validator只提供`--inventory-only`并在默认完整验证路径明确失败，未宣称coverage完整、主池扩充或训练准入。父文件、既有数据、当前history、活动worktree/服务均未改动；后续在这三个独占文件内补最终核验。
+## 四视图与概率保真
 
-## 导入器初稿读审发现（修订后需另验，不能倒改历史）
+可复用入口为`verify(base)`，只依赖发布目录内的普通文件，使用标准库与临时SQLite流式核验，不依赖旧工作树、Tokenizer或模型。检查内容包括：
 
-初稿SHA `23d44aec6e77d6f5cd9cd90fa8aabcd9edf1fa547119141ccf8ecd5e967c5295` 中，private合并使用AND，使私有来源与公开来源相同输入去重后private=0，导出却仍汇集两者全部origins；blobs同样会公开私有origin链接。已用临时SQLite、自编静态占位符复现sample private=0、origin_links=2、blob private=0，没有读取个人记录或执行输入。应按来源隔离个人记录，或保守保持私有，不能靠公开同文解除个人出处/观察边界。
+- manifest规范身份、元数据SHA、四视图压缩/解压SHA、行数、唯一ID和连接人口；拒绝路径逃逸及symlink。
+- 输入ID严格等于完整`canonical({input,context})`的SHA；真实`executable/argv`保留，不由consumer外层字符串猜回argv，不strip、不截断。
+- provenance中的原group/split并集、封存来源标记、scope及未准入声明；未知来源独立性保持`null`。
+- 注释与源资料的SHA引用、原生概率摘要、个人origin/observation/blob隔离；禁止Token ID、固定消费mask、student输出与凭证结构。
+- 原始失败响应允许保持无效或非标准JSON字符串，不因解析失败改成负例或删除证据。
 
-同一初稿扫描只覆盖JSONL及部分teacher/native JSON，未覆盖SQLite、Parquet、其他工作树，且按目录名条件跳过strict observations和facts原响应；已先报告。父导入器正在修订，本报告不把初稿范围当最终交付，不并发修改父代码。最终验证须用修订后的实际schema/导出另行证明这些边界与覆盖。
+公开检查核对了 **61,629个不同的直接来源引用/概率摘要绑定**。另有 **199,811条概率观察出现记录**没有内嵌直接响应引用，本轮按保留的原文件与原行号独立回放17份来源，核对原文件SHA及概率、confidence、unknown内容摘要，全部一致。两类计数分母不同，不能相加当作独立教师调用数。
+
+17源文件摘要集合SHA为`d2cca34fab532d0a84dcfd806c14d797bce44401fd36621696124732026c5c13`；回放绑定上述公开manifest。父线程另存的相同回放结果与本线程结果逐字段一致，没有新增教师请求。原行回放属于本次来源审阅附加证据；日后的`verify(base)`仍只依赖自包含发布目录。
+
+这里验证原结构中的概率字段及null/unknown保真，不评估教师语义正确率，不把自报confidence当原生概率，不补缺类为0，不把条件区间改成原JEV分布，也不将固定消费mask作为原生观察。
+
+## 旧池关联与保护边界
+
+独立流式核对当前仓库五个旧通用池的14份输入文件，共机械哈希280,983行。只比较完整typed输入及context，不读取其annotations，不用旧source-ID alias推断同文。最终229,273个公开输入与旧池精确匹配，66,486个没有相同typed+context，`existing_dataset_ids`不符为0。
+
+旧输入解压内容摘要集合SHA为`29420f9e0682b1a70554bb9e0971c806ccd08ac741a7ad80acb3f70fed38ed67`。66,486不是独立来源或可训练金标数量。父发现的588输入/1,188旧别名关系已从精确链接字段剔除，旧ID仍保留在provenance。旧六份主manifest逐字节SHA未变；原split和曝光/保护身份没有改成新盲测。
+
+## 初始问题及修复证据
+
+初稿SHA`23d44aec6e77d6f5cd9cd90fa8aabcd9edf1fa547119141ccf8ecd5e967c5295`曾将公开/私有同文去重后的origin/blob混合公开。已用临时SQLite与自编占位符复现，无真实个人正文。父修订为origin、observation、blob来源隔离；最终四视图与反例另验通过，不抹掉初稿失败。
+
+初稿还缺SQLite、Parquet、部分工作树及原生观察；432表初盘漏查runtime；旧外部`quality_action_mask`文件无输入、属于消费产物。父已补来源、只保留无输入事件的本地中立关系，删除旧质量mask的源资料关联并登记`consumer_quality_mask_excluded`；最终禁字段检查与470项处置核对通过。这些修复不改变原始风险/原观察、旧split或训练准入。
+
+审阅工具本身的两处纠正也保留：来源计数曾把2个传输日志混入服务SQLite计数，最终已明确为17与2；精确链接辅助函数首调用因相对base触发`path_escape`，入口resolve后完成实际核对。这两项不作为数据失败或模型收益。
+
+## 测试和父回执
+
+12项validator fixture通过：四视图、scope隔离、非有限context、输入SHA篡改、原生概率篡改、质量mask、凭证header、student输出、私有origin混入、封存关系、压缩SHA及原始无效失败响应。8项adapter fixture通过：WAL一致备份、原始输入投影、typed/context/group/split、私有输入与原生观察、消费缓存/header排除、实际Parquet分批投影、无输入处置。均使用临时自编材料，不运行真实归集入口。
+
+父线程最终根verify、HF与模型仓跨库校验均报告退出0。本线程只读核对其日志及HF结果，SHA记入JSON，没有重复执行父检查。HF四配置根/子目录逐行相等，默认仍为原stage3。个人集合的Git ignore已核对；源资料不导入student输出。未重跑655或其他封存模型人口，未调用模型、教师、分词器或训练。
+
+复验命令：
+
+```bash
+python3 scripts/verify_command_samples.py --base stage3/reference/command_samples
+python3 scripts/verify_command_samples.py --self-test
+# adapter fixture需要现有PyArrow环境；verify(base)本身不依赖它。
+/home/a/Works/ShellGuard-deployment-benchmark/.runtime/semantic-hf-env/bin/python scripts/verify_command_samples.py --adapter-self-test
+```
+
+本轮没有未决实质归集问题。数据仍为reference，不通过本审阅自动成为训练集、gold或生产验收证据；后续消费必须继续尊重原封存边界、来源依赖、教师失败与未知、许可及既有质量门槛。
